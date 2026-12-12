@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Shift</title>
+<meta name="claude:search" content="An interactive 3D website about keeping a lighthouse at night. Scroll through a cinematic intro where a glowing Fresnel lens floats over a dark sea, flies into a lighthouse and lights the beam, then glide into the keeper's room. Click the telescope to see real constellations, tune the radio for strange transmissions, sign a shared logbook, flash a message out to sea with the signal lamp, boot up the keeper's old computer, or step through the door into the keeper's cottage. Moody, dark, scroll-driven WebGL experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*
+VOICE: quiet, wry, late at night. A colleague handing over the keys.
+IDEA: a lighthouse keeper's shift, filmed like a product reveal, ending at the keeper's desk.
+PICTURE: a floating Fresnel lens over a black sea, then the lit lighthouse, then the room.
+COLOUR and TYPE: night ink #050a0f, fog blue-grey, lamp warm #ffd9a0, stripe red accent. Big Shoulders Display over Instrument Sans, Caveat for handwriting.
+LAYOUT: full-bleed WebGL canvas, captions centred low, panels as objects from the room.
+*/
+:root{color-scheme:dark;--night:#050a0f;--ink:#e9eef2;--dim:#93a4b0;--lamp:#ffd9a0;--lampHot:#ffb760;--red:#d8553f;--brass:#b8914f;
+--f-display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night);overscroll-behavior:none;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+html.inroom #gl{touch-action:none}
+#spacer{height:900vh;pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) max(18px,4vw) 14px;pointer-events:none}
+.top>*{pointer-events:auto}
+.mark{font:800 22px/1 var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.mark i{width:9px;height:9px;border-radius:50%;background:var(--lamp);box-shadow:0 0 12px 3px rgba(255,200,130,.6);animation:blinkdot 4s infinite}
+@keyframes blinkdot{0%,70%,100%{opacity:1}80%,90%{opacity:.25}}
+.pill{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,238,242,.22);
+  background:rgba(5,10,15,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:500 15px var(--f-body);cursor:pointer;text-decoration:none}
+.pill:hover{border-color:rgba(255,217,160,.6)}
+.pill:focus-visible,.marker:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.pill svg{width:20px;height:20px;flex:none}
+.hero{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 6vw max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;pointer-events:none}
+.hero h1{margin:0;font:500 clamp(18px,2.2vw,24px)/1.35 var(--f-body);color:#dfe6eb;text-wrap:balance;max-width:30ch}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+.cue{display:flex;flex-direction:column;align-items:center;gap:8px;font:14px var(--f-body);color:var(--dim)}
+.cue b{display:block;width:1px;height:44px;background:linear-gradient(var(--lamp),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.caps{position:fixed;inset:0;z-index:15;pointer-events:none;display:grid;place-items:end center;padding:0 7vw 16vh}
+.cap{grid-area:1/1;margin:0;max-width:20ch;text-align:center;font:700 clamp(32px,5.2vw,64px)/1.04 var(--f-display);color:#f1f4f6;text-wrap:balance;opacity:0;
+  text-shadow:0 4px 40px rgba(0,0,0,.6);will-change:opacity,transform}
+.cap.warm{color:var(--lamp)}
+#loader{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-items:center;transition:opacity 1.2s ease,visibility 1.2s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lw{display:flex;flex-direction:column;align-items:center;gap:14px}
+#loader .ln{font:800 44px/1 var(--f-display);color:var(--ink)}
+#loader .ll{font:15px var(--f-body);color:var(--dim)}
+#loader .lamp{width:12px;height:12px;border-radius:50%;background:var(--lamp);box-shadow:0 0 30px 10px rgba(255,190,110,.45);animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.6);opacity:.5}}
+.room-ui{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .6s}
+.room-ui.on{opacity:1}
+.room-ui.on .marker,.room-ui.on .leave{pointer-events:auto}
+.room-ui.dim{opacity:0}
+.room-ui.dim .marker,.room-ui.dim .leave{pointer-events:none}
+.marker{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;
+  font:600 15px var(--f-body);min-height:44px;transform:translate(-22px,-22px);will-change:transform}
+.marker .dot{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center}
+.marker .dot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lamp);box-shadow:0 0 14px 4px rgba(255,200,120,.55)}
+.marker .dot::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid rgba(255,217,160,.75);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.marker .lbl{padding:7px 12px;border-radius:999px;background:rgba(5,10,15,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,217,160,.25);
+  white-space:nowrap;opacity:.0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.marker.hot .lbl,.marker:focus-visible .lbl,.touch .marker .lbl{opacity:1;transform:none}
+.marker.hot .dot::before{background:#fff}
+.marker.off{visibility:hidden}
+.leave{position:absolute;left:max(16px,4vw);bottom:max(18px,env(safe-area-inset-bottom));}
+.objbar{display:none}
+.touch .marker .lbl{display:none}
+.touch .objbar{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 14px}
+.touch .objbar.two{grid-template-columns:1fr 1fr}
+.touch .objbar .pill{justify-content:center;pointer-events:auto;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-ui [hidden]{display:none!important}
+.touch .objbar .pill.wide{grid-column:1/-1}
+.objbar .pill.wide{border-color:rgba(255,217,160,.4)}
+.marker.toy .dot::before{width:7px;height:7px;background:rgba(255,217,160,.55);box-shadow:0 0 8px 2px rgba(255,200,120,.25)}
+.marker.toy .dot::after{display:none}
+.tip{position:absolute;left:0;top:0;padding:7px 12px;border-radius:999px;background:rgba(5,10,15,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,217,160,.25);font:600 15px var(--f-body);color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;will-change:transform}
+.tip.on{opacity:1}
+.room-ui.dim .tip{opacity:0}
+.room-ui.dim .objbar .pill{pointer-events:none}
+.touch .leave{bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + 54px);left:max(14px,4vw);min-height:40px;font-size:14px}
+.touch .hint{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--barh,164px))}
+.hint{position:absolute;top:max(70px,9vh);left:0;right:0;text-align:center;font:500 clamp(16px,1.8vw,19px)/1.4 var(--f-body);color:#d7dee3;padding:0 8vw;transition:opacity 1s;text-shadow:0 2px 20px #000}
+.hint.gone{opacity:0}
+.panel{position:fixed;inset:0;z-index:40;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;
+  background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:max(64px,8vh) 3vw max(20px,3vh)}
+.panel.open{opacity:1;pointer-events:auto}
+.panel:not(.open) *{pointer-events:none!important}
+.panel-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,3vw);z-index:5;min-height:44px;padding:0 18px;border-radius:999px;
+  border:1px solid rgba(233,238,242,.28);background:rgba(5,10,15,.6);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+.panel-close:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+#snd[aria-pressed=false] .w1,#snd[aria-pressed=false] .w2,#snd[aria-pressed=true] .x{display:none}
+#fallback{display:none;position:fixed;inset:0;z-index:200;background:var(--night);place-items:center;text-align:center;padding:8vw}
+#fallback.on{display:grid}
+#fallback h2{font:800 44px/1 var(--f-display);margin:0 0 12px}
+#fallback p{color:var(--dim);max-width:44ch;margin:0 auto}
+@media (max-width:600px){.mark{font-size:19px}.pill{font-size:14px;padding:0 13px}.caps{padding-bottom:20vh}}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}.cue b,.marker .dot::after,.mark i,#loader .lamp{animation:none}}
+
+.topr{display:flex;align-items:center;gap:10px;pointer-events:auto}
+.top{justify-content:flex-start!important;gap:18px}
+.cshare{--claude-font-family:var(--f-body);--claude-background:rgba(8,14,20,.55);--claude-color:var(--ink);--claude-radius:999px;--claude-height:42px}
+.dragbar{display:none}
+.desk-app .cshare{display:none}
+.desk-app .dragbar{display:block;position:fixed;top:0;left:0;right:0;height:30px;z-index:29;-webkit-app-region:drag;app-region:drag}
+.desk-app button,.desk-app a,.desk-app input,.desk-app textarea,.desk-app select,.desk-app canvas,.desk-app .panel{-webkit-app-region:no-drag;app-region:no-drag}
+.mac-app .top{padding-top:34px}
+.mac-app .top .mark{margin-left:0}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div class="lw"><div class="lamp"></div><div class="ln">Night Shift</div><div class="ll">Lighting the lamp</div></div></div>
+<div class="dragbar" aria-hidden="true"></div>
+<header class="top">
+  <a class="mark" href="#" id="home"><i></i>Night Shift</a>
+  <span class="topr"><button class="pill" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound off</span></button></span>
+</header>
+<section class="hero" id="hero">
+  <h1>A lighthouse at the edge of the internet. The keeper's gone. The lamp still works.</h1>
+  <div class="acts"><button class="pill" id="snd2" type="button">Turn on sound</button><button class="pill" id="skip" type="button">Skip to the room</button></div>
+  <div class="cue"><span>Scroll to take the watch</span><b></b></div>
+</section>
+<div class="caps" aria-live="off">
+  <p class="cap" data-a=".085" data-b=".19">Every night since 1871, someone kept this light burning.</p>
+  <p class="cap" data-a=".2" data-b=".305">Then the last keeper walked out into the fog and never came back.</p>
+  <p class="cap warm" data-a=".34" data-b=".47">Somebody has to keep the light on.</p>
+  <p class="cap" data-a=".55" data-b=".68">Tonight, that somebody is you.</p>
+  <p class="cap" data-a=".73" data-b=".855">Come in out of the cold.</p>
+</div>
+<div class="room-ui" id="roomui">
+  <p class="hint" id="hint">Everything in here still works. Have a look around.</p>
+  <button class="pill leave" id="leave" type="button">Head back out</button>
+  <div class="objbar" id="objbar"></div>
+</div>
+<div id="panels"></div>
+<div id="fallback"><div><h2>The lamp won't light here</h2><p>This site draws a 3D lighthouse with WebGL, and this browser has it switched off or can't run it. Try a recent Chrome, Safari or Firefox.</p></div></div>
+<div id="spacer"></div>
+<!--SCRIPT-->
+</body>
+</html>
