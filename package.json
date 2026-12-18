@@ -6,8 +6,8 @@
     "build": "node build.mjs"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "crepzieee",
+  "license": "MIT",
   "dependencies": {
     "esbuild": "^0.28.2",
     "three": "^0.160.0"
