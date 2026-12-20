@@ -19,7 +19,28 @@ An original interactive 3D website built with Three.js. Scroll through a cinemat
 
 ![The keeper's watch room: desk, radio, telescope, old computer, a sleeping cat on the rug](media/room.png)
 
-Everything is procedural: no image, model or audio files. The geometry, textures and sound are all generated in code. The whole site ships as one 1.1 MB HTML file.
+Everything is procedural: no image, model or audio files. The geometry, textures and sound are all generated in code. The whole site ships as one HTML file.
+
+## The game
+
+Press the **Hold the light** button (the crosshair at the top of the site) to start the game. It has two modes.
+
+**Open Sea** is an open-world sailing game.
+- **Fleet:** 12 boats, from a driftwood raft and a jet ski up to a galleon, a mini-sub and an ocean liner. You choose one before you set sail, and each handles differently.
+- **Shipyard:** paint the hull, trim and sails, and buy finishes (neon, gold, rainbow, galaxy), coloured wakes and lantern colours.
+- **The world:** 16 islands and dive sites on a large ocean, with day and night, rain, snow, fog and storms.
+- **On foot:** step off the boat onto any island to walk, climb and swim. There are villagers to talk to, campfires, dig spots, hidden relics, a fort with working cannons, and a smugglers' cave.
+- **Under the sea:** dive, fish for food, and sell your catch.
+- **Rare monsters:** five of them, each with its own fight. A megalodon rams your hull, a sea serpent rises out of the waves, kraken tentacles grab the boat and you cut them loose, a phantom ship appears on foggy nights, and an anglerfish queen hunts divers in the deep.
+
+**Hold the Light** is a survival shooter. You defend the lighthouse gallery against waves of sea monsters and bosses with eight guns, plus a gun shop with skins and tints.
+
+| | |
+|---|---|
+| ![Choosing a ship: a three-masted galleon above a list of the fleet](media/ship-picker.jpg) | ![Kraken tentacles rising around a raft](media/kraken.jpg) |
+| ![A glowing green phantom ship at night](media/phantom-ship.jpg) | ![An anglerfish with a glowing lure in deep water](media/lantern-queen.jpg) |
+
+Progress, coins and boats are saved in your browser. Islands, boats, sharks and props were modelled with Python scripts in Blender and baked into the page as compact vertex data, so the game is still a single self-contained HTML file (about 8 MB) with no downloads.
 
 ## How it's made
 
@@ -36,6 +57,8 @@ Live: <https://crepzieee.github.io/night-shift/>. Or open `dist/index.html` in a
 The shared logbook and signal-lamp messages only work in the hosted Claude version. Locally they save to your own browser.
 
 ## Build it
+
+`src/` holds the source of the original website (intro, watch room, cottage, panels). The game modes were added later directly in `dist/index.html`, which is the current build. Running the build below writes the website alone over `dist/index.html`, removing the game, so commit or copy the current file first.
 
 ```bash
 npm install
