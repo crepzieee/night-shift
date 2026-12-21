@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Night Shift</title>
-<meta name="claude:search" content="An interactive 3D website about keeping a lighthouse at night. Scroll through a cinematic intro over a dark sea into the keeper's room, then use the telescope, radio, logbook, signal lamp and old computer, or step into the cottage. A built-in game, Hold the Light, has you fight sharks, sea serpents and a kraken from the gallery with eight guns, including a scoped rifle, SMG, magnum, depth-charge launcher and a piercing light lance. Earn coins from kills and waves and spend them in a gun shop on new guns and skins (gilded, glowing ember, abyssal, kraken and more). A live day and night cycle with dawn, dusk, rain, storms with lightning, snow and fog runs across the home screen, the keeper's window and the game. Moody, scroll-driven WebGL experience.">
+<meta name="claude:search" content="An interactive 3D website about keeping a lighthouse at night. Scroll through a cinematic intro over a dark sea into the keeper's room, then use the telescope, radio, logbook, signal lamp and old computer, or step into the cottage. A built-in game, Hold the Light, has you fight sharks, sea serpents and a kraken from the gallery with eight guns, including a scoped rifle, SMG, magnum, depth-charge launcher and a piercing light lance. Earn coins from kills and waves and spend them in a gun shop on new guns and skins (gilded, glowing ember, abyssal, kraken and more). The second mode, Open Sea, is a sailing world of islands with a mystery to solve in eleven chapters, villagers with jobs, treasure maps, cargo runs, diving and rare monsters. A live day and night cycle with dawn, dusk, rain, storms with lightning, snow and fog runs across the home screen, the keeper's window and the game. Moody, scroll-driven WebGL experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -6881,6 +6881,50 @@ html.nsh-lock{overflow:hidden}
 #ns-hunt .nsv-comp span.nsv-wpm{color:#ffd36a;top:14px;font-size:10px}
 #ns-hunt .nsv-comp:after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:9px;background:#ffd9a0;transform:translateX(-50%)}
 #ns-hunt .nsv-mini{position:absolute;right:18px;top:74px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(184,145,79,.7);box-shadow:0 0 0 4px rgba(5,10,15,.4),0 8px 30px rgba(0,0,0,.5)}
+#ns-hunt .nsv-q{transition:opacity .4s;position:absolute;left:18px;top:250px;width:250px;box-sizing:border-box;padding:9px 14px 10px;background:linear-gradient(180deg,rgba(5,14,22,.72),rgba(5,14,22,.45));border:1px solid rgba(127,220,255,.35);border-radius:6px;text-align:left;color:#f3e6c8;pointer-events:none}
+#ns-hunt .nsv-q small{display:block;font:600 11px "Instrument Sans",system-ui,sans-serif;color:#7fdcff}
+#ns-hunt .nsv-q b{display:block;margin:3px 0 4px;font:600 14px/1.3 "Instrument Sans",system-ui,sans-serif}
+#ns-hunt .nsv-q i{font:500 11px "IBM Plex Mono",monospace;font-style:normal;color:#d8cdb4}
+#ns-hunt .nsv-q kbd{font:600 10px "IBM Plex Mono",monospace;padding:1px 5px;border:1px solid rgba(184,145,79,.6);border-radius:3px}
+#ns-hunt .nsv-q.nsv-late i{color:#ff8a6a}
+#ns-hunt .nsv-comp span.nsv-qm{color:#7fdcff;top:14px;font-size:12px}
+#ns-hunt .nsh-m-vjour,#ns-hunt .nsh-m-vnote{background:rgba(5,10,15,.86)}
+#ns-hunt .nsv-jourpanel{width:min(860px,100%);max-width:860px;text-align:left}
+#ns-hunt .nsv-jourpanel .nsh-kick,#ns-hunt .nsv-jourpanel .nsh-tabs,#ns-hunt .nsv-jourpanel>.nsh-btns{text-align:center;justify-content:center}
+#ns-hunt .nsv-jourpanel .nsv-ptitle{margin:18px 0 12px;text-align:left}
+#ns-hunt .nsv-qh{margin:20px 0 8px;font:600 15px "Instrument Sans",system-ui,sans-serif;color:#ffd9a0}
+#ns-hunt .nsv-qp{margin:0 0 12px;font:400 15px/1.6 "Instrument Sans",system-ui,sans-serif;color:#d8cdb4;max-width:64ch}
+#ns-hunt .nsv-qrow{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 14px;margin:0 0 8px;border:1px solid rgba(184,145,79,.35);border-radius:8px;background:rgba(5,10,15,.45)}
+#ns-hunt .nsv-qrow.nsv-on{border-color:rgba(127,220,255,.6)}
+#ns-hunt .nsv-qrow>div{min-width:0}
+#ns-hunt .nsv-qrow b{display:block;font:600 16px/1.3 "Instrument Sans",system-ui,sans-serif;color:#f3e6c8}
+#ns-hunt .nsv-qrow span{display:block;margin-top:3px;font:400 14px/1.45 "Instrument Sans",system-ui,sans-serif;color:#cbbf9f}
+#ns-hunt .nsv-qrow em{flex:none;font:600 13px "Instrument Sans",system-ui,sans-serif;color:#7fdcff}
+#ns-hunt .nsv-qrow .nsh-btn{flex:none;min-width:0;padding-left:16px;padding-right:16px}
+#ns-hunt .nsv-chs{margin:16px 0 0;padding:0 0 0 26px;columns:2;column-gap:34px;font:400 15px/2 "Instrument Sans",system-ui,sans-serif;color:rgba(216,205,180,.6)}
+#ns-hunt .nsv-chs .nsv-dn{color:#d8cdb4}#ns-hunt .nsv-chs .nsv-dn::after{content:" \2713";color:#8fd89a}#ns-hunt .nsv-chs .nsv-nw{color:#7fdcff}
+#ns-hunt .nsv-maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px}
+#ns-hunt .nsv-maps figure{margin:0}#ns-hunt .nsv-maps canvas{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#ns-hunt .nsv-maps figcaption{margin-top:9px;font:400 14px/1.5 "Instrument Sans",system-ui,sans-serif;color:#e6d9b8}
+#ns-hunt .nsv-maps .nsv-dn{opacity:.5}
+#ns-hunt .nsv-clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+#ns-hunt .nsv-clues>div{padding:12px 14px;border-radius:4px;background:#e6d3a3;color:#2f2010}
+#ns-hunt .nsv-clues b{font:600 15px "Instrument Sans",system-ui,sans-serif}#ns-hunt .nsv-clues p{margin:4px 0 0;font:400 14px/1.5 "Instrument Sans",system-ui,sans-serif;color:#3d2b16}
+#ns-hunt .nsv-ask{margin-top:22px}#ns-hunt .nsv-ask>div{display:flex;flex-wrap:wrap;gap:8px}
+#ns-hunt .nsv-ask .nsh-chipb[aria-pressed=true]{background:#ffd9a0;color:#0b1016}
+#ns-hunt .nsv-qmsg{margin:16px 0 12px;font:500 15px "Instrument Sans",system-ui,sans-serif;color:#7fdcff}
+#ns-hunt .nsv-notepanel{max-width:640px;text-align:left}#ns-hunt .nsv-notepanel>.nsh-btns{justify-content:center;margin-top:30px}
+#ns-hunt .nsv-paper{padding:34px 34px 38px;background:radial-gradient(circle at 40% 30%,#f0e0b4,#d2b076);color:#2f2010;border-radius:2px;box-shadow:0 14px 50px rgba(0,0,0,.6);transform:rotate(-.7deg)}
+#ns-hunt .nsv-paper h3{margin:0 0 12px;font:700 19px "Instrument Sans",system-ui,sans-serif;color:#2f2010}
+#ns-hunt .nsv-paper p{margin:0;font:500 25px/1.35 Caveat,cursive;color:#2f2010}
+#ns-hunt.nsh-touchmode .nsv-q{pointer-events:auto}
+@media (max-width:700px){#ns-hunt .nsv-q{width:180px;padding:7px 10px}#ns-hunt .nsv-q b{font-size:13px}#ns-hunt .nsv-chs{columns:1}#ns-hunt .nsv-paper{padding:24px 20px}#ns-hunt .nsv-qrow{flex-wrap:wrap}}
+@media (max-height:480px){#ns-hunt.nsh-touchmode .nsv-q{width:190px;left:calc(12px + env(safe-area-inset-left));padding:5px 10px 6px}#ns-hunt.nsh-touchmode .nsv-q b{font-size:12px;margin:1px 0 2px}}
+#ns-hunt .nsv-bar b{white-space:nowrap;letter-spacing:.04em}#ns-hunt .nsv-q i{display:block}
+@media (max-width:700px) and (orientation:portrait){#ns-hunt.nsh-touchmode .nsv-hud .nsv-toast{top:52%}}
+@media (max-height:480px){#ns-hunt.nsh-touchmode .nsv-hud .nsv-comp{left:50%;transform:translateX(-50%)}#ns-hunt.nsh-touchmode .nsv-tl .nsv-sub{margin:2px 0 3px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ns-hunt.nsh-touchmode .nsv-tl .nsv-bar{margin-top:2px}#ns-hunt.nsh-touchmode .nsv-tl .nsv-coins{margin-top:4px;font-size:10px;letter-spacing:0;white-space:nowrap}}
+@media (max-width:700px) and (max-height:480px){#ns-hunt.nsh-touchmode .nsv-hud .nsv-toast{width:36vw;max-width:36vw}}
+
 #ns-hunt .nsv-minil{position:absolute;right:18px;top:258px;width:180px;text-align:center;font-size:10px;letter-spacing:.16em;color:#b8914f;text-transform:uppercase}
 #ns-hunt .nsv-prompt{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);font-size:13px;letter-spacing:.08em;color:#f3e6c8;text-shadow:0 1px 6px #000;white-space:nowrap}
 #ns-hunt .nsv-prompt kbd,#ns-hunt .nsv-help kbd,#ns-hunt .nsv-keys kbd{display:inline-block;min-width:20px;padding:1px 6px;margin:0 2px;border:1px solid rgba(255,217,160,.6);border-radius:4px;background:rgba(5,10,15,.6);color:#ffd9a0;font:600 11px "IBM Plex Mono",monospace;text-align:center}
@@ -7064,21 +7108,24 @@ html.nsh-lock{overflow:hidden}
       <div class="nsv-bar nsv-air nsv-airw"><span>Air</span><b>0</b><u><i></i></u></div>
       <div class="nsv-coins"></div>
     </div>
-    <div class="nsv-comp"><span data-a="0" class="nsv-maj">N</span><span data-a="45">NE</span><span data-a="90" class="nsv-maj">E</span><span data-a="135">SE</span><span data-a="180" class="nsv-maj">S</span><span data-a="225">SW</span><span data-a="270" class="nsv-maj">W</span><span data-a="315">NW</span><span data-a="0" class="nsv-wpm"></span></div>
+    <div class="nsv-q"></div>
+    <div class="nsv-comp"><span data-a="0" class="nsv-maj">N</span><span data-a="45">NE</span><span data-a="90" class="nsv-maj">E</span><span data-a="135">SE</span><span data-a="180" class="nsv-maj">S</span><span data-a="225">SW</span><span data-a="270" class="nsv-maj">W</span><span data-a="315">NW</span><span data-a="0" class="nsv-wpm"></span><span data-a="0" class="nsv-qm"></span></div>
     <canvas class="nsv-mini" width="180" height="180"></canvas><div class="nsv-minil"><kbd>M</kbd> sea chart</div>
     <div class="nsv-big"></div>
     <div class="nsv-toast"></div>
     <div class="nsv-prompt"></div>
     <div class="nsv-reel"><div class="nsv-rn">Reel it in</div><div class="nsv-track"><div class="nsv-zone"></div><div class="nsv-fishi"></div></div><div class="nsv-prog"><i></i></div></div>
-    <div class="nsv-help"><kbd>W</kbd><kbd>S</kbd> throttle &nbsp;<kbd>A</kbd><kbd>D</kbd> steer &nbsp;<kbd>Shift</kbd> boost<br><kbd>Mouse</kbd> look &nbsp;<kbd>Wheel</kbd> zoom &nbsp;<kbd>M</kbd> map<br><kbd>E</kbd> dive &nbsp;<kbd>F</kbd> fish &nbsp;<kbd>Q</kbd> eat &nbsp;<kbd>H</kbd> harbour<br><kbd>G</kbd> go ashore near a beach or dock</div>
+    <div class="nsv-help"><kbd>W</kbd><kbd>S</kbd> throttle &nbsp;<kbd>A</kbd><kbd>D</kbd> steer &nbsp;<kbd>Shift</kbd> boost<br><kbd>Mouse</kbd> look &nbsp;<kbd>Wheel</kbd> zoom &nbsp;<kbd>M</kbd> map &nbsp;<kbd>J</kbd> journal<br><kbd>E</kbd> dive &nbsp;<kbd>F</kbd> fish &nbsp;<kbd>Q</kbd> eat &nbsp;<kbd>H</kbd> harbour<br><kbd>G</kbd> go ashore near a beach or dock</div>
     <div class="nsv-touch"><button type="button" data-vk="shift" class="nsv-bst">BOOST</button><div class="nsv-stick" aria-label="Steer"><i></i></div><div class="nsv-pad"><button type="button" data-vk="q" data-tap="1">EAT</button><button type="button" data-vk="m" data-tap="1">MAP</button><button type="button" data-vk="h" data-tap="1">SHOP</button><button type="button" data-vk="g" data-tap="1">LAND</button><button type="button" data-vk="f" data-tap="1">FISH</button><button type="button" data-vk="e" data-tap="1">DIVE</button><button type="button" data-vk="c">DOWN</button><button type="button" data-vk=" ">UP</button><button type="button" data-vk="reel" class="nsv-act">CUT</button></div></div>
   </div>
-  <div class="nsh-menu nsh-m-vmap" role="group" aria-label="Sea chart"><div class="nsh-panel nsv-mappanel"><div class="nsh-kick">Sea chart &middot; gold squares are harbours</div><canvas class="nsv-mapc" width="760" height="760"></canvas><div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vresume">Back to the helm</button></div></div></div>
+  <div class="nsh-menu nsh-m-vmap" role="group" aria-label="Sea chart"><div class="nsh-panel nsv-mappanel"><div class="nsh-kick">Sea chart &middot; gold squares are harbours</div><canvas class="nsv-mapc" width="760" height="760"></canvas><div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vresume">Back to the helm</button><button type="button" class="nsh-btn" data-nsh="vjour">Journal</button></div></div></div>
+  <div class="nsh-menu nsh-m-vjour" role="group" aria-label="Journal"><div class="nsh-panel nsv-jourpanel"></div></div>
+  <div class="nsh-menu nsh-m-vnote" role="group" aria-label="Note"><div class="nsh-panel nsv-notepanel"></div></div>
   <div class="nsh-menu nsh-m-vharb" role="group" aria-label="Harbour"><div class="nsh-panel nsv-harbpanel"></div></div>
   <div class="nsh-menu nsh-m-vdead" role="group" aria-label="Lost at sea"><div class="nsh-panel"><div class="nsh-kick">Lost at sea</div><h2 class="nsh-title nsv-deadt">Shipwrecked</h2><p class="nsh-lede nsv-deadm"></p><div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vwake">Wake up</button><button type="button" class="nsh-btn" data-nsh="vexit">Main menu</button></div></div></div>
   <div class="nsh-menu nsh-m-vpause" role="group" aria-label="Paused"><div class="nsh-panel"><div class="nsh-kick">Open sea</div><h2 class="nsh-title">Paused</h2>
-    <div class="nsv-keys"><span><kbd>W</kbd><kbd>S</kbd></span><span>throttle and reverse</span><span><kbd>A</kbd><kbd>D</kbd></span><span>steer</span><span><kbd>Shift</kbd></span><span>boost (jet ski, speedboat) &middot; swim faster</span><span><kbd>E</kbd></span><span>dive in, climb aboard, open chests</span><span><kbd>Space</kbd> <kbd>C</kbd></span><span>swim up and down</span><span><kbd>Click</kbd></span><span>speargun underwater &middot; cannons &middot; horn</span><span><kbd>F</kbd></span><span>cast, then click to hook and hold to reel</span><span><kbd>Q</kbd></span><span>eat your best fish</span><span><kbd>M</kbd> <kbd>H</kbd></span><span>sea chart &middot; harbour (at a gold dock)</span></div>
-    <div class="nsh-envrow"></div><div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vresume">Resume</button><button type="button" class="nsh-btn" data-nsh="vmap">Sea chart</button><button type="button" class="nsh-btn" data-nsh="vexit">Main menu</button></div></div></div>
+    <div class="nsv-keys"><span><kbd>W</kbd><kbd>S</kbd></span><span>throttle and reverse</span><span><kbd>A</kbd><kbd>D</kbd></span><span>steer</span><span><kbd>Shift</kbd></span><span>boost (jet ski, speedboat) &middot; swim faster</span><span><kbd>E</kbd></span><span>dive in, climb aboard, open chests</span><span><kbd>Space</kbd> <kbd>C</kbd></span><span>swim up and down</span><span><kbd>Click</kbd></span><span>speargun underwater &middot; cannons &middot; horn</span><span><kbd>F</kbd></span><span>cast, then click to hook and hold to reel</span><span><kbd>Q</kbd></span><span>eat your best fish</span><span><kbd>M</kbd> <kbd>H</kbd></span><span>sea chart &middot; harbour (at a gold dock)</span><span><kbd>J</kbd></span><span>journal: story, jobs, maps, clues</span></div>
+    <div class="nsh-envrow"></div><div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vresume">Resume</button><button type="button" class="nsh-btn" data-nsh="vjour">Journal</button><button type="button" class="nsh-btn" data-nsh="vmap">Sea chart</button><button type="button" class="nsh-btn" data-nsh="vexit">Main menu</button></div></div></div>
   <div class="nsh-menu nsh-m-pause" role="group" aria-label="Paused">
     <div class="nsh-panel">
       <div class="nsh-kick">The sea waits</div>
@@ -7159,7 +7206,7 @@ html.nsh-lock{overflow:hidden}
     vHull: q('.nsv-hull i'), vHullN: q('.nsv-hull b'), vHp: q('.nsv-hp i'), vHpN: q('.nsv-hp b'), vFood: q('.nsv-food i'), vFoodN: q('.nsv-food b'),
     vAirW: q('.nsv-airw'), vAir: q('.nsv-air i'), vAirN: q('.nsv-air b'), vCoins: q('.nsv-coins'), vPrompt: q('.nsv-prompt'), vComp: q('.nsv-comp'),
     vMini: q('.nsv-mini'), vMapC: q('.nsv-mapc'), vReel: q('.nsv-reel'), vReelName: q('.nsv-rn'), vZone: q('.nsv-zone'), vFishI: q('.nsv-fishi'), vProg: q('.nsv-prog i'),
-    vDeadT: q('.nsv-deadt'), vDeadM: q('.nsv-deadm'), mVMap: q('.nsh-m-vmap'), mVHarb: q('.nsh-m-vharb'), mVDead: q('.nsh-m-vdead'), mVPause: q('.nsh-m-vpause')
+    vDeadT: q('.nsv-deadt'), vDeadM: q('.nsv-deadm'), mVMap: q('.nsh-m-vmap'), mVJour: q('.nsh-m-vjour'), mVNote: q('.nsh-m-vnote'), vQ: q('.nsv-q'), mVHarb: q('.nsh-m-vharb'), mVDead: q('.nsh-m-vdead'), mVPause: q('.nsh-m-vpause')
   };
 
   // ------------------------------------------------------------------ the keeper's locker (coins, guns, skins; kept in this browser)
@@ -9741,7 +9788,7 @@ html.nsh-lock{overflow:hidden}
   function toast(t) { el.toast.textContent = t; el.toast.classList.add('nsh-on'); G.toastT = 2.4; }
 
   // ------------------------------------------------------------------ menus
-  var MENUS = { load: 'mLoad', start: 'mStart', pause: 'mPause', up: 'mUp', over: 'mOver', shop: 'mShop', vmap: 'mVMap', vharb: 'mVHarb', vdead: 'mVDead', vpause: 'mVPause' };
+  var MENUS = { load: 'mLoad', start: 'mStart', pause: 'mPause', up: 'mUp', over: 'mOver', shop: 'mShop', vmap: 'mVMap', vjour: 'mVJour', vnote: 'mVNote', vharb: 'mVHarb', vdead: 'mVDead', vpause: 'mVPause' };
   var curMenu = null, shopFrom = 'start', shopTab = 'guns', shopW = 0;
   function showMenu(name) {
     curMenu = name;
@@ -9960,7 +10007,7 @@ html.nsh-lock{overflow:hidden}
       e.preventDefault();
       if (!G) { close(); return; }
       if (curMenu === 'shop') { shopBack(); e.stopPropagation(); return; }
-      if (curMenu === 'vmap' || curMenu === 'vharb' || curMenu === 'vpause') { vResume(); e.stopPropagation(); return; }
+      if (curMenu === 'vmap' || curMenu === 'vjour' || curMenu === 'vnote' || curMenu === 'vharb' || curMenu === 'vpause') { vResume(); e.stopPropagation(); return; }
       if (G.mode === 'voyage') { vPause(); e.stopPropagation(); return; }
       if (G.mode === 'vmenu') { e.stopPropagation(); return; }
       if (G.mode === 'playing' && !G.picking) pause();
@@ -9971,6 +10018,7 @@ html.nsh-lock{overflow:hidden}
       gameKey = true;
     } else if (G && G.mode === 'vmenu' && (k === 'm' || k === 'M') && curMenu === 'vmap') { vResume(); gameKey = true; }
     else if (G && G.mode === 'vmenu' && (k === 'h' || k === 'H') && curMenu === 'vharb') { vResume(); gameKey = true; }
+    else if (G && G.mode === 'vmenu' && (((k === 'j' || k === 'J') && curMenu === 'vjour') || ((k === 'e' || k === 'E') && curMenu === 'vnote' && !e.repeat))) { vResume(); gameKey = true; }
     else if (G && G.mode === 'playing') {
       if (G.picking && /^[1-3]$/.test(k)) { var u = G.upPicks && G.upPicks[+k - 1]; if (u) pickUpgrade(u); }
       else if (/^[1-8]$/.test(k)) switchTo(+k - 1);
@@ -10051,7 +10099,7 @@ html.nsh-lock{overflow:hidden}
     function set(k, t) { var n = TB[k]; if (!n || n._t === t) return; n._t = t; n.style.visibility = t ? 'visible' : 'hidden'; if (t) n.textContent = t; else { n.classList.remove('nsh-down'); VK[k] = false; } }
     var hold = R && R.type === 'kraken' && R.st === 'hold' && !walk && !dive;
     set('reel', walk ? null : F ? (F.st === 'bite' ? 'HOOK' : F.st === 'reel' ? 'REEL' : null) : dive ? 'SPEAR' : hold ? 'CUT' : d.cannons ? 'FIRE' : d.liner ? 'HORN' : null);
-    set('e', walk ? (V.focus ? 'USE' : null) : dive ? (V.near ? 'OPEN' : V.nearR ? 'TAKE' : near ? 'BOARD' : null) : subm ? (V.near ? 'GRAB' : null) : F ? null : 'DIVE');
+    set('e', walk ? (DLG ? 'NEXT' : V.focus ? (V.focus.kind === 'npc' ? 'TALK' : 'USE') : null) : dive ? (V.near ? 'OPEN' : V.nearR ? 'TAKE' : near ? 'BOARD' : null) : subm ? (V.near ? 'GRAB' : null) : F ? null : 'DIVE');
     set('g', walk ? (near ? 'BOARD' : null) : !dive && !subm && V.shore ? 'LAND' : null);
     set('f', walk || dive || subm ? null : F ? (F.st === 'reel' ? null : 'STOP') : 'FISH');
     set(' ', walk ? 'JUMP' : dive || subm ? 'UP' : null);
@@ -10066,10 +10114,11 @@ html.nsh-lock{overflow:hidden}
   }
   function touchPrompt() {
     var V = VL, F = G.fishing;
+    if (DLG) return '';
     if (V.walk) return V.focus ? vPropLabel(V.focus) : '';
     if (F) return F.st === 'bite' ? 'Tap HOOK!' : F.st === 'reel' ? 'Hold REEL to keep the fish in the green' : 'Waiting for a bite…';
     if (V.rareM && V.rareM.prompt) return touchText(V.rareM.prompt);
-    if (V.near) return 'A treasure chest is in reach'; if (V.nearR) return 'A golden relic is in reach';
+    if (V.near) return 'A treasure chest is in reach'; if (V.nearR) return V.nearR.kind === 'qitem' ? vPropLabel(V.nearR) : 'A golden relic is in reach';
     return '';
   }
 
@@ -10101,7 +10150,10 @@ html.nsh-lock{overflow:hidden}
     else if (a === 'vwake') vWake();
     else if (a === 'vexit') vExit();
     else if (a === 'vmap') vOpenMap();
+    else if (a === 'vjour') vOpenJournal();
   });
+  root.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-q]'); if (b && VL) qClick(b.getAttribute('data-q')); });
+  tbtn(el.vQ, function () { if (TOUCHMODE && VL && G && G.mode === 'voyage') vOpenJournal(); });
   el.vMapC.addEventListener('click', function (e) { if (VL) vMapClick(e); });
   root.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-env],[data-buy],[data-shoptab],[data-sw],[data-tint]');
@@ -10246,7 +10298,7 @@ html.nsh-lock{overflow:hidden}
   // curve patched in, so the baked models need no textures of their own.
   var SU = null, NZ = null, NZN = 256;
   function gfxInit() {
-    var N = NZN, d = new Uint8Array(N * N * 4), i, j, k;
+    var N = NZN, d = new Uint8Array(N * N * 4), fl = new Float32Array(N * N * 4), i, j, k;
     function lat(n, seed) {
       var r = srand(seed * 7919), a = new Float32Array(n * n); for (var q = 0; q < 9; q++) r(); for (q = 0; q < n * n; q++) a[q] = r();
       return function (x, y) { x *= n; y *= n; var x0 = Math.floor(x), y0 = Math.floor(y), u = x - x0, v = y - y0; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); var x1 = (x0 + 1) % n, y1 = (y0 + 1) % n; return (a[y0 * n + x0] * (1 - u) + a[y0 * n + x1] * u) * (1 - v) + (a[y1 * n + x0] * (1 - u) + a[y1 * n + x1] * u) * v; };
@@ -10260,10 +10312,18 @@ html.nsh-lock{overflow:hidden}
       var cx = Math.floor(x * C), cy = Math.floor(y * C), f1 = 9, f2 = 9;
       for (var b = -1; b < 2; b++) for (var a = -1; a < 2; a++) { var id = ((cy + b + C) % C) * C + (cx + a + C) % C, ex = cx + a + px[id] - x * C, ey = cy + b + py[id] - y * C, e = Math.sqrt(ex * ex + ey * ey); if (e < f1) { f2 = f1; f1 = e; } else if (e < f2) f2 = e; }
       d[o] = clamp((f - 0.5) * 1.75 + 0.5, 0, 1) * 255; d[o + 1] = clamp(n[4] * 0.45 + n[5] * 0.55, 0, 1) * 255; d[o + 2] = Math.exp(-(f2 - f1) * 6.5) * 255; d[o + 3] = clamp(rd * 1.35 - 0.12, 0, 1) * 255;
+      fl[o] = clamp((f - 0.5) * 1.75 + 0.5, 0, 1); fl[o + 1] = clamp(n[4] * 0.45 + n[5] * 0.55, 0, 1); fl[o + 2] = Math.exp(-(f2 - f1) * 6.5); fl[o + 3] = clamp(rd * 1.35 - 0.12, 0, 1);
     }
     NZ = d;
-    var t = new T.DataTexture(d, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, W.R.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
-    SU = { uNz: { value: t }, uWT: { value: 0 }, uCau: { value: 0 }, uSkyH: { value: new T.Color(0.7, 0.8, 0.9) }, uSkyT: { value: new T.Color(0.2, 0.4, 0.7) }, uSunV: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Color(0, 0, 0) } };
+    var t = new T.DataTexture(d, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, W.R.capabilities.getMaxAnisotropy());
+    // 256 steps are too few for bumps seen from a hand's width away: use half floats where the card has them
+    var tf = t;
+    if (W.R.capabilities.isWebGL2) {
+      var half = function (a) { var u = new Uint16Array(a.length); for (var h = 0; h < a.length; h++) { var v = a[h]; if (v < 6.2e-5) { u[h] = Math.round(v * 16777216); continue; } var e2 = Math.floor(Math.log2(v)), m2 = Math.round((v / Math.pow(2, e2) - 1) * 1024); if (m2 === 1024) { m2 = 0; e2++; } u[h] = ((e2 + 15) << 10) | m2; } return u; };
+      tf = new T.DataTexture(half(fl), N, N, T.RGBAFormat, T.HalfFloatType); tf.wrapS = tf.wrapT = T.RepeatWrapping; tf.magFilter = tf.minFilter = T.LinearFilter; tf.generateMipmaps = false; tf.needsUpdate = true;
+    }
+    t.needsUpdate = true;
+    SU = { uNz: { value: t }, uNh: { value: tf }, uWT: { value: 0 }, uCau: { value: 0 }, uSkyH: { value: new T.Color(0.7, 0.8, 0.9) }, uSkyT: { value: new T.Color(0.2, 0.4, 0.7) }, uSunV: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Color(0, 0, 0) } };
     // fog: above water as before; below (flagged by a negative density) it darkens downward and glows upward
     var C2 = T.ShaderChunk;
     C2.fog_pars_vertex = '#ifdef USE_FOG\n varying vec3 vFgV;\n#endif';
@@ -10275,7 +10335,9 @@ html.nsh-lock{overflow:hidden}
   var UWG = 'float uwG(float y){return mix(0.4,1.6,smoothstep(-0.8,0.95,y));}\nvec3 uwS(vec3 d,vec3 s){float k=max(dot(d,normalize(s*vec3(0.75,1.0,0.75))),0.0);return vec3(0.3,0.62,0.6)*(pow(k,7.0)*0.3+pow(k,60.0)*0.35);}\n';
   var CAUS = 'float caus(vec2 p,float t){p+=(texture2D(uNz,p*0.045+t*0.008).rg-0.5)*3.2;float a=texture2D(uNz,p*0.061+vec2(t*0.011,t*0.007)).b;float b=texture2D(uNz,p*0.083+vec2(-t*0.009,t*0.012)+0.37).b;return min(a,b)*0.85+a*b*0.55;}\n';
   var SURF_PARS = 'varying vec3 vWp;varying vec3 vWn;uniform sampler2D uNz;uniform float uWT;uniform float uCau;uniform vec3 uSkyH;uniform vec3 uSkyT;uniform vec3 uSunV;uniform vec3 uSunK;\n' + CAUS +
-    'vec4 nz3(vec3 p,vec3 w){return texture2D(uNz,p.zy)*w.x+texture2D(uNz,p.xz)*w.y+texture2D(uNz,p.xy)*w.z;}\n' +
+    '#if __VERSION__ >= 300\n#define NZ0(p) textureLod(uNz,p,0.0)\n#define NZF(p) textureLod(uNh,p,0.0)\n#else\n#define NZ0(p) texture2D(uNz,p,-8.0)\n#define NZF(p) texture2D(uNh,p)\n#endif\nuniform sampler2D uNh;\n' +
+    'vec4 tzS(vec2 p){vec2 q=p*256.0-0.5,f=fract(q);q-=f;vec2 e=1.0-f,w0=e*e*e/6.0,w1=0.66667-0.5*f*f*(2.0-f),w3=f*f*f/6.0,w2=1.0-w0-w1-w3,g0=w0+w1,g1=w2+w3,a=(q+w1/g0-0.5)/256.0,b=(q+w3/g1+1.5)/256.0;return (NZF(a)*g0.x+NZF(vec2(b.x,a.y))*g1.x)*g0.y+(NZF(vec2(a.x,b.y))*g0.x+NZF(b)*g1.x)*g1.y;}\n' +
+    'vec4 nz3(vec3 p,vec3 w){vec3 k=fwidth(p)*256.0;vec4 r=texture2D(uNz,p.zy)*w.x+texture2D(uNz,p.xz)*w.y+texture2D(uNz,p.xy)*w.z;float n=1.0-smoothstep(0.2,0.5,max(k.x,max(k.y,k.z)));if(n>0.0){if(w.x>0.12)r+=(tzS(p.zy)-NZ0(p.zy))*w.x*n;if(w.y>0.12)r+=(tzS(p.xz)-NZ0(p.xz))*w.y*n;if(w.z>0.12)r+=(tzS(p.xy)-NZ0(p.xy))*w.z*n;}return r;}\n' +
     'vec3 bumpN(vec3 n,float h){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,n),r2=cross(n,sx);float dt=dot(sx,r1);dt*=gl_FrontFacing?1.0:-1.0;vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*n-g);}\n' +
     'vec3 shoul(vec3 c){c=max(c,0.0);vec3 k=step(0.68,c);return mix(c,0.68+0.32*(1.0-exp(-(c-0.68)/0.32)),k);}\n';
   // what each kind of surface is made of. In: base colour b. Out: b, sH (height, metres), sS (gloss), sE (glow)
@@ -10990,7 +11052,7 @@ html.nsh-lock{overflow:hidden}
     vPlaceAtDock(v.dock);
     W.sea.material.uniforms.uVoy.value = 1;
     V.walk = null; V.g.visible = true; V.hp = 100; V.air = 60; G.vdive = false; V.fish = V.fish; G.fishing = null; V.dv = null; V.oy = 0; V.op = 0.05; V.lookT = 0;
-    V.creatures.forEach(vKill); V.creatures = []; V.evT = rnd(12, 20);
+    V.creatures.forEach(vKill); V.creatures = []; V.evT = rnd(12, 20); qInit();
     W.vm.forEach(function (g) { g.visible = false; }); W.vmHolder.visible = false;
     showMenu(null); setPlayingClass(false); root.classList.add('nsh-voyage');
     el.vHelp.style.opacity = '1'; V.helpT = 14;
@@ -11379,13 +11441,14 @@ html.nsh-lock{overflow:hidden}
       V.creatures.forEach(function (c) { if (!hit2 && !c.dead && c.surf && c.kind === 'fin' && Math.hypot(c.pos.x - bp.x, c.pos.z - bp.z) < 4.5 && bp.y < wh + 3) hit2 = c; });
       if (hit2) { hit2.hp = 1; vHitCreature(hit2, bp); }
       else if (bp.y < wh + 8 && vRareHit(bp, 3, 3)) hit2 = true;
+      if (bp.y < wh + 1.5) qBall(bp);
       if (bp.y < wh || hit2) { fxSplash(W.tmpV.set(bp.x, wh, bp.z), 30, 2.6); SFX.splash(false); W.S.remove(b.m); V.balls.splice(i, 1); i--; }
     }
   }
   function segD(c, q) { var L = 4.2 * (c.sc || 1), fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), dx = q.x - c.pos.x, dy = q.y - c.pos.y, dz = q.z - c.pos.z, t = clamp(dx * fx + dz * fz, -L, L); return Math.hypot(dx - fx * t, dy, dz - fz * t); }
   function vHitCreature(c, pt) {
     c.hp -= 1; fxBlood(pt); SFX.kill && SFX.kill();
-    if (c.hp <= 0) { c.dead = true; c.stT = 0; c.surf = false; var n = c.type === 'hammer' ? 60 : 35; vCoins(n, 'Shark down'); }
+    if (c.hp <= 0) { c.dead = true; c.stT = 0; c.surf = false; var n = c.type === 'hammer' ? 60 : 35; vCoins(n, 'Shark down'); qEvent('shark'); }
     else { c.st = 'flee'; c.stT = 0; }
   }
   // -------------------------------------------------------------- fishing
@@ -11461,7 +11524,7 @@ html.nsh-lock{overflow:hidden}
     var v = vLock(); vFishStop(true);
     var w = Math.round(s.w * rnd(0.6, 1.6) * 10) / 10;
     v.dex[s.id] = (v.dex[s.id] || 0) + 1;
-    if (s.bottle) { var n = Math.round(rnd(60, 260)); vCoins(n, 'A note inside: treasure'); }
+    if (s.bottle) { if (Math.random() < 0.6 && qGiveMap()) vToast('There is a treasure map in the bottle!', 3); else { var n = Math.round(rnd(60, 260)); vCoins(n, 'A note inside: treasure'); } }
     else { v.bag.push({ id: s.id, w: w }); vToast('Caught: ' + s.name + '  ·  ' + w + ' kg  ·  ' + s.rar, 3); }
     saveLocker(); SFX.kill && SFX.kill();
     var bp = VL.bob.position; fxSplash(W.tmpV.set(bp.x, 0, bp.z), 16, 1.5);
@@ -11640,8 +11703,16 @@ html.nsh-lock{overflow:hidden}
     var best = -99, bi = null;
     for (var k = 0; k < HMS.length; k++) { var e = HMS[k]; if (x < e.ax0 || x > e.ax1 || z < e.az0 || z > e.az1) continue; var g = hmSample(e, x, z); if (g > best) { best = g; bi = e.isle; } }
     if (best < 1.2 && x > -34.6 && x < -31.4 && z < -435.8 && z > -453.2) { best = 1.2; bi = isleDef('town'); } // the pier
+    if (VL && VL.walk && VL.walk.pos.y > 14 && z < -1310 && z > -1319 && x > -1319 && x < -1282) { var fs = fortStep(x, z); if (fs > best) { best = fs; bi = isleDef('fort'); } }
     if (VL) VL.gIsle = bi;
     return best;
+  }
+  // [centre line across, start, end, height at start, height at end, runs along x?]
+  var FORT_RAMPS = [[-1317.4, -1310.3, -1315.9, 15.2, 17.95, 0], [-1317.2, -1310.2, -1315.6, 15.2, 17.95, 1], [-1317.0, -1290.2, -1284.6, 15.2, 18.2, 1], [-1283.2, -1310.3, -1315.9, 15.2, 17.95, 0]];
+  function fortStep(x, z) {
+    if (x > -1305 && x < -1295 && z > -1318.3 && z < -1315.3) return 15.2;
+    var h = -99; FORT_RAMPS.forEach(function (r) { var a = r[5] ? z : x, b = r[5] ? x : z, t = (b - r[1]) / (r[2] - r[1]); if (Math.abs(a - r[0]) < 0.85 && t >= 0 && t <= 1.12) h = Math.max(h, r[3] + (r[4] - r[3]) * Math.min(1, t)); });
+    return h;
   }
   function vSnap(x, z, lo, hi, maxR) {
     for (var r = 0; r <= (maxR || 30); r += 1.5) {
@@ -11656,7 +11727,7 @@ html.nsh-lock{overflow:hidden}
     return null;
   }
   var NPCS = {
-    salt: { name: 'Old Salt', shirt: 0x2a5a8a, hat: 0x1b1d20, skin: 0xd8a888, lines: ['Forty years I kept that light. The sea still surprises me.', 'Sharks come up at night. Keep your lantern lit and your spear close.', 'There are relics out there. Six of them, they say. Gold, all of it.', 'The fort to the far north-west is full of pirates. Mostly harmless. Mostly.'] },
+    salt: { name: 'Old Salt', shirt: 0x2a5a8a, hat: 0x1b1d20, skin: 0xd8a888, lines: ['Forty years I rowed supplies out to that light. The sea still surprises me.', 'Sharks come up at night. Keep your lantern lit and your spear close.', 'There are relics out there. Six of them, they say. Gold, all of it.', 'The fort to the far north-west is full of pirates. Mostly harmless. Mostly.'] },
     pell: { name: 'Ranger Pell', shirt: 0x3a5a2a, hat: 0x5a3a24, skin: 0xe0b090, lines: ['Dig where the red X is. Somebody always buries something.', 'Pine Isle was a farm once. Now it is just me and the gulls.', 'Shells wash up on every beach. Collect them all and the traders pay well.'] },
     lin: { name: 'Harbourmaster Lin', shirt: 0xf2f0ea, hat: 0x1d3550, skin: 0xc89070, lines: ['Welcome to Harbour Town. Boats, paint and fish market are at the stall.', 'A trawler pays for itself. Nets do the work while you steer.', 'Ever seen a ship with no crew sail into the fog? Neither have I. Officially.'] },
     marisol: { name: 'Marisol', shirt: 0xe86a2a, hat: 0xf2c21a, skin: 0xb07850, lines: ['Palm Cay! Best coconuts on the sea. Crack one open, they are free.', 'Have a nap in the hammock if the sun gets too much.', 'Divers say there is a whole city under the waves to the far south-west.'] },
@@ -11672,9 +11743,470 @@ html.nsh-lock{overflow:hidden}
     palm: [['npc', -6, 2, { id: 'marisol' }], ['stall', -12, -6], ['fire', 4, 8], ['coco', 12, 10], ['coco', -16, 8], ['coco', 20, -6], ['shell', 30, -14], ['shell', -36, 6], ['shell', 10, 24], ['dig', -20, -12, { id: 'd_palm' }], ['hammock', 14, -4]],
     volc: [['relic', 0, 18, { id: 'r_volc', lo: 30 }], ['fire', -50, -40], ['shell', -70, -55], ['dig', 40, -60, { id: 'd_volc' }]],
     skull: [['relic', 0, -14, { id: 'r_skull' }], ['dig', 10, 8, { id: 'd_skull' }], ['fire', -8, 6]],
-    ice: [['npc', 0, -10, { id: 'warden' }], ['fire', 4, -12], ['dig', 39, 2, { id: 'd_ice' }], ['shell', -24, -18]],
+    ice: [['npc', 0, -10, { id: 'warden' }], ['fire', 16, -40], ['dig', 39, 2, { id: 'd_ice' }], ['shell', -24, -18]],
     atoll: [['coco', 70, 0], ['coco', -29, 64], ['coco', -45, -54], ['shell', 60, 30], ['shell', -66, 20], ['shell', 10, -65], ['dig', -70, 0, { id: 'd_atoll' }], ['hammock', 42, -56]]
   };
+  // ================================================================== quests: the story, jobs for villagers, treasure maps, cargo runs
+  // Everything here is data; quest engine below reads it. at: [x, z] is snapped to ground you can stand on,
+  // uw puts it on the sea bed, sea floats it on the waves.
+  var QCLUE = {
+    page: ['Marlow\'s last page', 'It sings when the lamp turns, and it is closer every night. Tonight I try the one thing I have not tried.'],
+    clock: ['The ship\'s clock', 'The clock of the Grey Heron stopped at 1:50, the minute she struck the reef.'],
+    log: ['Vex\'s watch log', 'The light went out at 2:10. Soon after, a small boat with one lantern left the rock and headed east.'],
+    ice: ['The ice beacons', 'Whatever was singing swam toward the light. When the light went dark, it turned back.'],
+    key: ['The lamp room key', 'Tied to a cork with a keeper\'s knot. The tag says: locked from the inside, left by the window. H.M.'],
+    carving: ['The temple carving', 'A crowned fish rises from the deep. All along the shore, people are putting out their own fires.'],
+    peach: ['Tinned peaches', 'Somebody leaves coins in Marisol\'s jar, takes a tin of peaches and rows east. One palm, he says, and no neighbours.']
+  };
+  var QNOTE = {
+    page: ['A torn logbook page', 'Clear night. No wind.\n\nIt sings when the lamp turns, and it is closer every night. The radio hears it near 1390. Nobody believes me.\n\nTonight I try the one thing I have not tried.\n\nIf Bosun comes back without me, he likes the peaches.\n\nH. Marlow'],
+    clock: ['The clock of the Grey Heron', 'Brass, heavy, full of sand. The glass is cracked and the hands have not moved since the ship struck.\n\nThey point to ten minutes to two.'],
+    key: ['A key on a cork float', 'Somebody wanted this to be found. The knot is one that keepers use, and a paper tag is sealed in wax.\n\nLamp room. Locked from the inside, left by the window.\nSorry about the window.\n\nH.M.'],
+    carving: ['The oldest wall in the temple', 'A fish as big as a hill rises from the deep. It wears a crown, and over the crown hangs one small light.\n\nAll along the shore, people stand with buckets.\n\nThey are not running. They are putting out their own fires.']
+  };
+  var QCH = ['', 'The dark lamp', 'Ten to two', 'The captain\'s log', 'What the ice heard', 'The secret cove', 'Older than the lamp', 'Tinned peaches', 'Put it together', 'One palm, no neighbours', 'The singer', 'Light the lamp'];
+  var QMAIN = {
+    id: 'main', name: 'The Night the Light Went Out', main: true, steps: [
+      { ch: 1, t: 'talk', npc: 'salt', obj: 'Talk to Old Salt at Lighthouse Rock', say: ['You are new. Good. New people still ask questions.', 'Harold Marlow kept this light for twenty-six years. Then one night the lamp went dark, and in the morning he was gone. So was his cat.', 'Everybody has a story about it. Nobody has looked. His logbook is torn, and the wind took the last page.', 'It cannot have gone far. Have a look around the rock.'] },
+      { ch: 1, t: 'find', obj: 'Find the torn page on Lighthouse Rock', items: [{ g: 'page', at: [-6, 5], hi: 4, label: 'read the torn page' }], note: 'page', clue: 'page', pay: 150 },
+      { ch: 2, t: 'talk', npc: 'lin', obj: 'Ask Harbourmaster Lin about that night', say: ['Marlow? Officially, he left his post.', 'A ship called the Grey Heron hit the reef that same night. All nine crew rowed home, cold and very cross.', 'People blame the dark lamp for it. I never checked the times. That is not a thing I enjoy saying.', 'Her clock would know. She lies on Wreck Reef, between here and the lighthouse. It is not deep.'] },
+      { ch: 2, t: 'find', obj: 'Dive at Wreck Reef and find the ship\'s clock', items: [{ g: 'clock', at: [-74, -118], uw: 1, label: 'take the ship\'s clock' }], note: 'clock', clue: 'clock', pay: 400 },
+      { ch: 3, t: 'talk', npc: 'vex', obj: 'Ask Captain Vex at Fort Blackwall what the watch saw', say: ['The night the light went out? Of course I saw it. I see everything. I have a very large telescope.', 'You do not believe me. Go on, then. Climb the ramp, walk the wall to the far corner and look through it. After that we talk.'] },
+      { ch: 3, t: 'use', kind: 'tele', near: 'fort', obj: 'Look through the telescope on top of the fort\'s east wall' },
+      { ch: 3, t: 'talk', npc: 'vex', obj: 'Go back to Captain Vex', clue: 'log', pay: 500, say: ['See? You can count the gulls on Lighthouse Rock from up there.', 'Here is my watch log. Ten past two, light goes out. Then a small boat with one lantern leaves the rock, heading east.', 'East! There is nothing out east but coconuts.', 'The Frost Warden was up that night too. She listens to the ice. Yes, listens. Ask her.'] },
+      { ch: 4, t: 'talk', npc: 'warden', obj: 'Visit the Frost Warden on Frost Isle', say: ['You came all this way to ask about a sound. I like you already.', 'There are three old beacons on this island. When they burn, the ice remembers what it heard. That is how my grandmother put it.', 'I would say the heat makes the ice ring. Light all three and come back.'] },
+      { ch: 4, t: 'find', obj: 'Light the three ice beacons', items: [{ g: 'brazier', at: [-1470, -500], stay: 1, label: 'light the beacon' }, { g: 'brazier', at: [-1512, -520], stay: 1, label: 'light the beacon' }, { g: 'brazier', at: [-1486, -480], stay: 1, label: 'light the beacon' }] },
+      { ch: 4, t: 'talk', npc: 'warden', obj: 'Listen with the Frost Warden', clue: 'ice', pay: 600, say: ['Quiet now. There. Do you hear it? Low, like somebody humming in another room.', 'It moves. It comes in from the south, toward the lighthouse, every time the beam goes round.', 'And here the lamp goes dark. It stops. It turns away.', 'It was following the light. Hermit Bo finds everything that floats. Ask in Smugglers Cove, far to the east.'] },
+      { ch: 5, t: 'talk', npc: 'bo', obj: 'Find Hermit Bo in Smugglers Cove', say: ['Who told you about the cove? Never mind. Everybody knows about the cove.', 'A key washed in, the morning after. Tied to a cork. Somebody wanted it to float.', 'I put it at the back of the cave, near the shiny thing. I do not touch the shiny thing. Bring a brave face.'] },
+      { ch: 5, t: 'find', obj: 'Find the key at the back of the cave', items: [{ g: 'key', at: [1897, -1672], label: 'take the key' }], note: 'key', clue: 'key', pay: 600 },
+      { ch: 6, t: 'talk', npc: 'tika', obj: 'Ask Tika at Emerald Jungle about the thing that sings', say: ['A thing that sings and follows lights? My grandmother had a song about that. It was not a happy song.', 'The temple on the hill has a wall about it. The oldest wall. Climb the steps and look for yourself.', 'Then come and tell me it is only a fish. Everybody says that. Quietly.'] },
+      { ch: 6, t: 'find', obj: 'Climb to the temple and read the old carving', items: [{ g: 'slab', at: [2086, 609], lo: 38, label: 'read the carving' }], note: 'carving', clue: 'carving', pay: 700 },
+      { ch: 7, t: 'talk', npc: 'marisol', obj: 'Ask Marisol at Palm Cay who sails out here', clue: 'peach', pay: 400, say: ['A man with a lantern and a cat? No. No. Hm.', 'But every month somebody leaves coins in my jar and takes one tin of peaches. Peaches! I sell coconuts. I only stock them for that jar.', 'I called after him once. I asked where he lives. One palm, he said, and no neighbours. Then he rowed off east.'] },
+      { ch: 8, t: 'solve', obj: 'Work out what happened. Open your journal' },
+      { ch: 9, t: 'talk', npc: 'marlow', obj: 'Find Harold Marlow', pay: 1000, say: ['Well. Somebody finally read the page.', 'Yes, I put it out. I shut the door, climbed out of the window and rowed. I needed it to follow my lantern and not the harbour.', 'The Grey Heron was already on the reef by then. It sang her there. I have wanted to tell somebody that for a very long time.', 'It is called the Lantern Queen. I have led it in circles ever since. I am tired, and Bosun is sick of peaches.', 'You have a boat, and you have a spear. It wakes at night, over the Abyss, far to the south. Aim for the light on its head.'] },
+      { ch: 10, t: 'slay', rare: 'queen', obj: 'Sail to the Abyss, dive, and beat the Lantern Queen', pay: 2500 },
+      { ch: 11, t: 'find', obj: 'Go home and light the lamp at Lighthouse Rock', items: [{ g: 'lever', at: [-6.5, 2], hi: 4, label: 'light the lamp' }], fin: 1 }
+    ]
+  };
+  var QJOBS = [
+    { id: 'buoys', from: 'salt', name: 'Five dark buoys', intro: ['Since you have a boat, and I have a bad knee.', 'The five buoys around this rock have gone dark. Sail up close to each one and give it a light.'],
+      steps: [{ t: 'sail', obj: 'Sail close to the five dark buoys', items: [[95, 62], [-62, 112], [-140, -36], [48, -112], [132, -52]] }], pay: 600, map: 'pine', end: 'Five out of five. The old rock looks like itself again. Here, a map. I am too old for digging.' },
+    { id: 'pegs', from: 'pell', name: 'Somebody moved my markers', intro: ['I measured this whole island. Three pegs, all exact.', 'Then the gulls pulled them up. Or the wind. Or my cousin. Find the three pegs for me, would you?'],
+      steps: [{ t: 'find', obj: 'Find three survey pegs on Pine Isle', items: [{ g: 'peg', at: [-212, -232], label: 'pull up the peg' }, { g: 'peg', at: [-172, -236], label: 'pull up the peg' }, { g: 'peg', at: [-204, -262], label: 'pull up the peg' }] }, { t: 'talk', npc: 'pell', obj: 'Take the pegs back to Ranger Pell' }], pay: 500, map: 'palm', end: 'All three! Pine Isle is exactly the size I thought it was. Take this map. It is not even of my island.' },
+    { id: 'med', from: 'lin', name: 'Urgent medicine', intro: ['You sail fast? The Frost Warden has a fever, and this medicine does not keep.', 'Get it to Frost Isle before the ice in the box melts. If you own a faster boat, today is the day for it.'],
+      steps: [{ t: 'talk', npc: 'warden', time: 1, obj: 'Bring the medicine to the Frost Warden' }], pay: 1200, end: 'It tastes terrible, so it must be working. Tell Lin I said thank you. Tell Lin it was not a fever, I was only cross.' },
+    { id: 'soup', from: 'marisol', name: 'Festival soup', intro: ['Tomorrow is the festival, and I have a very large pot and nothing in it.', 'Two Red Snapper and one Clownfish. They bite in warm water, right here around the island.'],
+      steps: [{ t: 'fish', npc: 'marisol', need: { snapper: 2, clown: 1 }, obj: 'Catch fish for Marisol' }], pay: 900, map: 'atoll', end: 'Smell that! The clownfish is only there to look at. Do not tell him. Here, a sailor paid me with this map once.' },
+    { id: 'teeth', from: 'warden', name: 'Teeth at the door', intro: ['Sharks have been circling my island. They scare the seals, and the seals complain to me.', 'Three fewer sharks would do nicely. Any three. I do not know them by name.'],
+      steps: [{ t: 'shark', n: 3, obj: 'Defeat three sharks' }, { t: 'talk', npc: 'warden', obj: 'Tell the Frost Warden' }], pay: 1000, map: 'volc', end: 'The seals have stopped complaining. They will find something else by Thursday. This map was frozen in the ice. Have it.' },
+    { id: 'hat', from: 'tika', name: 'The hat thief', intro: ['You remember I got a better hat? The monkeys have that one now, too.', 'One was seen on a turtle. The turtle was seen swimming to Turtle Atoll. I do not make the rules here.'],
+      steps: [{ t: 'find', obj: 'Find Tika\'s hat on Turtle Atoll', items: [{ g: 'hat', at: [330, 1318], label: 'pick up the hat' }] }, { t: 'talk', npc: 'tika', obj: 'Take the hat back to Tika' }], pay: 1100, map: 'skull', end: 'My hat! It smells of turtle now. I love it more. Take this map, the monkeys were using it as a blanket.' },
+    { id: 'guns', from: 'vex', name: 'Three barrels', intro: ['Every captain needs to fire a cannon at something. It is good for the heart.', 'I put three barrels out at sea. Use the fort\'s cannons. Each one is already pointed at a barrel, because I am kind.'],
+      steps: [{ t: 'barrel', obj: 'Sink three barrels with the fort\'s cannons' }, { t: 'talk', npc: 'vex', obj: 'Report to Captain Vex' }], pay: 1000, map: 'ice', end: 'Beautiful. Loud and beautiful. This map is older than my beard. Go and dig something up.' },
+    { id: 'crates', from: 'bo', name: 'Not empty after all', intro: ['I told people the crates are empty. The ones on the beach are. The ones on the sea bed are not.', 'Three of them, just outside the cove. Bring up what is inside and I will share. Mostly.'],
+      steps: [{ t: 'find', obj: 'Dive for three crates outside the cove', items: [{ g: 'crate', at: [1845, -1590], uw: 1, label: 'open the crate' }, { g: 'crate', at: [1800, -1640], uw: 1, label: 'open the crate' }, { g: 'crate', at: [1905, -1580], uw: 1, label: 'open the crate' }] }, { t: 'talk', npc: 'bo', obj: 'Share the haul with Hermit Bo' }], pay: 1300, map: 'jungle', end: 'Candles, buttons and forty left shoes. And one good map. You take the map. I want the shoes.' }
+  ];
+  var QMAPS = {
+    pine: { at: [-222, -256], pay: 700, r: 'A farm once stood here. Now one ranger counts the trees and the gulls count the ranger.' },
+    palm: { at: [925, 330], pay: 900, r: 'The coconuts are free, the soup is not. Rest in the hammock, then walk toward the sun and dig.' },
+    atoll: { at: [418, 1238], pay: 1200, r: 'An island with a hole in it. Turtles come and go. The treasure stayed.' },
+    volc: { at: [-1100, 540], pay: 1500, r: 'The mountain smokes and never says sorry. Dig low, where your boots stay cool.' },
+    skull: { at: [1264, -930], hi: 6, pay: 1500, r: 'It has been smiling for a thousand years. It knows what is buried under it.' },
+    ice: { at: [-1520, -495], pay: 1800, r: 'White above, white below. Walk slowly here, because the ground would like you to sit down.' },
+    jungle: { at: [2140, 640], pay: 2200, r: 'Older than its temple, louder than the sea. The monkeys watched us bury it, and they talk.' }
+  };
+  var QASK = [
+    ['Who put out the lamp?', ['Captain Vex', 'The crew of the Grey Heron', 'Harold Marlow himself', 'Hermit Bo'], 2],
+    ['Why?', ['To wreck a ship and rob it', 'To hide the harbour from something in the water', 'He fell asleep', 'The oil ran out'], 1],
+    ['Where is Marlow now?', ['At the bottom of the sea', 'The Sunken City', 'Frost Isle', 'The Lonely Sandbar'], 3]
+  ];
+  var QCARGO = ['a crate of lamp oil', 'six sacks of flour', 'the post', 'a very quiet goat', 'spare rope', 'a box of tinned peaches', 'a piano, sadly', 'fresh bread', 'a wedding cake', 'roof tiles'];
+  NPCS.marlow = { name: 'Harold Marlow', shirt: 0x24384a, hat: 0xe8dcc0, skin: 0xd8b098, lines: ['Twenty-six years. It was never really about the light. It was about somebody staying up.', 'Bosun likes you. He does not like anybody. Do not tell him I noticed.', 'It is quiet at 1390 on the radio now. I miss it a little. Is that strange?'] };
+  OLD_SPOTS.sand = [['npc', 8, -3, { id: 'marlow' }]]; OLD_SPOTS.home.push(['npc', 9, 5, { id: 'marlow' }]);
+
+  // ------------------------------------------------------------------ quest engine
+  var DLG = null, QUI = { t: 0, html: '' }, QTAB = 'story', QPICK = [], QMSG = '', QSPOT = {};
+  function qSt() {
+    var v = vLock(), s = v.quest;
+    if (!s) s = v.quest = {};
+    s.main = s.main || { s: 0, got: {} }; s.jobs = s.jobs || {}; s.done = s.done || {}; s.maps = s.maps || {}; s.clues = s.clues || {}; s.frn = s.frn || 0;
+    if (!s.trk) s.trk = 'main';
+    return s;
+  }
+  function qDef(id) { if (id === 'main') return QMAIN; for (var i = 0; i < QJOBS.length; i++) if (QJOBS[i].id === id) return QJOBS[i]; return null; }
+  function qRun(id) { var s = qSt(); return id === 'main' ? s.main : s.jobs[id]; }
+  function qStep(id) { var d = qDef(id), r = qRun(id); return d && r ? d.steps[r.s] || null : null; }
+  function qActive() {
+    var s = qSt(), l = []; if (qStep('main')) l.push('main');
+    QJOBS.forEach(function (j) { if (s.jobs[j.id]) l.push(j.id); });
+    var k = l.indexOf(s.trk); if (k > 0) { l.splice(k, 1); l.unshift(s.trk); }
+    return l;
+  }
+  function qNpc(id) { var r = null; VL.props.forEach(function (o) { if (o.kind === 'npc' && o.id === id && !qHide(o)) r = r || o; }); return r; }
+  function qHide(o) {
+    if (o.kind !== 'npc' || o.id !== 'marlow') return false;
+    var st = qStep('main');
+    return o.isle.id === 'sand' ? !(st && st.ch >= 9) : !!st;
+  }
+  function qBig(small, big, t) { VL.bigT = t || 3.4; el.vBig.innerHTML = '<small>' + small + '</small>' + big; }
+  function qChime() { try { tone('sine', 523, 523, 0.5, 0.06); tone('sine', 659, 659, 0.6, 0.05, 0.12); tone('sine', 784, 784, 0.9, 0.05, 0.24); } catch (e) {} }
+
+  // ---- models, built from simple parts
+  function qGeo(k) {
+    var K = 'q_' + k; if (W.geo[K]) return W.geo[K];
+    var L = [], i, a;
+    if (k === 'page') { L.push(P(box(0.62, 0.02, 0.8), 0xf0e2bd, { p: [0, 0.34, 0], r: [0.5, 0.3, 0.1] }), P(box(0.4, 0.012, 0.03), 0x4a3a28, { p: [0, 0.4, 0.05], r: [0.5, 0.3, 0.1] }), P(sph(0.3, 8, 6), 0x6b6a66, { p: [0.05, 0.1, 0.02], s: [1.3, 0.7, 1] })); }
+    else if (k === 'clock') { L.push(P(cyl(0.55, 0.6, 0.3, 24), 0xb8863a, { p: [0, 0.6, 0], r: [1.2, 0, 0] }), P(cyl(0.45, 0.45, 0.02, 24), 0xf2ead2, { p: [0, 0.66, 0.155], r: [1.2, 0, 0] }), P(box(0.04, 0.02, 0.3), 0x1b1d20, { p: [-0.08, 0.74, 0.14], r: [1.2, 0, 0.9] }), P(box(0.04, 0.02, 0.36), 0x1b1d20, { p: [0.12, 0.74, 0.14], r: [1.2, 0, -1.1] }), P(box(1.3, 0.24, 0.9), 0x4f3a26, { p: [0, 0.12, 0] })); }
+    else if (k === 'key') { L.push(P(new T.TorusGeometry(0.16, 0.045, 8, 18), 0xd8a848, { p: [0, 0.75, 0] }), P(cyl(0.04, 0.04, 0.5, 8), 0xd8a848, { p: [0, 0.36, 0] }), P(box(0.16, 0.05, 0.04), 0xd8a848, { p: [0.08, 0.16, 0] }), P(box(0.12, 0.05, 0.04), 0xd8a848, { p: [0.06, 0.26, 0] }), P(cyl(0.17, 0.17, 0.26, 12), 0xb58a58, { p: [0.36, 0.14, 0.05], r: [1.57, 0, 0.4] })); }
+    else if (k === 'slab') {
+      L.push(P(box(2.0, 2.3, 0.34), 0x7f8a72, { p: [0, 1.1, 0], r: [-0.08, 0, 0] }), P(box(2.3, 0.3, 0.7), 0x68735f, { p: [0, 0.1, 0] }));
+      for (i = 0; i < 5; i++) L.push(P(box(0.07, 0.34, 0.05), 0xd9c480, { p: [-0.7 + i * 0.35, 0.55, 0.21], r: [-0.08, 0, 0] }));
+      L.push(P(sph(0.42, 14, 10), 0xd9c480, { p: [0, 1.4, 0.1], s: [1.3, 0.7, 0.35] }), P(sph(0.09, 8, 6), 0xffe9a0, { p: [0.1, 1.98, 0.16] }));
+      for (i = -1; i < 2; i++) L.push(P(new T.ConeGeometry(0.08, 0.24, 6), 0xd9c480, { p: [i * 0.16, 1.77, 0.14] }));
+    } else if (k === 'brazier') {
+      L.push(P(cyl(0.55, 0.34, 0.4, 12), 0x4a4d52, { p: [0, 1.15, 0] }));
+      for (i = 0; i < 3; i++) { a = i * TAU / 3; L.push(P(cyl(0.05, 0.06, 1.2, 6), 0x4a4d52, { p: [Math.cos(a) * 0.34, 0.5, Math.sin(a) * 0.34], r: [Math.sin(a) * -0.2, 0, Math.cos(a) * 0.2] })); }
+      for (i = 0; i < 4; i++) L.push(P(cyl(0.09, 0.09, 0.8, 7), 0x6b4a2c, { p: [0, 1.38, 0], r: [1.4, i * 0.8, 0] }));
+    } else if (k === 'buoy') {
+      L.push(P(cyl(0.95, 0.7, 0.9, 16), 0xb8342a, { p: [0, 0.1, 0] }), P(cyl(0.98, 0.98, 0.16, 16), 0xf2ead8, { p: [0, 0.3, 0] }));
+      for (i = 0; i < 4; i++) { a = i * TAU / 4; L.push(P(cyl(0.05, 0.05, 2, 6), 0x9a2c24, { p: [Math.cos(a) * 0.38, 1.5, Math.sin(a) * 0.38], r: [Math.sin(a) * -0.18, 0, Math.cos(a) * 0.18] })); }
+      L.push(P(cyl(0.28, 0.28, 0.4, 12), 0xf6eccb, { p: [0, 2.62, 0] }), P(new T.ConeGeometry(0.36, 0.3, 12), 0x9a2c24, { p: [0, 2.96, 0] }));
+    } else if (k === 'barrel') { L.push(P(cyl(0.8, 0.8, 1.9, 16), 0x8a5a34, { p: [0, 0.4, 0] }), P(cyl(0.92, 0.92, 0.7, 16), 0x9a6a3e, { p: [0, 0.4, 0] }), P(cyl(0.86, 0.86, 0.12, 16), 0x3b3d40, { p: [0, 1.05, 0] }), P(cyl(0.86, 0.86, 0.12, 16), 0x3b3d40, { p: [0, -0.25, 0] }), P(cyl(0.05, 0.05, 2.4, 6), 0x5a4228, { p: [0, 2.4, 0] }), P(box(1.3, 0.8, 0.04), 0xd8342a, { p: [0.68, 3.1, 0] })); }
+    else if (k === 'peg') { L.push(P(cyl(0.07, 0.03, 1.1, 6), 0xc89a5a, { p: [0, 0.45, 0], r: [0.12, 0, 0.1] }), P(box(0.42, 0.28, 0.03), 0xff7a2a, { p: [0.18, 0.86, 0.06], r: [0.12, 0, 0.1] })); }
+    else if (k === 'hat') { L.push(P(cyl(0.52, 0.56, 0.05, 20), 0x3a7a4a, { p: [0, 0.12, 0], r: [0.1, 0, 0.08] }), P(cyl(0.22, 0.31, 0.34, 16), 0x3a7a4a, { p: [0, 0.3, 0], r: [0.1, 0, 0.08] }), P(cyl(0.315, 0.325, 0.08, 16), 0xf2c21a, { p: [0, 0.19, 0], r: [0.1, 0, 0.08] })); }
+    else if (k === 'crate') { L.push(P(box(1.3, 1, 1), 0x7a5a38, { p: [0, 0.45, 0], r: [0.1, 0.3, 0.06] })); [-0.36, 0, 0.36].forEach(function (y) { L.push(P(box(1.36, 0.09, 1.06), 0x4f3a26, { p: [0, 0.45 + y, 0], r: [0.1, 0.3, 0.06] })); }); }
+    else if (k === 'lever') { L.push(P(box(0.9, 0.9, 0.6), 0x3d4a52, { p: [0, 0.45, 0] }), P(cyl(0.3, 0.3, 0.1, 18), 0xb8863a, { p: [0, 0.6, 0.32], r: [1.57, 0, 0] }), P(cyl(0.05, 0.05, 0.9, 8), 0xc8c4b8, { p: [0.18, 1.2, 0], r: [0, 0, -0.4] }), P(sph(0.13, 10, 8), 0xd8342a, { p: [0.36, 1.62, 0] })); }
+    else if (k === 'cat') {
+      L.push(P(sph(0.2, 12, 9), 0xd9822b, { p: [0, 0.2, 0], s: [0.85, 1, 1.25] }), P(sph(0.13, 12, 9), 0xe08c34, { p: [0, 0.46, 0.17] }), P(sph(0.055, 8, 6), 0xf7ead2, { p: [0, 0.42, 0.28] }), P(new T.TorusGeometry(0.17, 0.035, 6, 12, 3.6), 0xc27224, { p: [0.12, 0.1, -0.16], r: [1.57, 0, 0.6] }));
+      [-1, 1].forEach(function (s) { L.push(P(new T.ConeGeometry(0.05, 0.1, 5), 0xd9822b, { p: [s * 0.07, 0.59, 0.16] }), P(sph(0.018, 6, 5), 0x1b1d20, { p: [s * 0.05, 0.49, 0.285] }), P(cyl(0.035, 0.04, 0.3, 7), 0xf7ead2, { p: [s * 0.07, 0.14, 0.2] })); });
+    }
+    return W.geo[K] = merge(L);
+  }
+  function qMark(txt, col) {
+    var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
+    x.font = '900 54px "Big Shoulders Display", Impact, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 9; x.strokeStyle = 'rgba(8,14,20,.85)'; x.lineJoin = 'round'; x.strokeText(txt, 32, 34); x.fillStyle = col; x.fillText(txt, 32, 34);
+    return new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, fog: false });
+  }
+  // called once per voyage: markers, the beam of light over your goal, the cat
+  function qInit() {
+    var V = VL; DLG = null; QUI.html = ''; QUI.y = null;
+    if (!V.qBeam) {
+      var c = document.createElement('canvas'); c.width = 4; c.height = 64; var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, 4, 64);
+      V.qBeam = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 14, 1, true), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), color: 0x7fdcff, transparent: true, opacity: 0.5, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+      V.qBeam.visible = false; V.qBeam.frustumCulled = false; V.g.add(V.qBeam);
+      V.qM = { offer: qMark('!', '#ffd36a'), goal: qMark('?', '#7fdcff') };
+      V.props.forEach(function (o) {
+        if (o.kind !== 'npc' || !o.m) return;
+        o.qm = new T.Sprite(V.qM.offer); o.qm.position.set(0, 2.5, 0); o.qm.scale.setScalar(0.75); o.qm.visible = false; o.m.add(o.qm);
+        if (o.id === 'marlow') { var ct = new T.Mesh(qGeo('cat'), V.pmat); ct.position.set(1.0, 0, 0.35); ct.rotation.y = -0.5; ct.castShadow = true; o.m.add(ct); }
+      });
+    }
+    qPlace();
+  }
+  // put the things the current steps need into the world, and take away the ones that are done
+  function qPlace() {
+    var V = VL, keep = [];
+    V.props.forEach(function (o) { if (o.kind === 'qitem' || o.kind === 'qdig') { if (o.m.parent) o.m.parent.remove(o.m); if (V.focus === o) V.focus = null; } else keep.push(o); });
+    V.props = keep; V.nearR = null;
+    function put(kind, g, x, y, z, parent, ex) {
+      var o = { kind: kind, pos: new T.Vector3(x, y, z), yaw: 0, isle: isleDef('home'), id: 'q' };
+      for (var k in ex) o[k] = ex[k];
+      o.m = new T.Mesh(kind === 'qdig' ? vGeo('pDig') : qGeo(g), V.pmat); o.m.position.copy(o.pos); o.m.castShadow = true; parent.add(o.m);
+      if (kind === 'qitem') {
+        o.glow = glowSprite(0x8fe0ff, 2.4, 0.4); o.glow.position.y = 0.7; o.m.add(o.glow);
+        if (g === 'brazier' || g === 'buoy') { o.fire = glowSprite(0xffa040, 5, 0.9); o.fire.position.y = g === 'buoy' ? 2.65 : 1.6; o.fire.visible = false; o.m.add(o.fire); }
+      }
+      V.props.push(o); return o;
+    }
+    qActive().forEach(function (id) {
+      var st = qStep(id), r = qRun(id); if (!st) return;
+      if (st.t === 'find') st.items.forEach(function (it, i) {
+        if (r.got[i] && !it.stay) return;
+        var x = it.at[0], z = it.at[1], y;
+        if (it.uw) y = floorH(x, z); else { var p = vSnap(x, z, it.lo || 0.4, it.hi || 400, 26) || { x: x, y: groundAt(x, z), z: z }; x = p.x; y = p.y; z = p.z; }
+        put('qitem', it.g, x, y, z, it.uw ? V.uw : V.propG, { q: id, i: i, it: it, lit: !!r.got[i], uw: it.uw });
+      });
+      if (st.t === 'sail') st.items.forEach(function (p, i) { put('qitem', 'buoy', p[0], 0, p[1], V.propG, { q: id, i: i, it: { stay: 1 }, lit: !!r.got[i], sea: 1 }); });
+      if (st.t === 'barrel') qAims().forEach(function (p, i) { if (!r.got[i]) put('qitem', 'barrel', p[0], 0, p[1], V.propG, { q: id, i: i, it: {}, sea: 1 }); });
+    });
+    var s = qSt();
+    Object.keys(QMAPS).forEach(function (k) { if (s.maps[k] !== 1) return; var p = qSpot(k); if (p) put('qdig', '', p.x, p.y, p.z, V.propG, { map: k, id: 'qd_' + k }); });
+  }
+  function qSpot(k) { if (!QSPOT[k]) { var a = QMAPS[k].at; QSPOT[k] = vSnap(a[0], a[1], 0.6, QMAPS[k].hi || 60, 30); } return QSPOT[k]; }
+  function qGuns() { return VL.props.filter(function (o) { return o.kind === 'cannon' && o.isle.id === 'fort'; }).slice(0, 3); }
+  // where a ball from each of the fort's cannons comes down
+  function qAims() { return qGuns().map(function (o) { var h = o.pos.y + 1, t = (9 + Math.sqrt(81 + 19.6 * h)) / 9.8, d = 2 + 55 * t; return [o.pos.x + Math.sin(o.yaw) * d, o.pos.z + Math.cos(o.yaw) * d]; }); }
+
+  // ---- progress
+  function qNext(id) {
+    var d = qDef(id), r = qRun(id), st = d.steps[r.s], s = qSt(); if (!st) return;
+    if (st.clue) s.clues[st.clue] = 1;
+    r.s++; r.got = {}; r.t = 0; r.n = 0;
+    var nx = d.steps[r.s];
+    if (id === 'main') {
+      if (st.pay) vCoins(st.pay, st.clue ? 'New clue' : 'Well done');
+      if (!nx) qFinale(); else if (nx.ch !== st.ch) { qBig('Chapter ' + nx.ch, QCH[nx.ch], 3.6); qChime(); }
+      else vToast(nx.obj, 3);
+    } else if (!nx) {
+      delete s.jobs[id]; s.done[id] = 1; vCoins(d.pay, 'Job done'); qBig('Job done', d.name); qChime();
+      if (d.map) qGiveMap(d.map); if (s.trk === id) s.trk = 'main';
+      if (QJOBS.every(function (j) { return s.done[j.id]; })) vCoins(5000, 'Every villager\'s job done');
+    } else { vToast(nx.obj, 3); SFX.coin(); }
+    saveLocker(); qPlace(); QUI.t = 0;
+  }
+  function qLater(ms, f) { var V = VL; setTimeout(function () { if (VL && VL === V && G && G.mode === 'voyage') f(); }, ms); }
+  function qFinale() {
+    var v = vLock(); v.wakes = v.wakes || {}; v.wakes.gold = 1;
+    vCoins(8000, 'The lamp is lit'); qBig('The end of the story', 'Somebody stayed up', 7); qChime(); shake(0.3, 0.5);
+    NSEnv.set('time', 'night');
+    qLater(4500, function () { vToast('Marlow and Bosun are home. Gold dust wake unlocked', 5); });
+  }
+  function qGiveMap(k) {
+    var s = qSt(); if (!k) { var l = Object.keys(QMAPS).filter(function (m) { return !s.maps[m]; }); if (!l.length) return false; k = l[Math.floor(Math.random() * l.length)]; }
+    if (s.maps[k]) return false;
+    s.maps[k] = 1; s.fresh = k; saveLocker(); qPlace();
+    qLater(2600, function () { vToast('You have a treasure map. ' + (TOUCHMODE ? 'Tap the box with your goal' : 'Press J') + ' to look at it', 4); });
+    return true;
+  }
+  function qTreasure(o) {
+    var s = qSt(), m = QMAPS[o.map]; s.maps[o.map] = 2; if (s.fresh === o.map) s.fresh = null; saveLocker();
+    fxSplash(W.tmpV.set(o.pos.x, o.pos.y + 0.2, o.pos.z), 14, 1.2); fxSparks(o.pos, 50, 0xffd36a, 8); shake(0.3, 0.4); vCoins(m.pay, 'Buried treasure!');
+    var tot = Object.keys(QMAPS).length, n = Object.keys(QMAPS).filter(function (k) { return s.maps[k] === 2; }).length;
+    qBig('Treasure ' + n + ' of ' + tot, n === tot ? 'Treasure Hunter' : 'X marks the spot'); qChime();
+    if (n === tot) vCoins(5000, 'Every map solved');
+    qPlace();
+  }
+  function qTake(o) {
+    var r = qRun(o.q), st = qStep(o.q); if (!st || !r || r.got[o.i]) return;
+    r.got[o.i] = 1; o.lit = true; SFX.coin(); fxSparks(new T.Vector3(o.pos.x, o.m.position.y + 1, o.pos.z), 18, o.fire ? 0xffa040 : 0x9fe4ff, 4);
+    var tot = (st.items || [0, 0, 0]).length, n = Object.keys(r.got).length;
+    if (!o.it.stay) { if (o.m.parent) o.m.parent.remove(o.m); VL.props.splice(VL.props.indexOf(o), 1); }
+    VL.nearR = null; VL.focus = null;
+    if (n < tot) { vToast(n + ' of ' + tot, 1.6); saveLocker(); return; }
+    var note = st.note; qNext(o.q); if (note) qOpenNote(note);
+  }
+  function qBall(p) { for (var i = 0; i < VL.props.length; i++) { var o = VL.props[i]; if (o.kind === 'qitem' && o.sea && !o.fire && Math.hypot(o.pos.x - p.x, o.pos.z - p.z) < 9) { qTake(o); return; } } }
+  function qEvent(t, arg) {
+    qActive().forEach(function (id) {
+      var st = qStep(id), r = qRun(id); if (!st || st.t !== t) return;
+      if (t === 'use') { if (st.kind === arg.kind && st.near === arg.isle.id) qNext(id); }
+      else if (t === 'slay') { if (st.rare === arg) qNext(id); }
+      else if (t === 'shark') { r.n = (r.n || 0) + 1; if (r.n >= st.n) qNext(id); else saveLocker(); }
+    });
+  }
+  function qCount(f) { return vLock().bag.filter(function (x) { return x.id === f; }).length; }
+  function qHas(st) { return Object.keys(st.need).every(function (f) { return qCount(f) >= st.need[f]; }); }
+
+  // ---- talking
+  function qSay(o, name, lines, done) { DLG = { o: o, name: name, l: lines, i: 0, done: done }; qLine(); }
+  function qLine() { vTalk(DLG.name, DLG.l[DLG.i], 9999); SFX.swap(); }
+  function qMore() { if (!DLG) return; DLG.i++; if (DLG.i < DLG.l.length) qLine(); else qBye(); }
+  function qBye() { var d = DLG; DLG = null; if (VL) VL.talkT = 0; if (d && d.done) d.done(); }
+  function qOffer(npc) { var s = qSt(); for (var i = 0; i < QJOBS.length; i++) { var j = QJOBS[i]; if (j.from === npc && !s.done[j.id] && !s.jobs[j.id]) return j; } return null; }
+  // the step that is waiting for this person, if any
+  function qWants(npc) {
+    var l = qActive();
+    for (var i = 0; i < l.length; i++) { var st = qStep(l[i]); if (st && st.npc === npc && (st.t === 'talk' || (st.t === 'fish' && qHas(st)))) return l[i]; }
+    return null;
+  }
+  function qTalk(o) {
+    var nd = NPCS[o.id], s = qSt(), id = qWants(o.id);
+    if (id) {
+      var st = qStep(id), at = qRun(id).s;
+      qSay(o, nd.name, st.say || [qDef(id).end], function () {
+        var r = qRun(id); if (!r || r.s !== at) return;
+        if (st.t === 'fish') { if (!qHas(st)) return; var b = vLock().bag; Object.keys(st.need).forEach(function (f) { for (var n = st.need[f]; n > 0; n--) for (var i = 0; i < b.length; i++) if (b[i].id === f) { b.splice(i, 1); break; } }); }
+        qNext(id);
+      });
+      return true;
+    }
+    var j = qOffer(o.id);
+    if (j) {
+      qSay(o, nd.name, j.intro, function () {
+        if (s.jobs[j.id] || s.done[j.id]) return;
+        var r = s.jobs[j.id] = { s: 0, got: {}, n: 0 }, to = j.steps[0].time && qNpc(j.steps[0].npc);
+        if (to) r.t = Math.round(Math.hypot(to.pos.x - o.pos.x, to.pos.z - o.pos.z) / (VL.def.speed * 0.72) + 90);
+        s.trk = j.id; saveLocker(); qPlace(); qBig('New job', j.name, 3); vToast(j.steps[0].obj, 4); QUI.t = 0;
+      });
+      return true;
+    }
+    // waiting for you to finish something for them: say so once, then chat as usual
+    var w = null; QJOBS.forEach(function (q2) { if (q2.from === o.id && s.jobs[q2.id]) w = q2; });
+    if (w && !o.nag) { o.nag = true; vTalk(nd.name, 'How is it going? ' + qText(w.id) + '.', 5); SFX.swap(); return true; }
+    o.nag = false; return false;
+  }
+
+  // ---- what to do now, in words and on the map
+  function qText(id) {
+    var st = qStep(id), r = qRun(id); if (!st) return '';
+    if (st.t === 'fish') return qHas(st) ? 'Bring the fish to ' + NPCS[st.npc].name : Object.keys(st.need).map(function (f) { return 'Catch ' + FISHES.filter(function (x) { return x.id === f; })[0].name + ' ' + Math.min(qCount(f), st.need[f]) + '/' + st.need[f]; }).join(', ');
+    if (st.t === 'shark') return st.obj + ' ' + (r.n || 0) + '/' + st.n;
+    var tot = st.t === 'barrel' ? 3 : (st.items || []).length;
+    return st.obj + (tot > 1 ? ' ' + Object.keys(r.got).length + '/' + tot : '');
+  }
+  function qTarget(id) {
+    var V = VL, p = vPos(), s = qSt(), o = null, best = 1e9;
+    if (id === 'cargo') { if (!s.fr) return null; var d = isleDef(s.fr.to); return { x: d.dock[0], y: 0, z: d.dock[1] }; }
+    var st = qStep(id); if (!st) return null;
+    function near(x) { var dd = Math.hypot(x.pos.x - p.x, x.pos.z - p.z); if (dd < best) { best = dd; o = x; } }
+    if (st.t === 'talk' || (st.t === 'fish' && qHas(st))) o = qNpc(st.npc);
+    else if (st.t === 'find' || st.t === 'sail') V.props.forEach(function (x) { if (x.kind === 'qitem' && x.q === id && !x.lit) near(x); });
+    else if (st.t === 'use') V.props.forEach(function (x) { if (x.kind === st.kind && x.isle.id === st.near) near(x); });
+    else if (st.t === 'barrel') qGuns().forEach(function (x, i) { if (!qRun(id).got[i]) near(x); });
+    else if (st.t === 'slay') return { x: ABYSS.x, y: 0, z: ABYSS.z };
+    return o ? { x: o.pos.x, y: o.pos.y, z: o.pos.z } : null;
+  }
+  function qTrk() { var s = qSt(); if (s.trk === 'cargo' && s.fr) return 'cargo'; if (s.trk !== 'cargo' && qStep(s.trk)) return s.trk; s.trk = qActive()[0] || (s.fr ? 'cargo' : 'main'); return s.trk; }
+
+  function qTick(dt) {
+    var V = VL, s = qSt(), p = vPos(), i, o;
+    if (DLG && (!V.walk || Math.hypot(p.x - DLG.o.pos.x, p.z - DLG.o.pos.z) > 7)) qBye();
+    qActive().forEach(function (k) {
+      var st = qStep(k), r = qRun(k); if (!st) return;
+      if (st.time && !DLG) { r.t -= dt; if (r.t <= 0) { delete s.jobs[k]; if (s.trk === k) s.trk = 'main'; saveLocker(); vToast('Too late. ' + NPCS[qDef(k).from].name + ' has more if you want to try again', 4); } }
+      // the singer: it gets dark over the Abyss, and she comes when you go under
+      if (st.t === 'slay') {
+        if (V.walk || Math.hypot(p.x - ABYSS.x, p.z - ABYSS.z) > 200) { V.qDark = false; return; }
+        if (!V.qDark) { V.qDark = true; V.qQ = 4; if (NSEnv.state().day > 0.3) NSEnv.set('time', 'night'); vToast('The light goes out of the sky. Something is humming below. Dive', 5); }
+        if ((G.vdive || V.subD > 2) && (!V.rareM || V.rareM.type !== st.rare)) { V.qQ -= dt; if (V.qQ <= 0) { V.qQ = 10; if (vRareSpawn(st.rare)) qBig('She follows your lantern', 'The Lantern Queen'); } }
+      }
+    });
+    if (s.fr && V.dockAt && V.dockAt.id === s.fr.to) { var f = s.fr; s.fr = null; s.frn++; saveLocker(); vCoins(f.pay, 'Delivered ' + f.what); qBig('Cargo delivered', isleDef(f.to).name); qChime(); }
+    for (i = V.props.length - 1; i >= 0; i--) {
+      o = V.props[i]; if (!o || o.kind !== 'qitem') continue;
+      if (o.sea) {
+        o.m.position.y = waveH(o.pos.x, o.pos.z, G.time) - 0.15; o.m.rotation.set(Math.sin(G.time * 1.1 + i) * 0.1, 0, Math.cos(G.time * 0.9 + i) * 0.1);
+        if (o.fire && !o.lit && !V.walk && !G.vdive && Math.hypot(V.boat.pos.x - o.pos.x, V.boat.pos.z - o.pos.z) < 15 + V.def.len * 0.5 * (V.def.scale || 1)) { qTake(o); continue; }
+      }
+      o.glow.visible = !o.lit; o.glow.material.opacity = 0.28 + 0.16 * Math.sin(G.time * 3 + i);
+      if (o.fire) { o.fire.visible = o.lit; o.fire.material.opacity = 0.75 + 0.2 * Math.sin(G.time * 13 + i); if (o.lit && o.it.g === 'brazier' && Math.random() < dt * 12) emit(1, o.pos.x, o.pos.y + 1.4, o.pos.z, rnd(-0.2, 0.2), rnd(1.4, 2.4), rnd(-0.2, 0.2), rnd(0.5, 1), rnd(0.3, 0.5), 0xff9a3a, 0.85, -0.6, 0.6, -0.5); }
+    }
+    // who has something for you?
+    V.qmT = (V.qmT || 0) - dt;
+    if (V.qmT <= 0) { V.qmT = 0.4; V.props.forEach(function (n) { if (!n.qm) return; var w = qWants(n.id), of = !w && qOffer(n.id); n.qm.visible = !!(w || of) && !DLG; n.qm.material = w ? V.qM.goal : V.qM.offer; }); }
+    V.props.forEach(function (n) { if (n.qm && n.qm.visible) n.qm.scale.setScalar(clamp(n.pos.distanceTo(W.cam.position) * 0.075, 0.3, 1.4)); });
+    // the beam of light over your goal
+    var id = qTrk(), t = V.qT = qTarget(id), B = V.qBeam, dist = t ? Math.hypot(t.x - p.x, t.z - p.z) : 0;
+    B.visible = !!t && !V.under && dist > 14 && dist < 1500;
+    if (B.visible) { var w2 = clamp(dist * 0.006, 0.35, 5), bh = clamp(dist * 0.35, 30, 160); B.scale.set(w2, bh, w2); B.position.set(t.x, t.y + bh / 2, t.z); B.material.opacity = clamp((dist - 14) / 40, 0, 1) * (0.34 + 0.06 * Math.sin(G.time * 2)); }
+    var qo = V.bigT > 0 ? '0' : '1'; if (el.vQ.style.opacity !== qo) el.vQ.style.opacity = qo;
+    QUI.t -= dt; if (QUI.t <= 0) { QUI.t = 0.25; qHud(id, t, dist); }
+  }
+  function qHud(id, t, dist) {
+    var s = qSt(), h = '', st = id === 'cargo' ? null : qStep(id), r = st && qRun(id), sub = [];
+    if (id === 'cargo') h = '<small>Cargo run</small><b>Bring ' + s.fr.what + ' to ' + isleDef(s.fr.to).name + '</b>';
+    else if (st) h = '<small>' + (id === 'main' ? 'Chapter ' + st.ch + ': ' + QCH[st.ch] : qDef(id).name) + '</small><b>' + qText(id) + '</b>';
+    else h = '<small>Journal</small><b>' + (Object.keys(s.done).length < QJOBS.length ? 'Villagers with a ! have work for you' : 'The sea is yours') + '</b>';
+    if (t && dist > 14) sub.push(dist > 950 ? (dist / 1000).toFixed(1) + ' km' : Math.round(dist / 5) * 5 + ' m');
+    if (st && st.time) sub.push(Math.floor(r.t / 60) + ':' + ('0' + Math.floor(r.t % 60)).slice(-2) + ' left');
+    h += '<i>' + sub.concat(TOUCHMODE ? 'tap for journal' : '<kbd>J</kbd> journal').join('  ·  ') + '</i>';
+    if (h !== QUI.html) { QUI.html = h; el.vQ.innerHTML = h; el.vQ.classList.toggle('nsv-late', !!(st && st.time && r.t < 45)); }
+    var tl = el.vQ.previousElementSibling, y = tl.offsetTop + tl.offsetHeight + 8; if (QUI.y !== y) { QUI.y = y; el.vQ.style.top = y + 'px'; }
+  }
+  function qDrawMap(x, X, Y, mini, Wd) {
+    var V = VL, v = vLock(), t = V.qT;
+    x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 ' + (mini ? 13 : 17) + 'px "Big Shoulders Display", Impact, sans-serif';
+    V.props.forEach(function (o) {
+      if (o.kind !== 'npc' || qHide(o) || !v.disc[o.isle.id]) return; var w = qWants(o.id); if (!w && !qOffer(o.id)) return;
+      var a = X(o.pos.x) + (mini ? 0 : 11), b = Y(o.pos.z); x.lineWidth = 3; x.strokeStyle = '#08131b'; x.strokeText(w ? '?' : '!', a, b); x.fillStyle = w ? '#7fdcff' : '#ffd36a'; x.fillText(w ? '?' : '!', a, b);
+    });
+    if (t) {
+      var tx = X(t.x), ty = Y(t.z);
+      if (mini) { var c = Wd / 2, dx = tx - c, dy = ty - c, l = Math.hypot(dx, dy), m = c - 9; if (l > m) { tx = c + dx / l * m; ty = c + dy / l * m; } }
+      x.strokeStyle = '#7fdcff'; x.fillStyle = 'rgba(127,220,255,.3)'; x.lineWidth = 2; x.beginPath(); x.arc(tx, ty, mini ? 5 : 9, 0, TAU); x.fill(); x.stroke();
+    }
+    x.restore();
+  }
+
+  // ---- menus: letters, the notice board, the journal
+  function qMenu(name) { vFishStop(true); G.mode = 'vmenu'; exitLock(); VK = {}; showMenu(name); el[MENUS[name]].scrollTop = 0; }
+  function qEsc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>'); }
+  function qShut(t) { return '<div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vresume">' + t + '</button></div>'; }
+  function qOpenNote(k) { var n = QNOTE[k]; el.mVNote.firstElementChild.innerHTML = '<div class="nsv-paper"><h3>' + qEsc(n[0]) + '</h3><p>' + qEsc(n[1]) + '</p></div>' + qShut('Put it in the journal'); qMenu('vnote'); }
+  function qCargo() { // three offers, the same ones until you deliver something
+    var s = qSt(), to = ISLES.filter(function (i) { return i.dock && i.id !== 'town'; }), l = [], c = isleDef('town');
+    for (var i = 0; i < 3; i++) { var d = to[(s.frn * 5 + i * 4 + 1) % to.length]; l.push({ to: d.id, what: QCARGO[(s.frn * 3 + i) % QCARGO.length], pay: Math.round((200 + Math.hypot(d.x - c.x, d.z - c.z) * 0.55) / 10) * 10 }); }
+    return l;
+  }
+  function qOpenBoard() {
+    var s = qSt(), h = '<div class="nsh-kick">Notice board</div><h2 class="nsv-ptitle">Work and <em>wishes</em></h2><h3 class="nsv-qh">Cargo runs</h3>';
+    h += s.fr ? '<p class="nsv-qp">You are carrying ' + s.fr.what + ' to ' + isleDef(s.fr.to).name + '. Deliver it first.</p>' : qCargo().map(function (c, i) { return '<div class="nsv-qrow"><div><b>Bring ' + c.what + ' to ' + isleDef(c.to).name + '</b><span>' + fmt(c.pay) + ' coins</span></div><button type="button" class="nsh-btn" data-q="cargo:' + i + '">Take it</button></div>'; }).join('');
+    h += '<h3 class="nsv-qh">Wanted fish, triple pay</h3><p class="nsv-qp">' + Object.keys(NPCS).filter(function (id) { return id !== 'marlow' || !qStep('main'); }).map(function (id) { var w = vWish({ id: id }).name; return NPCS[id].name + ' wants ' + (/^[AEIOU]/.test(w) ? 'an ' : 'a ') + w; }).join('<br>') + '</p>';
+    el.mVNote.firstElementChild.innerHTML = h + qShut('Done'); qMenu('vnote');
+  }
+  function vOpenJournal() {
+    if (!VL || G.mode !== 'voyage' && G.mode !== 'vmenu') return;
+    var st = qStep('main'), k = qTrk(); QTAB = qSt().fresh ? 'maps' : k !== 'main' ? 'jobs' : st && st.t === 'solve' ? 'clues' : 'story';
+    QMSG = ''; qJournal(); qMenu('vjour');
+  }
+  function qJournal() {
+    var s = qSt(), ms = qStep('main'), h = '', trk = qTrk();
+    function tb(id, n) { return '<button type="button" class="nsh-chipb" data-q="tab:' + id + '" aria-pressed="' + (QTAB === id) + '">' + n + '</button>'; }
+    function row(id, title, text, pay) { return '<div class="nsv-qrow' + (trk === id ? ' nsv-on' : '') + '"><div><b>' + title + '</b><span>' + text + (pay ? '  ·  ' + fmt(pay) + ' coins' : '') + '</span></div>' + (trk === id ? '<em>Following</em>' : '<button type="button" class="nsh-btn" data-q="trk:' + id + '">Follow</button>') + '</div>'; }
+    h += '<div class="nsh-kick">Your journal</div><div class="nsh-tabs">' + tb('story', 'Story') + tb('jobs', 'Jobs') + tb('maps', 'Treasure maps') + tb('clues', 'Clues') + '</div>';
+    if (QTAB === 'story') {
+      h += '<h2 class="nsv-ptitle">' + QMAIN.name + '</h2>';
+      if (ms) h += row('main', 'Chapter ' + ms.ch + ': ' + QCH[ms.ch], qText('main'));
+      else h += '<p class="nsv-qp">Harold Marlow is home, and so is Bosun. The lamp goes round, and nothing sings when it does. You can visit them at Lighthouse Rock.</p>';
+      h += '<ol class="nsv-chs">' + QCH.slice(1).map(function (c, i) { var n = i + 1, dn = !ms || n < ms.ch, nw = ms && n === ms.ch; return '<li class="' + (dn ? 'nsv-dn' : nw ? 'nsv-nw' : '') + '">' + (dn || nw ? c : 'Not yet') + '</li>'; }).join('') + '</ol>';
+    } else if (QTAB === 'jobs') {
+      var on = QJOBS.filter(function (j) { return s.jobs[j.id]; }), off = QJOBS.filter(function (j) { return !s.jobs[j.id] && !s.done[j.id]; }), dn = QJOBS.filter(function (j) { return s.done[j.id]; });
+      h += '<h2 class="nsv-ptitle">Jobs</h2>';
+      if (s.fr) h += row('cargo', 'Cargo run', 'Bring ' + s.fr.what + ' to ' + isleDef(s.fr.to).name, s.fr.pay);
+      h += on.map(function (j) { return row(j.id, j.name, qText(j.id), j.pay); }).join('');
+      if (!on.length && !s.fr) h += '<p class="nsv-qp">You have no job right now.</p>';
+      if (off.length) h += '<h3 class="nsv-qh">People who need help</h3><p class="nsv-qp">' + off.map(function (j) { var n = qNpc(j.from); return NPCS[j.from].name + ' at ' + (n && vLock().disc[n.isle.id] ? n.isle.name : 'an island you have not found yet'); }).join('<br>') + '</p>';
+      h += '<p class="nsv-qp">The notice boards at Harbour Town and Fort Blackwall always have cargo to carry.</p>';
+      if (dn.length) h += '<h3 class="nsv-qh">Done</h3><p class="nsv-qp">' + dn.map(function (j) { return j.name; }).join('<br>') + '</p>';
+    } else if (QTAB === 'maps') {
+      var have = Object.keys(QMAPS).filter(function (k) { return s.maps[k]; }).sort(function (a, b) { return s.maps[a] - s.maps[b]; });
+      h += '<h2 class="nsv-ptitle">Treasure maps</h2><p class="nsv-qp">' + (have.length ? 'Work out which island it is, sail there and dig at the X.' : 'No maps yet. Villagers pay with them, and some float by in bottles.') + '</p><div class="nsv-maps">' + have.map(function (k) { return '<figure class="' + (s.maps[k] === 2 ? 'nsv-dn' : '') + '"><canvas width="300" height="300" data-tm="' + k + '"></canvas><figcaption>' + (s.maps[k] === 2 ? 'Found. ' + isleDef(k).name : QMAPS[k].r) + '</figcaption></figure>'; }).join('') + '</div>';
+      s.fresh = null;
+    } else {
+      var cl = Object.keys(QCLUE).filter(function (k) { return s.clues[k]; });
+      h += '<h2 class="nsv-ptitle">Clues</h2>' + (cl.length ? '<div class="nsv-clues">' + cl.map(function (k) { return '<div><b>' + QCLUE[k][0] + '</b><p>' + QCLUE[k][1] + '</p></div>'; }).join('') + '</div>' : '<p class="nsv-qp">Nothing yet. Start with Old Salt at Lighthouse Rock.</p>');
+      if (ms && ms.t === 'solve') h += '<div class="nsv-ask">' + QASK.map(function (q2, i) { return '<h3 class="nsv-qh">' + q2[0] + '</h3><div>' + q2[1].map(function (a, k) { return '<button type="button" class="nsh-chipb" data-q="ans:' + i + ':' + k + '" aria-pressed="' + (QPICK[i] === k) + '">' + a + '</button>'; }).join('') + '</div>'; }).join('') + '<p class="nsv-qmsg" aria-live="polite">' + (QMSG || 'Read the clues, then pick one answer for each question.') + '</p><button type="button" class="nsh-btn" data-q="solve">That is what happened</button></div>';
+    }
+    var pn = el.mVJour.firstElementChild, sc = el.mVJour.scrollTop; pn.innerHTML = h + qShut('Close'); el.mVJour.scrollTop = sc;
+    pn.querySelectorAll('[data-tm]').forEach(function (c) { qParchment(c, c.getAttribute('data-tm')); });
+  }
+  function qClick(a) {
+    var s = qSt(), p = a.split(':');
+    if (p[0] === 'tab') { QTAB = p[1]; qJournal(); el.mVJour.scrollTop = 0; }
+    else if (p[0] === 'trk') { s.trk = p[1]; saveLocker(); qJournal(); }
+    else if (p[0] === 'ans') { QPICK[+p[1]] = +p[2]; QMSG = ''; qJournal(); }
+    else if (p[0] === 'cargo') { if (!s.fr) { s.fr = qCargo()[+p[1]]; s.trk = 'cargo'; saveLocker(); vResume(); qBig('Cargo run', isleDef(s.fr.to).name, 3); } }
+    else if (p[0] === 'solve') {
+      var st = qStep('main'); if (!st || st.t !== 'solve') return;
+      if (QASK.some(function (q2, i) { return QPICK[i] == null; })) { QMSG = 'Pick an answer for all three questions first.'; qJournal(); return; }
+      var n = QASK.filter(function (q2, i) { return QPICK[i] === q2[2]; }).length;
+      if (n < 3) { QMSG = n ? n + ' of the 3 answers fit the clues. Read them once more.' : 'None of that fits the clues. Read them once more.'; SFX.swap(); qJournal(); }
+      else { vResume(); vCoins(1500, 'You worked it out'); qNext('main'); }
+    }
+  }
+  // a hand-drawn chart of an island, made from the same height map you walk on
+  function qParchment(cv, k) {
+    var x = cv.getContext('2d'), S2 = cv.width, e = HMS.filter(function (h) { return h.isle && h.isle.id === k; })[0], sp = qSpot(k), N = 100, i, j; if (!e || !sp) return;
+    var cx = (e.ax0 + e.ax1) / 2, cz = (e.az0 + e.az1) / 2, R = Math.max(e.ax1 - e.ax0, e.az1 - e.az0) * 0.56, cs = S2 / N, H = [], top = 1, seed = k.length * 7 + k.charCodeAt(0);
+    function rn() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var g = x.createRadialGradient(S2 / 2, S2 / 2, S2 * 0.2, S2 / 2, S2 / 2, S2 * 0.75); g.addColorStop(0, '#ecd9a8'); g.addColorStop(1, '#c39a5c'); x.fillStyle = g; x.fillRect(0, 0, S2, S2);
+    for (i = 0; i < 260; i++) { x.fillStyle = 'rgba(96,62,24,' + (rn() * 0.09).toFixed(3) + ')'; x.beginPath(); x.arc(rn() * S2, rn() * S2, rn() * 7, 0, TAU); x.fill(); }
+    for (j = 0; j <= N; j++) for (i = 0; i <= N; i++) { var gy = groundAt(cx + (i / N * 2 - 1) * R, cz + (j / N * 2 - 1) * R); H.push(gy); if (gy > top) top = gy; }
+    for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
+      var a = H[j * (N + 1) + i], b = H[j * (N + 1) + i + 1], c = H[(j + 1) * (N + 1) + i];
+      if (a > 0.1) { x.fillStyle = 'rgba(122,84,38,' + (0.13 + 0.3 * Math.floor(a / top * 5) / 5).toFixed(2) + ')'; x.fillRect(i * cs, j * cs, cs + 0.4, cs + 0.4); }
+      x.fillStyle = '#4a2c12';
+      if ((a > 0.1) !== (b > 0.1)) x.fillRect((i + 1) * cs - 1.3, j * cs - 0.6, 2.6, cs + 1.2);
+      if ((a > 0.1) !== (c > 0.1)) x.fillRect(i * cs - 0.6, (j + 1) * cs - 1.3, cs + 1.2, 2.6);
+    }
+    x.strokeStyle = 'rgba(74,44,18,.35)'; x.lineWidth = 1.4;
+    for (i = 0; i < 26; i++) { var wx = rn() * S2, wy = rn() * S2; if (H[Math.round(wy / cs) * (N + 1) + Math.round(wx / cs)] > -6) continue; x.beginPath(); x.moveTo(wx - 8, wy); x.quadraticCurveTo(wx - 4, wy - 5, wx, wy); x.quadraticCurveTo(wx + 4, wy - 5, wx + 8, wy); x.stroke(); }
+    var px = ((sp.x - cx) / R + 1) / 2 * S2, py = ((sp.z - cz) / R + 1) / 2 * S2;
+    x.strokeStyle = '#b3261e'; x.lineCap = 'round'; x.lineWidth = 5; x.beginPath(); x.moveTo(px - 8, py - 8); x.lineTo(px + 8, py + 7); x.moveTo(px + 8, py - 8); x.lineTo(px - 7, py + 8); x.stroke();
+    x.fillStyle = '#4a2c12'; x.font = '700 17px "Big Shoulders Display", serif'; x.textAlign = 'center'; x.fillText('N', S2 - 26, 24); x.beginPath(); x.moveTo(S2 - 26, 28); x.lineTo(S2 - 20, 48); x.lineTo(S2 - 26, 43); x.lineTo(S2 - 32, 48); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(74,44,18,.5)'; x.lineWidth = 2; x.strokeRect(7, 7, S2 - 14, S2 - 14);
+  }
+
   var PROP_GEO = { npc: 'pNPC', fire: 'pFire', dig: 'pDig', shell: 'pShell', relic: 'pRelic', tele: 'pTele', board: 'pBoard', stall: 'pStall', bell: 'pBell', coco: 'pCoco', hammock: 'pHammock' };
   var RELIC_N = 6;
   function vBuildLand() {
@@ -11702,6 +12234,11 @@ html.nsh-lock{overflow:hidden}
       for (z = -437; z > -453; z -= 3.8) [-1.4, 1.4].forEach(function (s) { L.push(P(cyl(0.13, 0.15, 5.4, 8), 0x5a4228, { p: [x0 + s, -0.6, z] }), P(cyl(0.16, 0.16, 0.1, 8), 0x3d3a36, { p: [x0 + s, 2.1, z] })); });
       bx(0.14, 0.2, 17, 0x5a4228, x0 - 1.2, 1.0, -444.5); bx(0.14, 0.2, 17, 0x5a4228, x0 + 1.2, 1.0, -444.5);
       var py = 1.1; for (z = -453, i = 0; z > -486; z -= 0.55, i++) { var y = Math.max(1.15, groundAt(x0, z) + 0.12); bx(2.3, 0.14, 0.6, tones[(i * 2) % 3], x0, y, z); if (i % 5 === 0) [-1.15, 1.15].forEach(function (s) { bx(0.1, 1.5, 0.1, 0x5a4228, x0 + s, y + 0.5, z); if (i) { var ry = y - py; bx(0.07, 0.07, Math.hypot(2.75, ry), 0x7a5c3a, x0 + s, y + 1.2 - ry / 2, z + 1.375, [Math.atan2(ry, 2.75), 0, 0]); } }); if (i % 5 === 0) py = y; }
+      FORT_RAMPS.forEach(function (r) {
+        var n = 13, len = Math.abs(r[2] - r[1]), ang = Math.atan2(r[4] - r[3], len), sg = Math.sign(r[2] - r[1]);
+        for (var k = 0; k <= n; k++) { var t = k / n, b = r[1] + (r[2] - r[1]) * t, y = r[3] + (r[4] - r[3]) * t; if (r[5]) bx(0.4, 0.08, 1.6, tones[k % 3], b, y, r[0]); else bx(1.6, 0.08, 0.4, tones[k % 3], r[0], y, b); }
+        [-0.7, 0.7].forEach(function (s) { var m = (r[1] + r[2]) / 2, y = (r[3] + r[4]) / 2 - 0.13; if (r[5]) bx(Math.hypot(len, r[4] - r[3]), 0.16, 0.12, 0x5a4228, m, y, r[0] + s, [0, 0, ang * sg]); else bx(0.12, 0.16, Math.hypot(len, r[4] - r[3]), 0x5a4228, r[0] + s, y, m, [-ang * sg, 0, 0]); });
+      });
       var pr = new T.Mesh(merge(L), pmat); pr.castShadow = pr.receiveShadow = true; V.g.add(pr);
     })();
     function add(kind, x, y, z, yaw, extra, isle, under) {
@@ -11833,7 +12370,7 @@ html.nsh-lock{overflow:hidden}
     for (var i = 0; i < V.props.length; i++) {
       var o = V.props[i]; if (o.m && o.m.parent === V.uw) continue;
       var dx = o.pos.x - p.x, dz = o.pos.z - p.z, dd = Math.hypot(dx, dz, o.pos.y + 1 - p.y);
-      if (dd > (o.kind === 'npc' || o.kind === 'stall' ? 4 : 3.2) || dd > bestD + 0.6) continue;
+      if (dd > (o.kind === 'npc' || o.kind === 'stall' ? 4 : 3.2)) continue; if (o.kind === 'npc') dd -= 1.4; if (dd > bestD + 0.6) continue;
       if (!vPropLive(o)) continue;
       var face = (dx * fx + dz * fz) / (Math.hypot(dx, dz) || 1);
       if (face < 0.2 && dd > 1.6) continue;
@@ -11844,6 +12381,7 @@ html.nsh-lock{overflow:hidden}
   function vPropLive(o) {
     var v = vLock(), now = Date.now();
     if (o.kind === 'shell') return !(v.shells && v.shells[o.id]);
+    if (qHide(o) || (o.kind === 'qitem' && o.lit)) return false;
     if (o.kind === 'relic') return !(v.relics && v.relics[o.id]);
     if (o.kind === 'dig') return !(v.dug && v.dug[o.id] && now - v.dug[o.id] < 8 * 60000);
     if (o.kind === 'coco') return !(o.usedT && now - o.usedT < 90000);
@@ -11851,6 +12389,7 @@ html.nsh-lock{overflow:hidden}
     return true;
   }
   function vPropLabel(o) {
+    if (o.kind === 'qitem') return o.it.label || 'take it'; if (o.kind === 'qdig') return 'dig at the X';
     return { npc: 'talk to ' + (o.name || 'them'), fire: 'cook at the fire', dig: 'dig here', shell: 'pick up the shell', relic: 'take the relic', tele: 'look through the telescope', board: 'read the board', stall: 'trade', bell: 'ring the bell', coco: 'crack a coconut', hammock: 'sleep in the hammock', cannon: 'fire the cannon' }[o.kind] || 'use';
   }
   function vWish(o) {
@@ -11860,10 +12399,15 @@ html.nsh-lock{overflow:hidden}
   }
   function vUse(o) {
     var V = VL, v = vLock(); if (!o) return;
+    if (o.kind === 'qitem') { if (!o.sea) qTake(o); return; }
+    if (o.kind === 'board') { qOpenBoard(); return; }
+    if (o.kind === 'qdig') { V.digT = 1.6; V.digO = o; SFX.slam(); vToast('Digging…', 1.4); return; }
+    if (o.kind === 'npc' && qTalk(o)) return;
+    qEvent('use', o);
     if (o.kind === 'npc') {
       var nd = NPCS[o.id] || NPCS.salt, want = vWish(o), bi = -1;
       v.bag.forEach(function (f, i) { if (bi < 0 && f.id === want.id) bi = i; });
-      if (bi >= 0) {
+      if (bi >= 0 && !qActive().some(function (a) { var qs = qStep(a); return qs && qs.t === 'fish' && qs.need[want.id]; })) {
         var f = v.bag.splice(bi, 1)[0], pay = fishVal(f) * 3 + 60; v.wish[o.id] = null; saveLocker();
         vTalk(nd.name, 'A ' + want.name + '! Just what I wanted. Here, take ' + pay + ' coins.', 4); vCoins(pay, 'Delivered a ' + want.name);
       } else {
@@ -11910,6 +12454,7 @@ html.nsh-lock{overflow:hidden}
     }
   }
   function vDigDone(o) {
+    if (o.kind === 'qdig') { qTreasure(o); return; }
     var V = VL, v = vLock(); v.dug = v.dug || {}; v.dug[o.id] = Date.now(); saveLocker();
     fxSplash(W.tmpV.set(o.pos.x, o.pos.y + 0.2, o.pos.z), 14, 1.2);
     if (Math.random() < 0.12) { vCoins(900, 'A black pearl in a buried chest!'); fxSparks(o.pos, 30, 0xd8c8ff, 6); }
@@ -11919,11 +12464,11 @@ html.nsh-lock{overflow:hidden}
     var V = VL; if (!V.props) return;
     var cp = W.cam.position;
     V.nearR = null;
-    if (G.vdive && V.dv) V.props.forEach(function (o) { if (o.kind === 'relic' && o.m && o.m.parent === V.uw && vPropLive(o) && o.pos.distanceTo(V.dv.pos) < 4.5) V.nearR = o; });
+    if (G.vdive && V.dv) V.props.forEach(function (o) { if ((o.kind === 'relic' || o.kind === 'qitem') && o.m && o.m.parent === V.uw && vPropLive(o) && o.pos.distanceTo(V.dv.pos) < 4.5) V.nearR = o; });
     for (var i = 0; i < V.props.length; i++) {
       var o = V.props[i]; if (!o.m) continue;
       if (Math.abs(o.pos.x - cp.x) > 260 || Math.abs(o.pos.z - cp.z) > 260) { o.m.visible = false; continue; }
-      var live = vPropLive(o); o.m.visible = live || o.kind === 'npc' || o.kind === 'fire' || o.kind === 'stall' || o.kind === 'coco' || o.kind === 'tele' || o.kind === 'board' || o.kind === 'bell' || o.kind === 'hammock';
+      var live = vPropLive(o); if (qHide(o)) { o.m.visible = false; continue; } o.m.visible = live || o.kind === 'qitem' || o.kind === 'npc' || o.kind === 'fire' || o.kind === 'stall' || o.kind === 'coco' || o.kind === 'tele' || o.kind === 'board' || o.kind === 'bell' || o.kind === 'hammock';
       if (o.kind === 'relic') { o.m.rotation.y += dt * 0.8; o.glow.material.opacity = 0.35 + 0.2 * Math.sin(G.time * 2); }
       else if (o.kind === 'shell') o.glow.material.opacity = 0.25 + 0.2 * Math.sin(G.time * 3 + i) + (1 - day) * 0.3;
       else if (o.kind === 'fire') { o.glow.material.opacity = 0.65 + 0.25 * Math.sin(G.time * 17 + i) * Math.sin(G.time * 7.3); o.glow.scale.setScalar(4.5 + Math.sin(G.time * 11) * 0.4); if (Math.random() < dt * 14) emit(1, o.pos.x + rnd(-0.3, 0.3), o.pos.y + 0.3, o.pos.z + rnd(-0.3, 0.3), rnd(-0.2, 0.2), rnd(1.5, 2.6), rnd(-0.2, 0.2), rnd(0.5, 1.0), rnd(0.25, 0.45), Math.random() < 0.5 ? 0xff8a2a : 0xffd060, 0.85, -0.6, 0.6, -0.6); }
@@ -12002,6 +12547,7 @@ html.nsh-lock{overflow:hidden}
       M.dead = true; M.st = 'dead'; M.stT = 0;
       var r = RARES[M.type]; vCoins(r.reward, r.name + ' slain!'); vBest(M.type, 'slain');
       V.bigT = 4.2; el.vBig.innerHTML = '<small>Legend defeated</small>' + r.name; shake(0.8, 1); try { SFX.roar(0.5); } catch (e) {}
+      qEvent('slay', M.type);
     }
   }
   function vRareHit(pt, dmg, big) { var M = VL.rareM; if (!M || M.dead || !RHIT[M.type]) return false; return RHIT[M.type](M, pt, dmg, big || 0); }
@@ -12339,6 +12885,8 @@ html.nsh-lock{overflow:hidden}
     else if (V.dockAt && V.dockAt.shop) pr = sh + '<kbd>H</kbd> harbour  ·  <kbd>E</kbd> dive  ·  <kbd>F</kbd> fish';
     else if (Math.abs(b.spd) < 1.5) pr = sh + '<kbd>E</kbd> dive  ·  <kbd>F</kbd> fish' + (d.cannons ? '  ·  <kbd>Click</kbd> cannons' : '') + (d.sub ? '  ·  <kbd>C</kbd> submerge' : '');
     else if (d.sub) pr = '<kbd>C</kbd> submerge';
+    if (V.nearR && V.nearR.kind === 'qitem' && !V.near) pr = '<kbd>E</kbd> ' + vPropLabel(V.nearR);
+    if (DLG) pr = '<kbd>E</kbd> ' + (DLG.i < DLG.l.length - 1 ? 'next' : 'done');
     if (V.rareM && V.rareM.prompt && !G.fishing) pr = V.rareM.prompt;
     if (TOUCHMODE) { pr = touchPrompt(); vTouchUI(dt); }
     if (pr !== V.lastPr) { V.lastPr = pr; el.vPrompt.innerHTML = pr; }
@@ -12349,6 +12897,7 @@ html.nsh-lock{overflow:hidden}
     for (var i = 0; i < marks.length; i++) {
       var m = marks[i], a = +m.getAttribute('data-a');
       if (m.classList.contains('nsv-wpm')) { if (!v.wp) { m.style.display = 'none'; continue; } m.style.display = ''; var pp = vPos(); a = Math.atan2(v.wp[0] - pp.x, -(v.wp[1] - pp.z)) * 180 / PI; m.setAttribute('title', Math.round(Math.hypot(v.wp[0] - pp.x, v.wp[1] - pp.z)) + ' m'); m.textContent = '◆ ' + Math.round(Math.hypot(v.wp[0] - pp.x, v.wp[1] - pp.z)) + 'm'; }
+      if (m.classList.contains('nsv-qm')) { var qt = V.qT; if (!qt) { m.style.display = 'none'; continue; } m.style.display = ''; var qp = vPos(); a = Math.atan2(qt.x - qp.x, -(qt.z - qp.z)) * 180 / PI; if (m.textContent !== '▼') m.textContent = '▼'; }
       var o = ((a - hd + 540) % 360) - 180;
       m.style.left = (50 + o / 1.8) + '%'; m.style.opacity = Math.abs(o) < 85 ? '1' : '0';
     }
@@ -12388,6 +12937,7 @@ html.nsh-lock{overflow:hidden}
       CHESTS.forEach(function (c, ci) { if (v.chests['c' + ci]) return; x.fillStyle = '#ffd36a'; x.fillRect(X(c[0]) - 2, Y(c[1]) - 2, 4, 4); });
     }
     if (v.wp) { x.strokeStyle = '#ffd36a'; x.lineWidth = 2; x.beginPath(); x.moveTo(X(v.wp[0]) - 6, Y(v.wp[1])); x.lineTo(X(v.wp[0]), Y(v.wp[1]) - 6); x.lineTo(X(v.wp[0]) + 6, Y(v.wp[1])); x.lineTo(X(v.wp[0]), Y(v.wp[1]) + 6); x.closePath(); x.stroke(); x.lineWidth = 1; }
+    qDrawMap(x, X, Y, mini, Wd);
     // you (and your boat, if you left it)
     if (V.walk || G.vdive) { x.fillStyle = '#ffd36a'; x.strokeStyle = '#000'; x.fillRect(X(V.boat.pos.x) - 3, Y(V.boat.pos.z) - 3, 6, 6); x.strokeRect(X(V.boat.pos.x) - 3, Y(V.boat.pos.z) - 3, 6, 6); }
     var hy = V.walk ? V.walk.yaw : G.vdive && V.dv ? V.dv.yaw : V.boat.yaw + PI, ax = X(p.x), az = Y(p.z), fx = V.walk || G.vdive ? -Math.sin(hy) : Math.sin(V.boat.yaw), fz = V.walk || G.vdive ? -Math.cos(hy) : Math.cos(V.boat.yaw);
@@ -12481,7 +13031,7 @@ html.nsh-lock{overflow:hidden}
       vBoat(dt, day, E);
       if (G.vdive) vDiver(dt, day);
       if (V.walk) vWalk(dt, day);
-      vLife(dt, day); vEvents(dt, day); vFish(dt); vProjectiles(dt); vIslands(dt); vProps(dt, day); vRare(dt, day); V.chopCd = Math.max(0, (V.chopCd || 0) - dt);
+      vLife(dt, day); vEvents(dt, day); vFish(dt); vProjectiles(dt); vIslands(dt); vProps(dt, day); vRare(dt, day); qTick(dt); V.chopCd = Math.max(0, (V.chopCd || 0) - dt);
       v.food = Math.max(0, v.food - dt * 0.07);
       if (v.food <= 0) { V.hungT = (V.hungT || 0) + dt; if (V.hungT > 1) { V.hungT = 0; vHurt(1.5, 'hunger'); if (Math.random() < 0.1) vToast('You are starving. Eat a fish (Q)', 2); } }
       else if (V.hp < 100 && !G.vdive) V.hp = Math.min(100, V.hp + dt * 0.8);
@@ -12537,8 +13087,10 @@ html.nsh-lock{overflow:hidden}
       else { var at = vShoreSpot(); if (at) vAshore(at); else vToast('No dry land in reach. Sail up to a beach or a dock', 1.8); }
       return;
     }
+    if (k === 'j') { vOpenJournal(); return; }
     if (k === 'e') {
-      if (V.walk) { if (V.focus) vUse(V.focus); return; }
+      if (DLG) { qMore(); return; }
+      if (V.walk) { if (V.focus && !(V.digT > 0)) vUse(V.focus); return; }
       if (!G.vdive && V.def.sub && V.subD > 0.8) { if (V.near) vOpenChest(V.near); else vToast('Surface first (Space) to swim out', 1.6); }
       else if (G.vdive) {
         if (V.near) vOpenChest(V.near);

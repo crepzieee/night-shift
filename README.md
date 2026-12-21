@@ -30,6 +30,7 @@ Press the **Hold the light** button (the crosshair at the top of the site) to st
 - **Shipyard:** paint the hull, trim and sails, and buy finishes (neon, gold, rainbow, galaxy), coloured wakes and lantern colours.
 - **The world:** 16 islands and dive sites on a large ocean, with day and night, rain, snow, fog and storms.
 - **On foot:** step off the boat onto any island to walk, climb and swim. There are villagers to talk to, campfires, dig spots, hidden relics, a fort with working cannons, and a smugglers' cave.
+- **Story and jobs:** the keeper of the lighthouse has vanished. Follow the clues from island to island through eleven chapters, then work out in your journal (J) what happened that night. Villagers with a ! over their head have eight jobs for you, seven treasure maps lead to buried chests, and the notice boards always have cargo to deliver.
 - **Under the sea:** dive, fish for food, and sell your catch.
 - **Rare monsters:** five of them, each with its own fight. A megalodon rams your hull, a sea serpent rises out of the waves, kraken tentacles grab the boat and you cut them loose, a phantom ship appears on foggy nights, and an anglerfish queen hunts divers in the deep.
 
