@@ -6950,7 +6950,19 @@ html.nsh-lock{overflow:hidden}
 #ns-hunt .nsv-keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;font-size:13px;color:#d8cdb4;margin:16px auto;max-width:420px}
 #ns-hunt .nsv-touch{position:absolute;inset:auto 0 0 0;height:0;display:none}
 #ns-hunt.nsh-voyage.nsh-touchmode .nsv-touch{display:block}
-#ns-hunt .nsv-touch button{position:absolute;pointer-events:auto;width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,217,160,.5);background:rgba(5,10,15,.45);color:#ffd9a0;font:700 16px "IBM Plex Mono",monospace}
+#ns-hunt .nsv-touch button{pointer-events:auto;width:62px;height:62px;padding:0;border-radius:50%;border:1px solid rgba(255,217,160,.5);background:rgba(5,10,15,.5);color:#ffd9a0;font:700 13px "IBM Plex Mono",monospace;touch-action:none;-webkit-user-select:none;user-select:none}
+#ns-hunt .nsv-touch button.nsh-down{background:rgba(255,217,160,.35)}
+#ns-hunt .nsv-touch .nsv-act{background:rgba(200,72,40,.6);border-color:#ffb98a;color:#fff}
+#ns-hunt .nsv-pad{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,62px);gap:8px}
+#ns-hunt .nsv-stick{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;border:1px solid rgba(255,217,160,.4);background:rgba(5,10,15,.35);pointer-events:auto;touch-action:none}
+#ns-hunt .nsv-stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,217,160,.55);pointer-events:none}
+#ns-hunt .nsv-bst{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(164px + env(safe-area-inset-bottom))}
+#ns-hunt.nsh-touchmode .nsv-keys,#ns-hunt.nsh-touchmode .nsv-help,#ns-hunt.nsh-touchmode .nsv-minil{display:none}
+#ns-hunt.nsh-touchmode .nsv-prompt{bottom:calc(238px + env(safe-area-inset-bottom));width:88vw;white-space:normal;text-align:center}
+#ns-hunt.nsh-touchmode .nsv-talk,#ns-hunt.nsh-touchmode .nsv-reel{bottom:calc(268px + env(safe-area-inset-bottom))}
+#ns-hunt.nsh-touchmode .nsv-toast{top:38%;max-width:86vw;width:86vw}
+@media (max-width:700px){#ns-hunt.nsh-touchmode .nsv-comp{left:14px;top:22px;width:176px;transform:none}#ns-hunt.nsh-touchmode .nsv-bar b{white-space:nowrap;font-size:10px}}
+@media (max-height:480px){#ns-hunt.nsh-touchmode .nsv-mini{width:84px;height:84px;top:58px}#ns-hunt.nsh-touchmode .nsv-tl{top:10px;left:calc(12px + env(safe-area-inset-left));width:190px;padding:7px 10px}#ns-hunt.nsh-touchmode .nsv-comp{top:14px;width:34vw}#ns-hunt.nsh-touchmode .nsv-pad{bottom:10px;grid-template-columns:repeat(3,56px);gap:6px}#ns-hunt.nsh-touchmode .nsv-touch button{width:56px;height:56px;font-size:12px}#ns-hunt.nsh-touchmode .nsv-stick{bottom:12px;width:120px;height:120px}#ns-hunt.nsh-touchmode .nsv-bst{left:calc(144px + env(safe-area-inset-left));bottom:14px}#ns-hunt.nsh-touchmode .nsv-prompt{bottom:20px;width:34vw}#ns-hunt.nsh-touchmode .nsv-talk,#ns-hunt.nsh-touchmode .nsv-reel{bottom:88px;width:38vw}#ns-hunt.nsh-touchmode .nsv-toast{top:26%;width:46vw;max-width:46vw}}
 @media (max-width:700px){#ns-hunt .nsv-mini{width:120px;height:120px}#ns-hunt .nsv-minil{display:none}#ns-hunt .nsv-tl{width:180px;padding:8px 10px}#ns-hunt .nsv-help{display:none}#ns-hunt .nsv-modes{grid-template-columns:1fr}}
 #ns-hunt .nsh-fx6{background:linear-gradient(115deg,#ff6b6b,#ffd56b,#7bff9b,#6bd8ff,#b06bff,#ff6bd8,#ff6b6b);background-size:300% 100%;animation:nshpan 4s linear infinite}
 @keyframes nshpan{from{background-position:0 0}to{background-position:100% 0}}
@@ -7059,7 +7071,7 @@ html.nsh-lock{overflow:hidden}
     <div class="nsv-prompt"></div>
     <div class="nsv-reel"><div class="nsv-rn">Reel it in</div><div class="nsv-track"><div class="nsv-zone"></div><div class="nsv-fishi"></div></div><div class="nsv-prog"><i></i></div></div>
     <div class="nsv-help"><kbd>W</kbd><kbd>S</kbd> throttle &nbsp;<kbd>A</kbd><kbd>D</kbd> steer &nbsp;<kbd>Shift</kbd> boost<br><kbd>Mouse</kbd> look &nbsp;<kbd>Wheel</kbd> zoom &nbsp;<kbd>M</kbd> map<br><kbd>E</kbd> dive &nbsp;<kbd>F</kbd> fish &nbsp;<kbd>Q</kbd> eat &nbsp;<kbd>H</kbd> harbour<br><kbd>G</kbd> go ashore near a beach or dock</div>
-    <div class="nsv-touch"><button type="button" data-vk="a" style="left:16px;bottom:96px">&#9664;</button><button type="button" data-vk="d" style="left:86px;bottom:96px">&#9654;</button><button type="button" data-vk="w" style="left:51px;bottom:162px">&#9650;</button><button type="button" data-vk="s" style="left:51px;bottom:30px">&#9660;</button><button type="button" data-vk="e" data-tap="1" style="right:16px;bottom:96px">DIVE</button><button type="button" data-vk="f" data-tap="1" style="right:86px;bottom:96px">FISH</button><button type="button" data-vk="m" data-tap="1" style="right:51px;bottom:162px">MAP</button><button type="button" data-vk="g" data-tap="1" style="right:121px;bottom:162px">LAND</button><button type="button" data-vk=" " style="right:156px;bottom:96px">JUMP</button><button type="button" data-vk="reel" style="right:51px;bottom:30px">REEL</button></div>
+    <div class="nsv-touch"><button type="button" data-vk="shift" class="nsv-bst">BOOST</button><div class="nsv-stick" aria-label="Steer"><i></i></div><div class="nsv-pad"><button type="button" data-vk="q" data-tap="1">EAT</button><button type="button" data-vk="m" data-tap="1">MAP</button><button type="button" data-vk="h" data-tap="1">SHOP</button><button type="button" data-vk="g" data-tap="1">LAND</button><button type="button" data-vk="f" data-tap="1">FISH</button><button type="button" data-vk="e" data-tap="1">DIVE</button><button type="button" data-vk="c">DOWN</button><button type="button" data-vk=" ">UP</button><button type="button" data-vk="reel" class="nsv-act">CUT</button></div></div>
   </div>
   <div class="nsh-menu nsh-m-vmap" role="group" aria-label="Sea chart"><div class="nsh-panel nsv-mappanel"><div class="nsh-kick">Sea chart &middot; gold squares are harbours</div><canvas class="nsv-mapc" width="760" height="760"></canvas><div class="nsh-btns"><button type="button" class="nsh-btn nsh-pri" data-nsh="vresume">Back to the helm</button></div></div></div>
   <div class="nsh-menu nsh-m-vharb" role="group" aria-label="Harbour"><div class="nsh-panel nsv-harbpanel"></div></div>
@@ -7124,7 +7136,8 @@ html.nsh-lock{overflow:hidden}
 
   function mq(q) { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } }
   var RM = mq('(prefers-reduced-motion: reduce)');
-  function isTouch() { return ('ontouchstart' in window) && (mq('(pointer: coarse)') || (navigator.maxTouchPoints || 0) > 0); }
+  // a laptop with a touch screen still has a mouse: only treat it as a phone when touch is the main or only pointer
+  function isTouch() { return ('ontouchstart' in window) && (mq('(pointer: coarse)') || ((navigator.maxTouchPoints || 0) > 0 && !mq('(any-pointer: fine)'))); }
 
   function q(s) { return root.querySelector(s); }
   var el = {
@@ -7503,7 +7516,7 @@ html.nsh-lock{overflow:hidden}
     R.setSize(window.innerWidth, window.innerHeight, false);
     R.setClearColor(COL.ink, 1);
     R.autoClear = false; R.info.autoReset = false;
-    R.shadowMap.enabled = false;
+    R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
     R.outputEncoding = T.LinearEncoding;
     W.R = R;
     el.stage.appendChild(R.domElement);
@@ -7519,6 +7532,7 @@ html.nsh-lock{overflow:hidden}
     cam.position.set(CAM_POS[0], CAM_POS[1], CAM_POS[2]);
     S.add(cam); W.cam = cam;
     W.glowTex = glowTexture();
+    gfxInit();
 
     // lights
     W.moonDir = new T.Vector3(-0.42, 0.3, -1).normalize();
@@ -7526,6 +7540,7 @@ html.nsh-lock{overflow:hidden}
     W.hemi = new T.HemisphereLight(0x34506a, 0x050a0f, 0.75); S.add(W.hemi);
     W.ambL = new T.AmbientLight(0x1a2633, 0.5); S.add(W.ambL);
     var moonL = new T.DirectionalLight(0x9fb6d6, 0.75); moonL.position.copy(W.moonDir).multiplyScalar(100); S.add(moonL); W.moonL = moonL;
+    moonL.shadow.mapSize.set(2048, 2048); moonL.shadow.bias = -0.0004; moonL.shadow.normalBias = 0.05; moonL.shadow.radius = 1.6; S.add(moonL.target);
     var spot = new T.SpotLight(0xffd9a0, 5, 320, 0.085, 0.55, 1); spot.position.set(0, 33, 0); S.add(spot); S.add(spot.target); W.spot = spot;
     var lampL = new T.PointLight(0xffc98a, 0.8, 20, 2); lampL.position.set(0, 33, 0); S.add(lampL); W.lampL = lampL;
     W.flareL = [];
@@ -7588,7 +7603,7 @@ html.nsh-lock{overflow:hidden}
         uFl: { value: [new T.Vector4(), new T.Vector4(), new T.Vector4()] }, uMoon: { value: W.moonDir },
         uFogC: { value: FOGC.clone() }, uFogD: { value: 0.0105 }, uBoom: { value: new T.Vector4() },
         uDeep: { value: new T.Color(0.006, 0.018, 0.03) }, uShal: { value: new T.Color(0.045, 0.078, 0.11) }, uSunD: { value: W.sunDir }, uSunC: { value: new T.Color(0) }, uSky: { value: new T.Color(0) }, uDay: { value: 0 },
-        uUw: { value: new T.Color(0.04, 0.3, 0.36) }, uUwD: { value: 0.02 }, uVoy: { value: 0 }, uIsl: { value: islUniforms().a }, uIsS: { value: islUniforms().s }
+        uUw: { value: new T.Color(0.04, 0.3, 0.36) }, uUwD: { value: 0.02 }, uVoy: { value: 0 }, uNz: SU.uNz, uBt: { value: new T.Vector4() }, uBs: { value: new T.Vector4(1, 1, 0, 0) }, uIsl: { value: islUniforms().a }, uIsS: { value: islUniforms().s }
       },
       vertexShader: [
         'uniform float uTime;varying vec3 vW;varying float vH;',
@@ -7599,37 +7614,41 @@ html.nsh-lock{overflow:hidden}
       fragmentShader: [
         'uniform float uTime;uniform float uBeamA;uniform float uBeamW;uniform float uBeamP;uniform vec4 uFl[3];uniform vec3 uMoon;uniform vec3 uFogC;uniform float uFogD;uniform vec4 uBoom;',
         'uniform vec3 uDeep;uniform vec3 uShal;uniform vec3 uSunD;uniform vec3 uSunC;uniform vec3 uSky;uniform float uDay;',
-        'uniform vec3 uUw;uniform float uUwD;uniform float uVoy;',
-        FLOOR_GLSL,
+        'uniform vec3 uUw;uniform float uUwD;uniform float uVoy;uniform sampler2D uNz;uniform vec4 uBt;uniform vec4 uBs;',
+        FLOOR_GLSL, UWG,
         'varying vec3 vW;varying float vH;',
         'float ad(float a,float b){float d=mod(a-b+3.14159265,6.2831853)-3.14159265;return abs(d);}',
         'void main(){',
         ' vec2 p=vW.xz;float h=0.0,dx=0.0,dz=0.0;',
         wavesGLSL,
-        ' float fdst0=length(vW-cameraPosition);float rip=0.035*(1.0-smoothstep(60.0,220.0,fdst0));',
-        ' vec3 n=normalize(vec3(-dx,1.0,-dz)+vec3(sin(p.x*1.1+p.y*0.4+uTime*2.1)+0.6*sin(p.y*2.3-p.x*0.7-uTime*1.3),0.0,cos(p.y*0.9-p.x*0.5+uTime*1.7)+0.6*cos(p.x*2.1+p.y*0.8+uTime*1.1))*rip);',
+        ' float fdst0=length(vW-cameraPosition);float rip=0.2*(1.0-0.75*smoothstep(40.0,260.0,fdst0));',
+        ' vec2 rq=vec2(p.x*0.83+p.y*0.56,p.y*0.83-p.x*0.56)*0.047+vec2(uTime*0.021,uTime*0.013),rs=vec2(p.x*0.94-p.y*0.34,p.y*0.94+p.x*0.34)*0.117-vec2(uTime*0.024,-uTime*0.03);float rw=texture2D(uNz,p*0.0083).r-0.5,rx=texture2D(uNz,p.yx*0.0061+0.4).r-0.5;rq+=vec2(rw,rx)*0.9;rs+=vec2(-rx,rw)*1.3;vec2 rv=0.6*vec2(texture2D(uNz,rq).r,texture2D(uNz,rq.yx+0.37).r)+0.95*vec2(texture2D(uNz,rs).r,texture2D(uNz,rs.yx+0.61).r)-0.775;float rn=1.0-smoothstep(12.0,90.0,fdst0);vec2 ru=p*0.31+vec2(-uTime*0.045,uTime*0.06);rv+=rn*0.75*(vec2(texture2D(uNz,ru).r,texture2D(uNz,ru.yx+0.19).r)-0.5);',
+        ' float wfd=1.0-0.8*smoothstep(45.0,240.0,fdst0);dx*=wfd;dz*=wfd;vec3 n=normalize(vec3(-dx,1.0,-dz)+vec3(rv.x,0.0,rv.y)*rip);',
         ' vec3 v=normalize(cameraPosition-vW);',
         ' if(!gl_FrontFacing){float ct=dot(n,-v);float win=smoothstep(0.6,0.72,ct);',
         '  vec3 rf=refract(-v,-n,1.33);vec3 skyc=mix(vec3(0.01,0.04,0.07),vec3(0.5,0.82,0.92),uDay)+uSunC*pow(max(dot(rf,uSunD),0.0),30.0)*2.0*uDay;',
-        '  vec3 uc=mix(uUw*0.75,skyc,win);uc+=vec3(0.8,0.95,1.0)*pow(max(sin(p.x*1.7+uTime)*sin(p.y*1.9-uTime*1.2),0.0),8.0)*0.3*uDay*win;',
-        '  float ud=length(vW-cameraPosition);uc=mix(uc,uUw,1.0-exp(-pow(ud*uUwD,2.0)));gl_FragColor=vec4(uc,1.0);return;}',
+        '  vec3 uc=mix(uUw*0.75,skyc,win);float wb=min(texture2D(uNz,p*0.07+uTime*0.012+rv*0.05).b,texture2D(uNz,p*0.1-uTime*0.014).b);uc+=vec3(0.7,0.9,0.95)*wb*(0.14+0.3*win)*uDay;',
+        '  float ud=length(vW-cameraPosition);uc=mix(uc,uUw*uwG(-v.y)+uwS(-v,uSunD)*uDay,1.0-exp(-pow(ud*uUwD,2.0)));gl_FragColor=vec4(uc,1.0);return;}',
         ' float fr=pow(1.0-max(dot(n,v),0.0),4.0);',
         ' vec3 col=mix(uDeep,uShal,fr*0.75+0.04)+uSky*fr*0.6*uDay;',
         ' vec3 r=reflect(-v,n);float md=max(dot(r,uMoon),0.0);',
         ' col+=(vec3(0.78,0.82,0.88)*pow(md,110.0)*0.8+vec3(0.2,0.25,0.33)*pow(md,10.0)*0.22)*(1.0-uDay);',
-        ' float sd=max(dot(r,uSunD),0.0);col+=uSunC*(pow(sd,300.0)*2.6+pow(sd,16.0)*0.14);',
+        ' float sd=max(dot(r,uSunD),0.0);col+=uSunC*(pow(sd,300.0)*2.6+pow(sd,16.0)*0.09);',
         ' float dist=length(vW.xz);float a=atan(vW.z,vW.x);float d=min(ad(a,uBeamA),ad(a,uBeamA+3.14159265));',
         ' float bm=smoothstep(uBeamW,0.0,d)*smoothstep(10.0,70.0,dist)*(1.0-smoothstep(170.0,320.0,dist));',
         ' float glint=0.75+0.25*sin(p.x*0.6+p.y*0.45+uTime*1.5);',
         ' col+=vec3(1.0,0.78,0.5)*bm*(0.16+0.32*glint+0.3*fr)*uBeamP;',
         ' for(int i=0;i<3;i++){vec3 fd=uFl[i].xyz-vW;float l2=dot(fd,fd);col+=vec3(1.0,0.48,0.2)*uFl[i].w*(0.9/(1.0+l2*0.025))*(0.4+0.6*glint);}',
         ' vec3 bd=uBoom.xyz-vW;col+=vec3(1.0,0.92,0.8)*uBoom.w*(2.0/(1.0+dot(bd,bd)*0.0015));',
-        ' float crest=smoothstep(0.75,1.3,vH+0.25*sin(vW.x*0.8+uTime*1.3)*cos(vW.z*0.6-uTime));',
+        ' float crest=smoothstep(0.75,1.3,vH+0.9*(texture2D(uNz,p*0.06+uTime*0.01).r-0.5))*smoothstep(0.35,0.7,texture2D(uNz,p*0.33-uTime*0.02).r*0.6+texture2D(uNz,rs*3.7).a*0.45)*1.5*(1.0-0.6*smoothstep(80.0,300.0,fdst0));',
         ' float rk=(1.0-smoothstep(6.0,16.0,dist))*smoothstep(0.35,1.0,0.5+0.5*sin(dist*1.9-uTime*1.8+sin(a*7.0+uTime*0.3)*1.6));',
         ' col+=mix(vec3(0.5,0.58,0.64),vec3(0.95,0.97,1.0),uDay)*(crest*0.1+rk*0.16)*(1.0+uDay*1.6);',
         ' if(uVoy>0.5){float fh=floorH(p);float dep=vH-fh;float sh=1.0-smoothstep(0.5,18.0,dep);',
         '  vec3 tq=mix(vec3(0.015,0.06,0.07),vec3(0.1,0.6,0.58),uDay)*(1.0-fr*0.4)+uSky*fr*0.4*uDay+uSunC*pow(sd,300.0)*2.0;col=mix(col,tq,sh*0.8);',
-        '  float fo=(1.0-smoothstep(0.0,1.8,dep))*(0.55+0.45*sin(dep*8.0-uTime*2.4+p.x*0.3+p.y*0.2));col=mix(col,mix(vec3(0.3,0.36,0.4),vec3(0.95,0.98,1.0),uDay),clamp(fo,0.0,1.0)*0.85);}',
+        '  float fo=(1.0-smoothstep(0.0,1.8,dep))*(0.62+0.38*sin(dep*5.0-uTime*1.9+texture2D(uNz,p*0.03).r*14.0)*(1.0-smoothstep(20.0,90.0,fdst0)))*mix(1.0,smoothstep(0.38,0.62,texture2D(uNz,p*0.17+uTime*0.012).r*0.7+texture2D(uNz,p*0.71-uTime*0.02).a*0.35),0.85-0.6*smoothstep(25.0,110.0,fdst0))*(1.0-0.35*smoothstep(40.0,160.0,fdst0));col=mix(col,mix(vec3(0.3,0.36,0.4),vec3(0.95,0.98,1.0),uDay),clamp(fo,0.0,1.0)*0.85);',
+        '  if(uBs.w>0.5){vec2 bq=p-uBt.xy;vec2 bl=vec2(bq.x*uBt.w-bq.y*uBt.z,bq.x*uBt.z+bq.y*uBt.w);vec2 be=abs(bl)/(uBs.xy*vec2(1.0,1.02));float br=pow(pow(be.x,2.4)+pow(be.y,2.4),0.4167);',
+        '   vec2 sl=vec2(uSunD.x*uBt.w-uSunD.z*uBt.z,uSunD.x*uBt.z+uSunD.z*uBt.w)/max(uSunD.y,0.25)*uBs.x*1.1;vec2 bs=abs(bl+sl)/(uBs.xy+uBs.x*0.35);float ss=1.0-smoothstep(0.55,1.15,length(bs));col*=1.0-0.42*max(ss*uDay,1.0-smoothstep(0.85,1.35,br));',
+        '   float bd2=(br-1.0)*length(bl)/max(br,0.01);float bf=smoothstep(0.25+uBs.x*(0.12+0.55*uBs.z),-0.1,bd2)*(0.25+0.75*uBs.z);bf*=smoothstep(0.42,0.72,texture2D(uNz,p*0.29+uTime*0.02).r*0.6+texture2D(uNz,p*0.83-uTime*0.025).a*0.5);col=mix(col,mix(vec3(0.28,0.34,0.38),vec3(0.94,0.97,1.0),uDay),clamp(bf,0.0,0.85));}}',
         ' float fdst=length(vW-cameraPosition);float f=1.0-exp(-uFogD*uFogD*fdst*fdst);',
         ' col=mix(col,uFogC,clamp(f,0.0,1.0));gl_FragColor=vec4(col,1.0);}'
       ].join('\n'),
@@ -7650,7 +7669,7 @@ html.nsh-lock{overflow:hidden}
   }
 
   function buildLighthouse(S) {
-    var stone = new T.MeshLambertMaterial({ vertexColors: true });
+    var stone = surf(new T.MeshPhongMaterial({ vertexColors: true, shininess: 14, specular: 0x1c1c1c }), 'prop');
     var g = merge([
       P(cyl(3.7, 5.6, 29.4, 28), 0xd6cdbb, { p: [0, 14.7, 0] }, function (x, y, z, c) { if ((y > 21 && y < 24.5) || (y > 9 && y < 12.5)) c.setHex(0x7d2b22); }),
       P(cyl(5.9, 5.9, 0.4, 32), 0x2b2622, { p: [0, 29.75, 0] }),
@@ -7662,7 +7681,7 @@ html.nsh-lock{overflow:hidden}
       P(new T.TorusGeometry(5.65, 0.05, 6, 64), 0x6d5531, { p: [0, 30.95, 0], r: [PI / 2, 0, 0] }),
       P(new T.TorusGeometry(5.65, 0.03, 6, 64), 0x3a3029, { p: [0, 30.45, 0], r: [PI / 2, 0, 0] })
     ]);
-    S.add(new T.Mesh(g, stone)); W.lhMat = stone;
+    var twr = new T.Mesh(g, stone); twr.castShadow = twr.receiveShadow = true; S.add(twr); W.lhMat = stone;
     // glazing bars
     var bars = [];
     for (var i = 0; i < 10; i++) { var a = i / 10 * TAU; bars.push(P(box(0.08, 3.1, 0.08), 0x2b2622, { p: [Math.cos(a) * 2.45, 32.55, Math.sin(a) * 2.45] })); }
@@ -7674,7 +7693,8 @@ html.nsh-lock{overflow:hidden}
     var lg = glowSprite(0xffd9a0, 12, 0.9); lg.position.set(0, 33, 0); S.add(lg); W.lampGlow = lg;
     // rocks
     var rg = new T.IcosahedronGeometry(1, 0);
-    var rocks = new T.InstancedMesh(rg, new T.MeshLambertMaterial({ color: 0x1d2329 }), 54);
+    rg = rockGeo(); var rkm = surf(new T.MeshPhongMaterial({ shininess: 22, specular: 0x262a2e }), 'rock'); rkm.color.setRGB(0.24, 0.27, 0.3);
+    var rocks = new T.InstancedMesh(rg, rkm, 54); rocks.castShadow = rocks.receiveShadow = true;
     var d = W.dummy;
     for (i = 0; i < 54; i++) {
       var ang = Math.random() * TAU, r = i < 18 ? rnd(4.5, 7) : rnd(6.5, 15.5);
@@ -7691,10 +7711,22 @@ html.nsh-lock{overflow:hidden}
   function buildScenery(S) {
     if (!NSH_WORLD || !NSH_WORLD.base) return;
     function dec(k) { return NSH_WORLD[k] ? decodeModel(NSH_WORLD[k]) : null; }
-    var lam = new T.MeshLambertMaterial({ vertexColors: true }); W.sceneMat = lam;
+    var lam = isleMat(''), low = new T.MeshLambertMaterial({ vertexColors: true }), townM = isleMat('S_TOWN'); townM.side = T.DoubleSide;
+    W.sceneMat = lam; W.landM = {};
     function put(k, x, y, z, ry, s, rz) {
       var g = dec(k); if (!g) return null;
-      var m = new T.Mesh(g, lam); m.position.set(x, y, z); m.rotation.set(0, ry || 0, rz || 0); if (s) m.scale.setScalar(s);
+      if (k === 'coast') { // the ground of the town was modelled inside out, so it could not be seen: turn those faces over
+        var p = g.attributes.position, n = g.attributes.normal, ix = g.index.array, done = {}, up = [], cnt = {}, i;
+        function top(v) { while (up[v] !== v) v = up[v] = up[up[v]]; return v; }
+        for (i = 0; i < p.count; i++) up[i] = i; for (i = 0; i < ix.length; i += 3) { up[top(ix[i])] = top(ix[i + 1]); up[top(ix[i + 1])] = top(ix[i + 2]); }
+        for (i = 0; i < ix.length; i += 3) { var tp = top(ix[i]); cnt[tp] = (cnt[tp] || 0) + 1; }
+        for (i = 0; i < ix.length; i += 3) {
+          if (cnt[top(ix[i])] < 300) continue; var a = ix[i], b = ix[i + 1], c = ix[i + 2], ny = (p.getZ(b) - p.getZ(a)) * (p.getX(c) - p.getX(a)) - (p.getX(b) - p.getX(a)) * (p.getZ(c) - p.getZ(a));
+          if (ny > 0) continue; ix[i + 1] = c; ix[i + 2] = b; [a, b, c].forEach(function (v) { if (!done[v]) { done[v] = 1; if (n.getY(v) < 0) n.setXYZ(v, -n.getX(v), -n.getY(v), -n.getZ(v)); } });
+        }
+      }
+      var m = new T.Mesh(g, k === 'coast' ? townM : lam); m.position.set(x, y, z); m.rotation.set(0, ry || 0, rz || 0); if (s) m.scale.setScalar(s);
+      m.castShadow = m.receiveShadow = true; W.landM[k] = m;
       m.updateMatrix(); m.matrixAutoUpdate = false; S.add(m); return m;
     }
     put('base', 0, 0, 0, 2.36);
@@ -7712,13 +7744,13 @@ html.nsh-lock{overflow:hidden}
     }
     var bg = dec('buoy'); W.buoys = [];
     if (bg) [[-40, -64], [47, -76], [-96, -42], [112, -58], [8, -150]].forEach(function (b) {
-      var bm = new T.Mesh(bg, lam); bm.position.set(b[0], 0, b[1]); S.add(bm);
+      var bm = new T.Mesh(bg, low); bm.position.set(b[0], 0, b[1]); S.add(bm);
       var bl = glowSprite(0xff5a44, 3.4, 0.9); bl.position.set(0, 3.1, 0); bm.add(bl);
       W.buoys.push({ m: bm, l: bl, ph: Math.random() * 6 });
     });
     var gg = dec('gull'); W.gulls = [];
     if (gg) for (var i = 0; i < 8; i++) {
-      var gm = new T.Mesh(gg, lam); gm.scale.setScalar(0.9); S.add(gm);
+      var gm = new T.Mesh(gg, low); gm.scale.setScalar(0.9); S.add(gm);
       W.gulls.push({ m: gm, cx: rnd(-70, 70), cz: rnd(-130, -35), r: rnd(12, 32), h: rnd(24, 50), sp: rnd(0.25, 0.45) * (Math.random() < 0.5 ? 1 : -1), a: rnd(0, 6) });
     }
   }
@@ -9996,6 +10028,51 @@ html.nsh-lock{overflow:hidden}
     var k = b.getAttribute('data-vk'), tap = b.hasAttribute('data-tap');
     tbtn(b, function () { if (!G || G.mode !== 'voyage') return; if (tap) vKey(k, true); else VK[k] = true; if (k === 'reel') vClick(); }, function () { VK[k] = false; });
   });
+  // ================================================================== phone controls: a thumb stick and buttons that change with what you are doing
+  var TB = {}, TS = { id: null }, tuiT = 0;
+  root.querySelectorAll('.nsv-touch button').forEach(function (b) { TB[b.getAttribute('data-vk')] = b; });
+  (function () {
+    var st = q('.nsv-stick'), nub = st.firstElementChild;
+    function put(x, y) {
+      var r = st.getBoundingClientRect(), R = r.width / 2, dx = (x - r.left - R) / R, dy = (y - r.top - R) / R, l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+      nub.style.transform = 'translate(' + (dx * R * 0.62) + 'px,' + (dy * R * 0.62) + 'px)';
+      VK.w = dy < -0.32; VK.s = dy > 0.42; VK.a = dx < -0.32; VK.d = dx > 0.32;
+    }
+    function off() { TS.id = null; nub.style.transform = ''; VK.w = VK.s = VK.a = VK.d = false; }
+    st.addEventListener('touchstart', function (e) { e.preventDefault(); e.stopPropagation(); var t = e.changedTouches[0]; TS.id = t.identifier; put(t.clientX, t.clientY); }, { passive: false });
+    st.addEventListener('touchmove', function (e) { e.preventDefault(); for (var i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === TS.id) put(e.changedTouches[i].clientX, e.changedTouches[i].clientY); }, { passive: false });
+    function end(e) { for (var i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === TS.id) off(); }
+    st.addEventListener('touchend', end); st.addEventListener('touchcancel', end);
+  })();
+  function vTouchUI(dt) {
+    tuiT -= dt; if (tuiT > 0) return; tuiT = 0.12;
+    var V = VL, d = V.def, b = V.boat, R = V.rareM, walk = !!V.walk, dive = !!G.vdive, subm = !!d.sub && V.subD > 0.8 && !dive && !walk, F = G.fishing, p = walk ? V.walk.pos : (dive ? V.dv.pos : null);
+    var near = p && Math.hypot(p.x - b.pos.x, p.z - b.pos.z) < d.len * 0.5 * (d.scale || 1) + (walk ? 8 : 6) && (walk || p.y > -5);
+    function set(k, t) { var n = TB[k]; if (!n || n._t === t) return; n._t = t; n.style.visibility = t ? 'visible' : 'hidden'; if (t) n.textContent = t; else { n.classList.remove('nsh-down'); VK[k] = false; } }
+    var hold = R && R.type === 'kraken' && R.st === 'hold' && !walk && !dive;
+    set('reel', walk ? null : F ? (F.st === 'bite' ? 'HOOK' : F.st === 'reel' ? 'REEL' : null) : dive ? 'SPEAR' : hold ? 'CUT' : d.cannons ? 'FIRE' : d.liner ? 'HORN' : null);
+    set('e', walk ? (V.focus ? 'USE' : null) : dive ? (V.near ? 'OPEN' : V.nearR ? 'TAKE' : near ? 'BOARD' : null) : subm ? (V.near ? 'GRAB' : null) : F ? null : 'DIVE');
+    set('g', walk ? (near ? 'BOARD' : null) : !dive && !subm && V.shore ? 'LAND' : null);
+    set('f', walk || dive || subm ? null : F ? (F.st === 'reel' ? null : 'STOP') : 'FISH');
+    set(' ', walk ? 'JUMP' : dive || subm ? 'UP' : null);
+    set('c', dive || (d.sub && !walk && !F) ? 'DOWN' : null);
+    set('shift', walk ? 'RUN' : dive ? 'FAST' : d.boost ? 'BOOST' : null);
+    set('q', vLock().bag.length ? 'EAT' : null); set('m', 'MAP'); set('h', V.dockAt && V.dockAt.shop && !walk && !dive ? 'SHOP' : null);
+  }
+  // key names mean nothing on a phone: say which button to tap instead
+  function touchText(t) {
+    return t.replace('Press M for the map', 'Tap MAP for the sea chart').replace('Press H for the harbour', 'Tap SHOP').replace('Eat a fish (Q)', 'Catch a fish and tap EAT').replace('Surface first (Space)', 'Surface first (UP)')
+      .replace('Space up, C down. Press E near your boat to climb back aboard', 'UP and DOWN to swim. Tap BOARD beside your boat to climb out').replace('Click the tentacles to cut them', 'Face a tentacle and tap CUT').replace('<kbd>Click</kbd> the tentacles to cut them loose', 'Face a tentacle and tap CUT').replace(' (gold square on the map)', '');
+  }
+  function touchPrompt() {
+    var V = VL, F = G.fishing;
+    if (V.walk) return V.focus ? vPropLabel(V.focus) : '';
+    if (F) return F.st === 'bite' ? 'Tap HOOK!' : F.st === 'reel' ? 'Hold REEL to keep the fish in the green' : 'Waiting for a bite…';
+    if (V.rareM && V.rareM.prompt) return touchText(V.rareM.prompt);
+    if (V.near) return 'A treasure chest is in reach'; if (V.nearR) return 'A golden relic is in reach';
+    return '';
+  }
+
   H.resize = function () { onResize(); };
   function onResize() {
     if (!W) return;
@@ -10163,6 +10240,488 @@ html.nsh-lock{overflow:hidden}
   function srand(seed) { seed = seed % 2147483647; if (seed <= 0) seed += 2147483646; return function () { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; }
   function boatDef(id) { for (var i = 0; i < BOATS.length; i++) if (BOATS[i].id === id) return BOATS[i]; return BOATS[0]; }
   function isleDef(id) { for (var i = 0; i < ISLES.length; i++) if (ISLES[i].id === id) return ISLES[i]; return ISLES[0]; }
+  // ================================================================== surfaces, light and water shared by the whole sea
+  // One tiling noise texture, painted at load, feeds every surface: R soft clouds, G fine grain, B a web of light
+  // (caustics), A ridges. Materials are ordinary three.js ones with detail, wetness, caustics and a soft highlight
+  // curve patched in, so the baked models need no textures of their own.
+  var SU = null, NZ = null, NZN = 256;
+  function gfxInit() {
+    var N = NZN, d = new Uint8Array(N * N * 4), i, j, k;
+    function lat(n, seed) {
+      var r = srand(seed * 7919), a = new Float32Array(n * n); for (var q = 0; q < 9; q++) r(); for (q = 0; q < n * n; q++) a[q] = r();
+      return function (x, y) { x *= n; y *= n; var x0 = Math.floor(x), y0 = Math.floor(y), u = x - x0, v = y - y0; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); var x1 = (x0 + 1) % n, y1 = (y0 + 1) % n; return (a[y0 * n + x0] * (1 - u) + a[y0 * n + x1] * u) * (1 - v) + (a[y1 * n + x0] * (1 - u) + a[y1 * n + x1] * u) * v; };
+    }
+    var L = [lat(4, 3), lat(8, 5), lat(16, 7), lat(32, 11), lat(64, 13), lat(128, 17)];
+    var C = 9, r2 = srand(90210), px = [], py = []; for (i = 0; i < 9; i++) r2(); for (i = 0; i < C * C; i++) { px.push(0.1 + r2() * 0.8); py.push(0.1 + r2() * 0.8); }
+    for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
+      var x = i / N, y = j / N, n = [], o = (j * N + i) * 4; for (k = 0; k < 6; k++) n.push(L[k](x, y));
+      var f = n[0] * 0.42 + n[1] * 0.27 + n[2] * 0.16 + n[3] * 0.09 + n[4] * 0.06;
+      var rd = 0, w = [0.4, 0.3, 0.2, 0.1]; for (k = 0; k < 4; k++) { var q = 1 - Math.abs(n[k + 1] * 2 - 1); rd += q * q * w[k]; }
+      var cx = Math.floor(x * C), cy = Math.floor(y * C), f1 = 9, f2 = 9;
+      for (var b = -1; b < 2; b++) for (var a = -1; a < 2; a++) { var id = ((cy + b + C) % C) * C + (cx + a + C) % C, ex = cx + a + px[id] - x * C, ey = cy + b + py[id] - y * C, e = Math.sqrt(ex * ex + ey * ey); if (e < f1) { f2 = f1; f1 = e; } else if (e < f2) f2 = e; }
+      d[o] = clamp((f - 0.5) * 1.75 + 0.5, 0, 1) * 255; d[o + 1] = clamp(n[4] * 0.45 + n[5] * 0.55, 0, 1) * 255; d[o + 2] = Math.exp(-(f2 - f1) * 6.5) * 255; d[o + 3] = clamp(rd * 1.35 - 0.12, 0, 1) * 255;
+    }
+    NZ = d;
+    var t = new T.DataTexture(d, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(4, W.R.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
+    SU = { uNz: { value: t }, uWT: { value: 0 }, uCau: { value: 0 }, uSkyH: { value: new T.Color(0.7, 0.8, 0.9) }, uSkyT: { value: new T.Color(0.2, 0.4, 0.7) }, uSunV: { value: new T.Vector3(0, 1, 0) }, uSunK: { value: new T.Color(0, 0, 0) } };
+    // fog: above water as before; below (flagged by a negative density) it darkens downward and glows upward
+    var C2 = T.ShaderChunk;
+    C2.fog_pars_vertex = '#ifdef USE_FOG\n varying vec3 vFgV;\n#endif';
+    C2.fog_vertex = '#ifdef USE_FOG\n vFgV = (vec4(mvPosition.xyz, 0.0) * viewMatrix).xyz;\n#endif';
+    C2.fog_pars_fragment = '#ifdef USE_FOG\n uniform vec3 fogColor;\n varying vec3 vFgV;\n #ifdef FOG_EXP2\n  uniform float fogDensity;\n #else\n  uniform float fogNear;\n  uniform float fogFar;\n #endif\n#endif';
+    C2.fog_fragment = '#ifdef USE_FOG\n float fgL = length(vFgV);\n #ifdef FOG_EXP2\n  float fogFactor = 1.0 - exp(-fogDensity * fogDensity * fgL * fgL);\n  vec3 fgC = fogDensity < 0.0 ? fogColor * mix(0.4, 1.6, smoothstep(-0.8, 0.95, vFgV.y / max(fgL, 0.001))) : fogColor;\n #else\n  float fogFactor = smoothstep(fogNear, fogFar, fgL);\n  vec3 fgC = fogColor;\n #endif\n gl_FragColor.rgb = mix(gl_FragColor.rgb, fgC, fogFactor);\n#endif';
+  }
+  function nzAt(u, v, ch) { var N = NZN, i = Math.floor((u - Math.floor(u)) * N), j = Math.floor((v - Math.floor(v)) * N); return NZ[(j * N + i) * 4 + (ch || 0)] / 255; }
+  var UWG = 'float uwG(float y){return mix(0.4,1.6,smoothstep(-0.8,0.95,y));}\nvec3 uwS(vec3 d,vec3 s){float k=max(dot(d,normalize(s*vec3(0.75,1.0,0.75))),0.0);return vec3(0.3,0.62,0.6)*(pow(k,7.0)*0.3+pow(k,60.0)*0.35);}\n';
+  var CAUS = 'float caus(vec2 p,float t){p+=(texture2D(uNz,p*0.045+t*0.008).rg-0.5)*3.2;float a=texture2D(uNz,p*0.061+vec2(t*0.011,t*0.007)).b;float b=texture2D(uNz,p*0.083+vec2(-t*0.009,t*0.012)+0.37).b;return min(a,b)*0.85+a*b*0.55;}\n';
+  var SURF_PARS = 'varying vec3 vWp;varying vec3 vWn;uniform sampler2D uNz;uniform float uWT;uniform float uCau;uniform vec3 uSkyH;uniform vec3 uSkyT;uniform vec3 uSunV;uniform vec3 uSunK;\n' + CAUS +
+    'vec4 nz3(vec3 p,vec3 w){return texture2D(uNz,p.zy)*w.x+texture2D(uNz,p.xz)*w.y+texture2D(uNz,p.xy)*w.z;}\n' +
+    'vec3 bumpN(vec3 n,float h){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,n),r2=cross(n,sx);float dt=dot(sx,r1);dt*=gl_FrontFacing?1.0:-1.0;vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*n-g);}\n' +
+    'vec3 shoul(vec3 c){c=max(c,0.0);vec3 k=step(0.68,c);return mix(c,0.68+0.32*(1.0-exp(-(c-0.68)/0.32)),k);}\n';
+  // what each kind of surface is made of. In: base colour b. Out: b, sH (height, metres), sS (gloss), sE (glow)
+  var SURF_KIND = {
+    isle: [
+      'vec3 wN=normalize(vWn);vec3 an=pow(abs(wN),vec3(4.0));an/=(an.x+an.y+an.z);float vd=length(vViewPosition);',
+      'vec4 nA=nz3(vWp*0.085,an),nB=nz3(vWp*0.43,an)*0.55+nz3(vWp.zyx*0.127+0.23,an.zyx)*0.45;float nC=texture2D(uNz,vWp.xz*0.011).r;float fd=1.0-smoothstep(18.0,120.0,vd);nB=mix(vec4(0.5,0.5,0.25,0.45),nB,1.0-0.8*smoothstep(12.0,80.0,vd));nA=mix(nA,nz3(vWp*0.031+0.3,an),0.25+0.35*smoothstep(20.0,110.0,vd));',
+      'float lu=dot(b,vec3(0.3333)),up=wN.y;',
+      'float gr=smoothstep(0.02,0.1,b.g-max(b.r,b.b));',
+      'float sa=smoothstep(0.55,0.72,lu)*smoothstep(0.08,0.2,b.r-b.b)*(1.0-gr)*smoothstep(0.3,0.65,up);',
+      'float wd=smoothstep(0.07,0.14,b.r-b.b)*(1.0-smoothstep(0.45,0.6,lu))*(1.0-gr);float ro=clamp(1.0-gr-sa-wd,0.0,1.0);',
+      'vec3 rk=b*(0.42+0.75*nA.a+0.45*nB.r)*mix(1.55,1.0,smoothstep(0.15,0.5,lu));rk=mix(rk,b*(0.72+0.35*nA.a+0.15*nB.r),smoothstep(0.5,0.68,lu));rk*=mix(0.6,1.0,smoothstep(0.06,0.3,nA.a));rk*=0.94+0.1*sin(vWp.y*1.9+nA.r*8.0);',
+      '#ifdef S_LAVA\n rk=mix(rk*0.8,vec3(0.13,0.115,0.11)*(0.5+nB.r+nA.a*0.6),0.65);wd=0.0;ro=1.0-gr-sa;\n#elif !defined(S_ICE) && !defined(S_TOWN)\n rk=mix(rk,vec3(0.2,0.27,0.09)*(0.6+0.8*nB.r),smoothstep(0.6,0.88,up)*smoothstep(0.42,0.62,nC*0.6+nA.r*0.4)*0.65);\n#endif',
+      'vec3 gc=mix(vec3(0.12,0.2,0.045),vec3(0.36,0.43,0.13),nB.r*0.55+nB.g*0.45);gc=mix(gc,vec3(0.44,0.39,0.17),smoothstep(0.5,0.75,nC)*0.4);gc=mix(gc,b*(0.5+0.95*nB.r),0.16);',
+      'vec3 sc=mix(vec3(0.7,0.58,0.39),vec3(0.89,0.79,0.58),nA.r*0.7+nB.r*0.3)*(0.88+0.24*nB.g);sc=mix(sc,b*0.9,0.25);',
+      'vec3 wc=b*(0.62+0.75*texture2D(uNz,vec2(vWp.y*0.22+vWp.x*0.05,(vWp.x+vWp.z)*0.9)).r);',
+      'b=gc*gr+sc*sa+wc*wd+rk*ro;',
+      'sH=(gr*(nB.g*0.05+nB.r*0.07)+sa*(nB.r*0.05+nA.r*0.12+0.012*sin(vWp.x*3.1+vWp.z*1.7+nA.r*9.0))+ro*(nA.a*0.4+nB.a*0.09)*mix(1.0,0.4,smoothstep(0.5,0.68,lu))+wd*0.03*nB.g)*fd;',
+      '#ifdef S_ICE\n float sn=smoothstep(0.6,0.8,lu)*smoothstep(-0.12,0.02,b.b-b.r+0.02);vec3 ic=mix(vec3(0.5,0.72,0.88),vec3(0.9,0.94,0.98),smoothstep(0.2,0.75,up+nA.r*0.5-0.25));ic=mix(ic,vec3(0.2,0.5,0.72),(1.0-smoothstep(0.08,0.34,nA.a))*(0.75-0.5*up));b=mix(b,ic,sn);sH=mix(sH,(nA.a*0.25+nB.r*0.02)*fd,sn);sS=1.0+sn*1.4*(1.0-up*0.6);\n sE+=uSunK*sn*fd*smoothstep(0.8,0.92,texture2D(uNz,vWp.xz*1.9+normalize(vViewPosition).xy*0.7).g)*0.6;\n#endif',
+      '#ifdef S_LAVA\n vec2 lq=vWp.xz-vec2(-1150.0,600.0);float lr=length(lq),la=atan(lq.y,lq.x);float lw=texture2D(uNz,vec2(la*0.477,lr*0.0045)).r+0.05*(nA.r-0.5);float hy=clamp((vWp.y-6.0)/60.0,0.0,1.0);float lg=1.0-smoothstep(0.0,0.012+0.03*hy,abs(lw-0.52));lg*=smoothstep(0.0,0.35,hy)*step(12.0,lr);float fl=texture2D(uNz,vec2(la*3.0,lr*0.045-uWT*0.012)).r;b=mix(b,vec3(0.05),lg);sE+=vec3(1.5,0.36,0.045)*lg*(0.35+1.3*fl*fl);sE+=vec3(0.9,0.2,0.03)*(1.0-smoothstep(9.0,15.0,lr))*step(55.0,vWp.y)*(0.25+0.5*nB.a);sH*=1.0-lg;\n#endif',
+      'float wl=1.0-smoothstep(0.1,1.0+nA.r*0.9,vWp.y);b=mix(b,vec3(0.09,0.13,0.05)*(0.5+nB.r),(ro+wd*0.5)*(1.0-smoothstep(-0.3,0.75,vWp.y+nB.r*0.5))*0.7);b*=mix(1.0,0.6,wl);sS=(sS-1.0)+0.08+ro*0.14+wl*0.7;sH*=1.0-0.7*wl;'
+    ].join('\n'),
+    prop: 'vec4 nB=nz3(vWp*0.7,vec3(0.34,0.33,0.33));b*=0.78+0.44*nB.r;sH=nB.g*0.012;sS=0.6;',
+    rock: [
+      'vec3 wN=normalize(vWn);vec3 an=pow(abs(wN),vec3(4.0));an/=(an.x+an.y+an.z);vec4 nA=nz3(vWp*0.16,an),nB=nz3(vWp*0.7,an);',
+      'b*=(0.45+0.85*nA.a+0.5*nB.r)*mix(0.6,1.0,smoothstep(0.06,0.3,nA.a));b=mix(b,vec3(0.24,0.3,0.12)*(0.5+nB.r),smoothstep(0.45,0.85,wN.y)*smoothstep(0.35,0.6,nA.r)*0.7);b=mix(b,vec3(0.45,0.2,0.24)*(0.6+0.6*nB.r),smoothstep(0.62,0.72,texture2D(uNz,vWp.xz*0.05+0.4).r)*0.5*step(vWp.y,-1.5));sH=nA.a*0.3+nB.a*0.08;sS=0.5;'
+    ].join('\n'),
+    coral: [
+      'vec3 wN=normalize(vWn);vec3 an=pow(abs(wN),vec3(4.0));an/=(an.x+an.y+an.z);vec4 nA=nz3(vWp*0.55,an),nB=nz3(vWp*1.9,an);float tp=clamp(vCo,0.0,1.0);',
+      '#ifdef S_BRAIN\n float mz=smoothstep(0.35,0.65,0.5+0.5*sin((nA.r+0.35*nB.r)*46.0));b*=0.5+0.62*mz;sH=mz*0.05;\n#elif defined(S_FAN)\n float web=max(texture2D(uNz,vCp.zy*0.62).b,texture2D(uNz,vCp.zy*0.23+0.3).b*0.95);if(web<0.36&&tp>0.08)discard;b*=0.6+0.6*web;\n#else\n b*=0.62+0.35*nA.r+0.35*nB.g;sH=nB.g*0.035;b=mix(b,mix(b,vec3(1.0),0.55),smoothstep(0.72,1.0,tp)*0.7);\n#endif',
+      'b*=mix(0.45,1.0,smoothstep(0.0,0.45,tp));sS=0.5;'
+    ].join('\n'),
+    leaf: 'float vn=1.0-smoothstep(0.0,0.22,abs(vCr));b*=0.8+0.4*texture2D(uNz,vWp.xz*0.6+vWp.y*0.4).r;b=mix(b,b*1.45+vec3(0.03,0.03,0.0),vn*0.5);sS=0.8;',
+    hull: [
+      'float r0=floor(vRole+0.5);vec3 ao=abs(normalize(vON));vec4 nB=texture2D(uNz,vOP.zy*0.42)*ao.x+texture2D(uNz,vOP.xz*0.42)*ao.y+texture2D(uNz,vOP.xy*0.42)*ao.z;float lu=dot(b,vec3(0.3333));',
+      'float wd=smoothstep(0.05,0.11,b.r-b.b)*(1.0-smoothstep(0.6,0.75,lu))*step(r0,0.5);float dk=smoothstep(0.6,0.85,ao.y);float vd=length(vViewPosition);float nr=1.0-smoothstep(14.0,55.0,vd);',
+      'float gn=texture2D(uNz,vec2(vOP.z*0.16,vOP.x*2.1*dk+vOP.y*2.1*(1.0-dk)+vOP.x*0.4*(1.0-dk))).r;',
+      'b*=mix(1.0,0.62+0.72*gn,max(wd,uPk.x*step(0.5,r0)*step(r0,1.5)*0.8));',
+      'float pc2=mix(vOP.y,vOP.x,dk)*uPk.y;float sm=smoothstep(0.075,0.0,abs(fract(pc2)-0.5))*max(wd*step(0.5,uPk.y),uPk.x*step(0.5,r0)*step(r0,1.5));b*=1.0-0.5*sm*nr;sH=-0.02*sm*nr+0.006*gn*wd;',
+      'if(uPk.z>0.5&&r0>0.5&&r0<1.5){vec2 pg=vec2(vOP.z*0.32,vOP.y*0.7);float pl=max(smoothstep(0.03,0.0,abs(fract(pg.x+0.5*floor(pg.y))-0.5)),smoothstep(0.05,0.0,abs(fract(pg.y)-0.5)));b*=1.0-0.28*pl*nr;float ru=smoothstep(0.55,0.8,texture2D(uNz,vec2(vOP.z*0.21,vOP.y*0.035)).r+0.15*nB.r);b=mix(b,vec3(0.32,0.15,0.07),ru*0.5*(1.0-smoothstep(0.5,3.5,vOP.y)));sH-=0.01*pl*nr;}',
+      'if(r0>2.5){float wv=texture2D(uNz,vOP.zy*0.33+vOP.x*0.33).r;b*=0.84+0.24*wv;float se=smoothstep(0.035,0.0,abs(fract(vOP.y*0.62)-0.5));b*=1.0-0.2*se*nr;sH=0.09*texture2D(uNz,vec2(vOP.z*0.07+vOP.x*0.07,vOP.y*0.045)).r+0.004*se;sS=0.1;}else{',
+      'float wl=1.0-smoothstep(0.05,0.55,vWp.y+nB.r*0.4-0.15);b=mix(b,mix(b*0.5,vec3(0.1,0.14,0.07),0.45),wl*0.75);sS=mix(uPk.w,1.6,wl);sS*=1.0-0.6*wd;b*=0.88+0.2*nB.r;}'
+    ].join('\n')
+  };
+  function surf(mat, kind, opt) {
+    opt = opt || {}; var prev = mat.onBeforeCompile, hadPrev = !!opt.chain, defs = opt.def || '';
+    mat.extensions = { derivatives: true };
+    mat.onBeforeCompile = function (sh, r) {
+      if (hadPrev) prev.call(mat, sh, r);
+      for (var k in SU) sh.uniforms[k] = SU[k];
+      if (opt.uni) for (k in opt.uni) sh.uniforms[k] = opt.uni[k];
+      var vp = 'varying vec3 vWp;varying vec3 vWn;\n', fp = '', ve = '';
+      if (kind === 'coral') { vp += 'varying float vCo;varying vec3 vCp;uniform float uCh;\n'; fp += 'varying float vCo;varying vec3 vCp;\n'; ve = 'vCo=position.y/uCh;vCp=position;\n'; }
+      if (kind === 'leaf') { vp += 'attribute vec3 aL;varying float vCr;\n'; fp += 'varying float vCr;\n'; ve = 'vCr=aL.y;\n'; }
+      if (kind === 'hull') { vp += 'varying vec3 vON;uniform vec2 uSA;uniform float uWT;\n'; fp += 'varying vec3 vON;uniform vec4 uPk;\n'; ve = 'vON=normal;\n'; }
+      var vs = sh.vertexShader;
+      if (kind === 'hull') vs = vs.replace('#include <begin_vertex>', '#include <begin_vertex>\nif(role>2.5){float fw=sin(uWT*2.7+position.y*0.9+position.z*0.8+position.x*0.8)*0.6+sin(uWT*4.3+position.y*1.9-position.z*1.3)*0.4;transformed.xz+=uSA*fw;}');
+      if (opt.vert) vs = opt.vert(vs);
+      sh.vertexShader = vp + (opt.vpars || '') + vs.replace('#include <fog_vertex>', '#include <fog_vertex>\nvec4 wpG=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\n wpG=instanceMatrix*wpG;\n#endif\nvWp=(modelMatrix*wpG).xyz;vWn=(vec4(transformedNormal,0.0)*viewMatrix).xyz;\n' + ve);
+      var fs = sh.fragmentShader, colChunk = hadPrev ? PAINT_GLSL : '#include <color_fragment>';
+      fs = fs.replace(colChunk, colChunk + '\nvec3 b=diffuseColor.rgb;float sH=0.0,sS=1.0;vec3 sE=vec3(0.0);\n' + SURF_KIND[kind] + '\ndiffuseColor.rgb=b;');
+      fs = fs.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nspecularStrength*=sS;' + (kind === 'leaf' ? 'normal=normalize(vNormal);' : 'normal=bumpN(normal,sH);'));
+      var post = 'float uD=max(0.0,-vWp.y);vec3 wnn=normalize((vec4(normal,0.0)*viewMatrix).xyz);';
+      if (kind === 'leaf' || opt.trans) post += 'float bk=max(dot(-wnn,uSunV),0.0)*0.8+pow(max(dot(normalize(vWp-cameraPosition),uSunV),0.0),5.0)*0.7' + (kind === 'hull' ? '+0.22' : '') + ';outgoingLight+=diffuseColor.rgb*uSunK*bk*' + (opt.trans || '0.6') + (kind === 'hull' ? '*step(2.5,vRole)' : '') + ';';
+      if (kind === 'hull') post += 'if(vRole<2.5){vec3 vw=normalize(vWp-cameraPosition);vec3 rf=reflect(vw,wnn);vec3 ev=mix(uSkyH,uSkyT,smoothstep(0.0,0.7,rf.y))*(rf.y<0.0?0.35:1.0);float fr=0.05+0.95*pow(1.0-max(dot(-vw,wnn),0.0),5.0);outgoingLight=mix(outgoingLight,ev,fr*clamp(uPk.w*0.45*sS/max(uPk.w,0.01),0.0,0.7));}';
+      post += 'if(uD>0.0){float cu=caus(vWp.xz+vWp.y*0.35,uWT)*uCau*clamp(wnn.y*0.85+0.15,0.0,1.0)*exp(-uD*0.035)*smoothstep(0.0,0.8,uD);outgoingLight*=0.92+0.95*cu;outgoingLight+=diffuseColor.rgb*cu*0.2;outgoingLight*=exp(-uD*vec3(0.05,0.013,0.009));}';
+      post += 'outgoingLight+=sE;';
+      fs = fs.replace('#include <envmap_fragment>', '#include <envmap_fragment>\n' + post).replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb=shoul(gl_FragColor.rgb);');
+      sh.fragmentShader = defs + fs.replace('void main() {', fp + SURF_PARS + 'void main() {');
+    };
+    var key = 'surf-' + kind + '-' + defs + (opt.key || '') + (hadPrev ? 'p' : '');
+    mat.customProgramCacheKey = function () { return key; };
+    return mat;
+  }
+  function isleMat(def, k) { var m = new T.MeshPhongMaterial({ vertexColors: true, shininess: 28, specular: 0x2e2e2e }); if (k) m.color.setScalar(k); return surf(m, 'isle', { def: def ? '#define ' + def + '\n' : '' }); }
+
+  // ================================================================== growing things: kelp, seagrass, coral, island grass
+  function sst(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function geoFrom(pos, nor, col, extra, idx) {
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    if (extra) g.setAttribute('aL', new T.Float32BufferAttribute(extra, 3)); g.setIndex(idx); return g;
+  }
+  // a set of instances scattered over the whole sea, of which only the ones near the camera are drawn
+  function CullSet(parent, geo, mat, list, r0, r1, cap) {
+    var dm = VL.dm, n = list.length, M = new Float32Array(n * 16), P2 = new Float32Array(n * 4), C2 = list[0] && list[0][9] != null ? new Float32Array(n * 3) : null;
+    list.forEach(function (it, i) {
+      dm.position.set(it[0], it[1], it[2]); dm.rotation.set(it[4] || 0, it[3], it[5] || 0); dm.scale.set(it[6], it[7] || it[6], it[8] || it[6]); dm.updateMatrix(); dm.matrix.toArray(M, i * 16);
+      P2[i * 4] = it[0]; P2[i * 4 + 1] = it[1]; P2[i * 4 + 2] = it[2]; P2[i * 4 + 3] = Math.max(it[6], it[7] || 0);
+      if (C2) { _c.setHex(it[9]); C2[i * 3] = _c.r; C2[i * 3 + 1] = _c.g; C2[i * 3 + 2] = _c.b; }
+    });
+    cap = Math.max(1, Math.min(cap, n));
+    var im = new T.InstancedMesh(geo, mat, cap); im.instanceMatrix.setUsage(T.DynamicDrawUsage); im.frustumCulled = false; im.count = 0;
+    if (C2) im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(cap * 3), 3);
+    parent.add(im);
+    return { im: im, update: function (cx, cy, cz, fx, fz) {
+      var A = im.instanceMatrix.array, k = 0;
+      for (var i = 0; i < n && k < cap; i++) {
+        var o = i * 4, dx = P2[o] - cx, dz = P2[o + 2] - cz, d = dx * dx + dz * dz; if (d >= r1 * r1 || d < r0 * r0) continue;
+        if (d > 200 && dx * fx + dz * fz < 0.25 * Math.sqrt(d) - P2[o + 3]) continue;
+        for (var q = 0; q < 16; q++) A[k * 16 + q] = M[i * 16 + q];
+        if (C2) { var ca = im.instanceColor.array; ca[k * 3] = C2[i * 3]; ca[k * 3 + 1] = C2[i * 3 + 1]; ca[k * 3 + 2] = C2[i * 3 + 2]; }
+        k++;
+      }
+      im.count = k; im.visible = k > 0; im.instanceMatrix.needsUpdate = true; if (C2) im.instanceColor.needsUpdate = true;
+    } };
+  }
+  // one giant kelp plant: a stalk with ruffled blades and little floats. y runs 0..1 along the stalk and is
+  // stretched to the plant's height; blade offsets are in metres, so tall plants do not get stretched leaves
+  function kelpGeo(leaves, seg, sides, LS) {
+    var P3 = [], N3 = [], C = [], X = [], I = [], r = srand(777), i, j, k; for (i = 0; i < 9; i++) r();
+    function v(x, y, z, nx, ny, nz, c, ax, ay, az) { P3.push(x, y, z); N3.push(nx, ny, nz); C.push(c[0], c[1], c[2]); X.push(ax, ay, az); return P3.length / 3 - 1; }
+    for (i = 0; i <= seg; i++) for (j = 0; j < sides; j++) { var a = j / sides * TAU, rr2 = 0.05 * (1 - i / seg * 0.6); v(Math.cos(a) * rr2, i / seg, Math.sin(a) * rr2, Math.cos(a), 0, Math.sin(a), [0.2, 0.17, 0.05], 0, 1, 0); }
+    for (i = 0; i < seg; i++) for (j = 0; j < sides; j++) { var p = i * sides + j, q2 = i * sides + (j + 1) % sides; I.push(p, p + sides, q2, q2, p + sides, q2 + sides); }
+    for (i = 0; i < leaves; i++) {
+      var y = 0.05 + 0.95 * Math.pow((i + 0.5) / leaves, 0.85), an = i * 2.4 + r() * 0.5, dx = Math.cos(an), dz = Math.sin(an), top = Math.max(0, (y - 0.8) / 0.2);
+      var L = (0.8 + r() * 0.55 + top * 0.9) * LS, w = (0.115 + r() * 0.05) * LS, up = 0.55 - top * 0.35 + (r() - 0.5) * 0.3, base = [0.27 + r() * 0.08, 0.27 + r() * 0.07, 0.05], tip = [0.5 + r() * 0.12, 0.43 + r() * 0.1, 0.09];
+      var K = LS > 1.4 ? 2 : 4, prof = LS > 1.4 ? [0.5, 1, 0] : [0.35, 1, 0.95, 0.6, 0], prev = null;
+      for (k = 0; k <= K; k++) {
+        var t = k / K, out = L * (t * 0.92) + 0.05, h = L * (up * t - 0.62 * t * t), ww = w * prof[k], ru = (k % 2 ? 1 : -1) * w * 0.35 * (k ? 1 : 0), c = [base[0] + (tip[0] - base[0]) * t, base[1] + (tip[1] - base[1]) * t, base[2] + (tip[2] - base[2]) * t], sl = up - 1.24 * t, nl = Math.hypot(1, sl), nx = -dx * sl / nl, ny = 1 / nl, nz = -dz * sl / nl;
+        var a1 = v(dx * out - dz * ww, y, dz * out + dx * ww, nx, ny, nz, c, h + ru, -1, t), a2 = v(dx * out + dz * ww, y, dz * out - dx * ww, nx, ny, nz, c, h - ru, 1, t);
+        if (prev != null) I.push(prev, a1, prev + 1, prev + 1, a1, a2); prev = a1;
+      }
+      if (LS < 1.4 && i % 3 === 0) { // float
+        var fx = dx * 0.1, fz = dz * 0.1, fr = 0.05, fc = [0.55, 0.46, 0.12], b0 = v(fx, y, fz, 0, 1, 0, fc, fr * 2.2, 1, 0), b1 = v(fx, y, fz, 0, -1, 0, fc, -fr, 1, 0), rg = [];
+        for (j = 0; j < 4; j++) rg.push(v(fx + Math.cos(j * PI / 2) * fr, y, fz + Math.sin(j * PI / 2) * fr, Math.cos(j * PI / 2), 0, Math.sin(j * PI / 2), fc, 0.02, 1, 0));
+        for (j = 0; j < 4; j++) I.push(rg[j], b0, rg[(j + 1) % 4], rg[(j + 1) % 4], b1, rg[j]);
+      }
+    }
+    return geoFrom(P3, N3, C, X, I);
+  }
+  // sway is worked out in world space and turned back into each plant's own frame, so a whole forest leans together
+  var SWAY = 'vec2 inI(vec2 w){vec2 a=instanceMatrix[0].xz,c=instanceMatrix[2].xz;return vec2(dot(a,w)/dot(a,a),dot(c,w)/dot(c,c));}\n';
+  function kelpMat() {
+    return surf(new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, shininess: 24, specular: 0x2c3020 }), 'leaf', { key: 'kelp', vpars: 'uniform float uWT;\n' + SWAY, trans: '0.9', vert: function (s) {
+      return s.replace('#include <defaultnormal_vertex>', 'vec3 ix=normalize(instanceMatrix[0].xyz),iz=normalize(instanceMatrix[2].xyz);vec3 transformedNormal=normalMatrix*(ix*normal.x+vec3(0.0,1.0,0.0)*normal.y+iz*normal.z);')
+        .replace('#include <begin_vertex>', 'float kH=length(instanceMatrix[1].xyz);vec3 transformed=vec3(position.x,position.y+aL.x/kH,position.z);float ph=instanceMatrix[3].x*0.11+instanceMatrix[3].z*0.09;float ya=position.y;float kw=pow(ya,1.25)*min(kH,16.0);\nvec2 sw=vec2(0.16+0.075*sin(uWT*0.5+ph+ya*2.4),0.05+0.06*cos(uWT*0.38+ph*1.3+ya*2.0))*kw;sw+=vec2(sin(uWT*0.9+ph*3.0+ya*7.0),cos(uWT*0.8+ph*2.0+ya*6.0))*0.012*kw;transformed.xz+=inI(sw);\ntransformed.y+=sin(uWT*1.5+ph*5.0+ya*31.0)*aL.z*0.16/kH-kw*0.02/kH;transformed.xz+=inI(vec2(sin(uWT*1.3+ya*23.0+ph),cos(uWT*1.1+ya*19.0)))*aL.z*0.1;');
+    } });
+  }
+  // blades for meadows below and grass above. They shrink away with distance instead of popping
+  function tuftGeo(n, h, w, spread, c0, c1, seed) {
+    var P3 = [], N3 = [], C = [], X = [], I = [], r = srand(seed), i, k; for (i = 0; i < 9; i++) r();
+    for (i = 0; i < n; i++) {
+      var a = r() * TAU, rad = Math.sqrt(r()) * spread, bx = Math.cos(a) * rad, bz = Math.sin(a) * rad, f = r() * TAU, dx = Math.cos(f), dz = Math.sin(f), H = h * (0.55 + r() * 0.6), bend = (0.15 + r() * 0.45) * H, tone = 0.8 + r() * 0.4, prev = null;
+      for (k = 0; k <= 2; k++) {
+        var t = k / 2, ww = w * (1 - t * t), cx = bx + dx * bend * t * t, cz = bz + dz * bend * t * t;
+        for (var s = -1; s <= 1; s += 2) { P3.push(cx - dz * ww * s, H * t, cz + dx * ww * s); N3.push(dx * 0.35, 0.9, dz * 0.35); for (var q3 = 0; q3 < 3; q3++) C.push((c0[q3] + (c1[q3] - c0[q3]) * t) * tone); X.push(0, s, t); }
+        var id = P3.length / 3 - 2; if (prev != null) I.push(prev, id, prev + 1, prev + 1, id, id + 1); prev = id;
+      }
+    }
+    return geoFrom(P3, N3, C, X, I);
+  }
+  function tuftMat(R0, R1, amp, spd) {
+    var m = new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, shininess: 12, specular: 0x151a10 });
+    return surf(m, 'leaf', { key: 'tuft' + R1, vpars: 'uniform float uWT;\n' + SWAY, trans: '0.5', vert: function (s) {
+      return s.replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal=normalMatrix*normalize(vec3(normal.x*0.5,1.0,normal.z*0.5));')
+        .replace('#include <begin_vertex>', 'vec3 ip=instanceMatrix[3].xyz;float tk=1.0-smoothstep(' + R0.toFixed(1) + ',' + R1.toFixed(1) + ',distance(ip,cameraPosition));vec3 transformed=position*tk;float ph=ip.x*0.23+ip.z*0.19;transformed.xz+=inI(vec2(sin(uWT*' + spd + '+ph),cos(uWT*' + spd + '*0.8+ph*1.4)))*' + amp + '*aL.z*aL.z*tk;');
+    } });
+  }
+  function meadowAt(x, z, h) { if (h > -2.4 || h < -27) return 0; var a = nzAt(x * 0.013, z * 0.013, 0); return sst(0.5, 0.62, a) * sst(-2.4, -4, h) * (1 - sst(-20, -27, h)); }
+  // seagrass rolls along with the diver: a wrapped grid of tufts where only cells that change are worked out again
+  function buildMeadow(V) {
+    var N = 42, S2 = 1.15, geo = tuftGeo(12, 0.95, 0.026, 0.6, [0.13, 0.22, 0.06], [0.42, 0.55, 0.17], 51), im = new T.InstancedMesh(geo, tuftMat(17, 24, '0.22', '1.1'), N * N);
+    im.instanceMatrix.setUsage(T.DynamicDrawUsage); im.frustumCulled = false; V.uw.add(im);
+    var cells = new Int32Array(N * N * 2).fill(1 << 30), dm = V.dm;
+    V.meadow = function (cx, cz) {
+      var ci = Math.floor(cx / S2), cj = Math.floor(cz / S2), done = 0;
+      for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+        var gx = ci - N / 2 + ((i - ci + N / 2) % N + N) % N, gz = cj - N / 2 + ((j - cj + N / 2) % N + N) % N, k = j * N + i;
+        if (cells[k * 2] === gx && cells[k * 2 + 1] === gz) continue;
+        cells[k * 2] = gx; cells[k * 2 + 1] = gz; done++;
+        var h1 = nzAt(gx * 0.137, gz * 0.173, 1), h2 = nzAt(gx * 0.211 + 0.5, gz * 0.119, 1), x = (gx + h1 * 1.6) * S2, z = (gz + h2 * 1.6) * S2, h = floorH(x, z), d = meadowAt(x, z, h), s = d > 0.12 + h1 * 0.5 ? 0.55 + d * 0.75 * (0.6 + h2) : 0;
+        s = Math.max(s, 1e-4); dm.position.set(x, h - 0.05, z); dm.rotation.set(0, h1 * 40, 0); dm.scale.set(s, s, s); dm.updateMatrix(); im.setMatrixAt(k, dm.matrix);
+      }
+      if (done) im.instanceMatrix.needsUpdate = true;
+    };
+  }
+  // new corals, modelled in code
+  function lathe(pts, seg, wob) {
+    var g = new T.LatheGeometry(pts.map(function (p) { return new T.Vector2(p[0], p[1]); }), seg), p = g.attributes.position;
+    for (var i = 0; i < p.count; i++) { var x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z), k = 1 + wob * (Math.sin(a * 3 + 1) + 0.6 * Math.sin(a * 5 + 2)) * Math.min(1, r); p.setX(i, x * k); p.setZ(i, z * k); p.setY(i, p.getY(i) + wob * 0.5 * Math.sin(a * 4) * r); }
+    g.deleteAttribute('uv'); return g;
+  }
+  function whiteMerge(list) { var g = mergeG(list), n = g.attributes.position.count; g.setAttribute('color', new T.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); return g; }
+  function tableGeo() { return whiteMerge([lathe([[0.16, 0], [0.1, 0.35], [0.16, 0.62], [0.75, 0.8], [1.25, 0.88], [1.3, 0.93], [1.2, 0.95], [0.6, 0.9], [0, 0.88]], 20, 0.09), lathe([[0.1, 0.8], [0.5, 1.08], [0.72, 1.12], [0.7, 1.16], [0, 1.1]], 14, 0.12).translate(0.3, 0, 0.2)]); }
+  function tubeGeo2() { var L = [], r = srand(33); for (var i = 0; i < 7; i++) { var a = i * 2.4, d = i ? 0.2 + r() * 0.16 : 0, h = 0.75 + r() * 0.75; var g = lathe([[0.1, 0], [0.13, h * 0.5], [0.17, h * 0.95], [0.16, h], [0.11, h * 0.97], [0.08, h * 0.6]], 9, 0.03); g.rotateZ(Math.cos(a) * -d * 0.7); g.rotateX(Math.sin(a) * d * 0.7); g.translate(Math.cos(a) * d, 0, Math.sin(a) * d); L.push(g); } return whiteMerge(L); }
+  function anemGeo() {
+    var L = [lathe([[0.3, 0], [0.24, 0.2], [0.32, 0.36], [0.1, 0.34], [0, 0.32]], 12, 0.03)], r = srand(71);
+    for (var i = 0; i < 30; i++) { var a = i * 2.4, d = 0.05 + 0.26 * Math.sqrt(i / 30), h = 0.4 + r() * 0.2, g = new T.CylinderGeometry(0.014, 0.03, h, 4, 3, true); g.deleteAttribute('uv'); g.translate(0, h / 2, 0); g.rotateZ(Math.cos(a) * -d * 2.6); g.rotateX(Math.sin(a) * d * 2.6); g.translate(Math.cos(a) * d, 0.32, Math.sin(a) * d); L.push(g); }
+    return whiteMerge(L);
+  }
+  function starGeo() { var P3 = [0, 0.1, 0], I = []; for (var i = 0; i < 10; i++) { var a = i / 10 * TAU, r = i % 2 ? 0.13 : 0.42; P3.push(Math.cos(a) * r, i % 2 ? 0.03 : 0, Math.sin(a) * r); I.push(0, 1 + (i + 1) % 10, 1 + i); } var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P3, 3)); g.setIndex(I); return whiteMerge([g]); }
+  // three's icosahedron has split corners: average the normals of points that sit together
+  function smoothN(g) {
+    var p = g.attributes.position, n = g.attributes.normal, m = {}, i, a, key = function (i) { return p.getX(i).toFixed(3) + ',' + p.getY(i).toFixed(3) + ',' + p.getZ(i).toFixed(3); };
+    for (i = 0; i < p.count; i++) { a = m[key(i)] || (m[key(i)] = [0, 0, 0]); a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i); }
+    for (i = 0; i < p.count; i++) { a = m[key(i)]; var l = Math.hypot(a[0], a[1], a[2]) || 1; n.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); } return g;
+  }
+  function rockGeo() { var g = new T.IcosahedronGeometry(1, 3), p = g.attributes.position; for (var i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 0.72 + 0.5 * nzAt(x * 0.13 + z * 0.05 + 0.3, y * 0.13 + z * 0.11, 0) + 0.2 * nzAt(x * 0.31 + 0.2, z * 0.31 + y * 0.21, 0); p.setXYZ(i, x * k, y * k, z * k); } g.deleteAttribute('uv'); g.computeVertexNormals(); return smoothN(g); }
+  function coralMat(def, h) {
+    var soft = def === 'S_ANEM' || def === 'S_FAN', m = new T.MeshPhongMaterial({ vertexColors: true, shininess: 18, specular: 0x222222, side: soft ? T.DoubleSide : T.FrontSide });
+    return surf(m, 'coral', { def: def ? '#define ' + def + '\n' : '', key: h, uni: { uCh: { value: h } }, vpars: 'uniform float uWT;\n', vert: soft ? function (s) { return s.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat aw=max(0.0,position.y-' + (def === 'S_FAN' ? '0.2' : '0.3') + ');float ap=instanceMatrix[3].x+instanceMatrix[3].z;transformed.xz+=vec2(sin(uWT*1.2+ap+position.z*3.0),cos(uWT*0.9+ap+position.x*3.0))*aw*' + (def === 'S_FAN' ? '0.07' : '0.3') + ';'); } : null });
+  }
+  function buildReef(V, scatter, rr) {
+    V.sets = [];
+    function set(geo, mat, L, r0, r1, cap) { if (L.length) V.sets.push(CullSet(V.uw, geo, mat, L, r0, r1, cap)); }
+    // kelp grows in clumps from one holdfast
+    var kl = [];
+    ISLES.forEach(function (s) {
+      if (s.id === 'volc' || s.id === 'ice' || s.id === 'trench' || s.coast) return;
+      var kf = s.id === 'kelp', n = kf ? 620 : (s.id === 'wreck' ? 130 : 85);
+      scatter(n, s.x, s.z, kf ? 0 : s.r + 15, s.r + (kf ? 120 : 110), -5, -34, function (x, h, z) { return [x, h, z]; }).forEach(function (b) {
+        for (var i = 0, m = 2 + Math.floor(rr() * 3); i < m; i++) { var x = b[0] + (rr() - 0.5) * 1.8, z = b[2] + (rr() - 0.5) * 1.8, h = floorH(x, z), H = -h * (0.5 + rr() * 0.46), w = 0.85 + rr() * 0.5; kl.push([x, h - 0.2, z, rr() * TAU, 0, 0, w, H, w]); }
+      });
+    });
+    scatter(110, -20, -410, 0, 120, -5, -30, function (x, h, z) { return [x, h, z]; }).forEach(function (b) { for (var i = 0; i < 3; i++) kl.push([b[0] + (rr() - 0.5) * 1.6, b[1] - 0.2, b[2] + (rr() - 0.5) * 1.6, rr() * TAU, 0, 0, 1, -b[1] * (0.5 + rr() * 0.4), 1]); });
+    var km = kelpMat(); set(kelpGeo(56, 9, 4, 1), km, kl, 0, 34, 260); set(kelpGeo(20, 4, 3, 1.8), km, kl, 34, 105, 900);
+    // coral gardens: most of it gathers in patches rather than being sprinkled evenly
+    var PAL = [0xc25a6a, 0xd08a3c, 0xd9bd74, 0x8a5a9a, 0x4a9a98, 0xb84a34, 0x93a854, 0xcf7a9a, 0xe0d2b0, 0x5a78b8], reefs = ['palm', 'atoll', 'skull', 'home', 'wreck', 'kelp', 'stacks', 'jungle', 'cove', 'fort', 'sand', 'ruins'];
+    // reef heads: the places where everything crowds together
+    var heads = {};
+    reefs.forEach(function (id) {
+      var s = isleDef(id), big = id === 'palm' || id === 'atoll' || id === 'jungle', L = [], tr = 0, r0 = Math.max(0, s.r - (s.sl < 0 ? 40 : 0)) + 4, r1 = s.r + 60;
+      while (L.length < (big ? 26 : 13) && tr++ < 700) { var a = rr() * TAU, r = r0 + (r1 - r0) * rr(), x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, h = floorH(x, z); if (h < -3.6 && h > -20) L.push([x, z, 3.5 + rr() * 5]); }
+      heads[id] = L;
+    }); V.heads = heads;
+    function garden(per, big, s0, s1, sink, tilt) {
+      var L = [];
+      reefs.forEach(function (id) {
+        var s = isleDef(id), n = Math.round(((id === 'palm' || id === 'atoll' || id === 'jungle') ? per * big : per) * 1.7), out = [], tr = 0, r0 = Math.max(0, s.r - (s.sl < 0 ? 40 : 0)) + 2, r1 = s.r + 75;
+        while (out.length < n && tr++ < n * 16) {
+          var a = rr() * TAU, r = r0 + (r1 - r0) * Math.sqrt(rr()), x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, H2 = heads[id], hd = rr() < 0.78 && H2.length ? H2[Math.floor(rr() * H2.length)] : null, h; if (hd) { r = hd[2] * Math.pow(rr(), 0.7); x = hd[0] + Math.cos(a) * r; z = hd[1] + Math.sin(a) * r; } h = floorH(x, z); if (h > -2.6 || h < -25) continue;
+          if (!hd && nzAt(x * 0.031 + 0.2, z * 0.031, 0) < 0.35 + rr() * 0.3) continue;
+          var sc = s0 + (s1 - s0) * rr() * rr(); out.push([x, h - sink * sc, z, rr() * TAU, (rr() - 0.5) * tilt, (rr() - 0.5) * tilt, sc, sc * (0.8 + rr() * 0.4), sc, PAL[Math.floor(rr() * PAL.length)]]);
+        }
+        L = L.concat(out);
+      });
+      return L;
+    }
+    set(vGeo('cBranch'), coralMat('', 1.8), garden(55, 2.4, 0.5, 2.0, 0.08, 0.2), 0, 62, 150);
+    set(vGeo('cBrain'), coralMat('S_BRAIN', 0.5), garden(50, 2.2, 0.5, 2.6, 0.1, 0.3), 0, 80, 260);
+    set(vGeo('cFan'), coralMat('S_FAN', 1.9), garden(45, 2.2, 0.8, 2.2, 0.05, 0.2), 0, 70, 220);
+    set(tableGeo(), coralMat('', 1.1), garden(40, 2.2, 0.8, 2.8, 0.05, 0.12), 0, 80, 220);
+    set(tubeGeo2(), coralMat('', 1.4), garden(45, 2, 0.6, 1.7, 0.03, 0.1), 0, 65, 200);
+    set(anemGeo(), coralMat('S_ANEM', 0.75), garden(45, 2, 0.6, 1.3, 0.02, 0.1), 0, 40, 160);
+    set(starGeo(), coralMat('', 0.1), garden(35, 2, 0.5, 1.0, -0.02, 0.2), 0, 28, 120);
+    // boulders: loose ones everywhere, and heaps around the reefs
+    var bl = scatter(900, 0, 0, 30, 1900, 0, -60, function (x, h, z) { var sc = 0.4 + rr() * rr() * 3.6; return [x, h - sc * 0.25, z, rr() * TAU, rr() * 3, rr() * 3, sc, sc * (0.55 + rr() * 0.5), sc * (0.7 + rr() * 0.6)]; });
+    ISLES.forEach(function (s) { if (s.coast || s.trench) return; bl = bl.concat(scatter(70, s.x, s.z, s.sl < 0 ? 20 : s.r + 3, s.r + 80, -2.5, -34, function (x, h, z) { var sc = 0.4 + rr() * rr() * 3; return [x, h - sc * 0.2, z, rr() * TAU, rr() * 3, rr() * 3, sc, sc * (0.5 + rr() * 0.6), sc * (0.7 + rr() * 0.6)]; })); });
+    for (var hid in heads) heads[hid].forEach(function (q2) { for (var i = 0, m = 3 + Math.floor(rr() * 4); i < m; i++) { var a = rr() * TAU, r = q2[2] * rr() * 0.8, x = q2[0] + Math.cos(a) * r, z = q2[1] + Math.sin(a) * r, sc = 0.7 + rr() * 1.7; bl.push([x, floorH(x, z) - sc * 0.3, z, rr() * TAU, rr() * 3, rr() * 3, sc, sc * (0.5 + rr() * 0.4), sc]); } });
+    var rm = surf(new T.MeshPhongMaterial({ shininess: 16, specular: 0x202020 }), 'rock'); rm.color.setRGB(0.42, 0.41, 0.38); set(rockGeo(), rm, bl, 0, 100, 160);
+    buildMeadow(V);
+  }
+  function reefUpdate(V, dt) {
+    var c = W.cam.position, e = W.cam.matrixWorld.elements, fx = -e[8], fz = -e[10], l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l;
+    V.setT = (V.setT || 0) - dt;
+    if (V.setT <= 0 || !V.setF || V.setF[0] * fx + V.setF[1] * fz < 0.985 || Math.hypot(V.setF[2] - c.x, V.setF[3] - c.z) > 3) { V.setT = 0.5; V.setF = [fx, fz, c.x, c.z]; if (Math.abs(e[9]) > 0.8) { fx = fz = 0; } V.sets.forEach(function (s) { s.update(c.x, c.y, c.z, fx, fz); }); }
+    V.meadow(c.x, c.z);
+  }
+  // ---- grass and flowers on the islands, grown on the green faces of the baked models
+  // leafy pieces that dress the baked trees: a clump of leaves, and a palm crown (small ones make ferns)
+  function leafGeo(n, len, wid, seed, droop) {
+    var P3 = [], N3 = [], C = [], X = [], I = [], r = srand(seed), i, k; for (i = 0; i < 9; i++) r();
+    for (i = 0; i < n; i++) {
+      var y = 1 - (i + 0.5) / n * 1.5, a = i * 2.4 + r(), h = Math.sqrt(Math.max(0, 1 - y * y)), d = new T.Vector3(Math.cos(a) * h, y * 0.8, Math.sin(a) * h).normalize(), s = new T.Vector3(-Math.sin(a), (r() - 0.5) * 0.9, Math.cos(a)).normalize(), b = 0.42 + r() * 0.2, L = len * (0.7 + r() * 0.6), W2 = wid * (0.7 + r() * 0.6), tone = (0.62 + r() * 0.5) * (0.75 + 0.35 * (y + 0.5)), id = P3.length / 3;
+      for (k = 0; k < 4; k++) { var t = k === 0 ? 0 : k === 3 ? 1 : 0.5, q = k === 1 ? 1 : k === 2 ? -1 : 0, e = b + L * t; P3.push(d.x * e + s.x * W2 * q, d.y * e + s.y * W2 * q - droop * t * t * L, d.z * e + s.z * W2 * q); N3.push(d.x * 0.8, d.y * 0.6 + 0.6, d.z * 0.8); var v = tone * (0.75 + 0.4 * t); C.push(v, v, v * 0.9); X.push(0, q, t * 0.5); }
+      I.push(id, id + 1, id + 2, id + 1, id + 3, id + 2);
+    }
+    return geoFrom(P3, N3, C, X, I);
+  }
+  function crownGeo(NF, NL, NS) {
+    var P3 = [], N3 = [], C = [], X = [], I = [], r = srand(909), i, k; for (i = 0; i < 9; i++) r();
+    function v(x, y, z, nx, ny, nz, c, q, t) { P3.push(x, y, z); N3.push(nx, ny, nz); C.push(0.3 * c, 0.42 * c, 0.12 * c); X.push(0, q, t); return P3.length / 3 - 1; }
+    for (i = 0; i < NF; i++) {
+      var a = i * 2.4 + r() * 0.3, dx = Math.cos(a), dz = Math.sin(a), up = 0.75 - (i / NF) * 0.75, L = 2.5 + r() * 0.7, dr = 0.95 + r() * 0.35, pr = null, tone = 0.8 + r() * 0.5; if (i > NF - 3) tone *= 0.8;
+      var at = function (t) { return [L * t * (1 - 0.18 * t), L * (up * t - dr * 0.62 * t * t)]; };
+      for (k = 0; k <= NS; k++) { var p = at(k / NS), w = 0.035 * (1 - k / (NS + 1)), m1 = v(dx * p[0] - dz * w, p[1], dz * p[0] + dx * w, 0, 1, 0, tone * 1.5, 0, k / NS * 0.7), m2 = v(dx * p[0] + dz * w, p[1], dz * p[0] - dx * w, 0, 1, 0, tone * 1.5, 0, k / NS * 0.7); if (pr != null) I.push(pr, m1, pr + 1, pr + 1, m1, m2); pr = m1; }
+      for (k = 0; k < NL; k++) for (var s = -1; s <= 1; s += 2) {
+        var t = 0.1 + 0.88 * k / NL, p0 = at(t), p1 = at(Math.min(1, t + 0.75 / NL)), l = 0.72 * Math.sin(PI * Math.min(1, 0.16 + t * 0.86)) * (0.85 + r() * 0.3) + 0.08, ox = -dz * s, oz = dx * s, fw = l * 0.55, tx = dx * (p0[0] + fw) + ox * l, tz = dz * (p0[0] + fw) + oz * l, ty = p0[1] - l * 0.42 + fw * (p1[1] - p0[1]) / (p1[0] - p0[0] + 1e-4), c = tone * (0.85 + r() * 0.3), ny = 0.9;
+        var i0 = v(dx * p0[0], p0[1], dz * p0[0], ox * 0.35, ny, oz * 0.35, c, 0, t * 0.7), i1 = v(dx * p1[0], p1[1], dz * p1[0], ox * 0.35, ny, oz * 0.35, c, 0, t * 0.7), i2 = v(tx, ty, tz, ox * 0.35, ny, oz * 0.35, c * 1.25, s, t * 0.75); I.push(i0, i1, i2);
+      }
+    }
+    return geoFrom(P3, N3, C, X, I);
+  }
+  // every green face of an island model: [ground faces, faces of trees standing on it]
+  function islandFaces(mesh) {
+    var g = mesh.geometry, p = g.attributes.position, c = g.attributes.color, ix = g.index.array, e = mesh.matrix, out = [], tree = [], steep = [], a = new T.Vector3(), b = new T.Vector3(), d = new T.Vector3(), n = new T.Vector3(), ab = new T.Vector3();
+    for (var i = 0; i < ix.length; i += 3) {
+      a.fromBufferAttribute(p, ix[i]).applyMatrix4(e); b.fromBufferAttribute(p, ix[i + 1]).applyMatrix4(e); d.fromBufferAttribute(p, ix[i + 2]).applyMatrix4(e);
+      if (Math.min(a.y, b.y, d.y) < 0.5) continue;
+      var r = 0, gg = 0, bb = 0; for (var k = 0; k < 3; k++) { r += c.getX(ix[i + k]) / 3; gg += c.getY(ix[i + k]) / 3; bb += c.getZ(ix[i + k]) / 3; }
+      if (gg - Math.max(r, bb) < 0.02) continue;
+      ab.subVectors(b, a); n.subVectors(d, a); n.crossVectors(ab, n); var ar = n.length() * 0.5; if (ar < 0.004) continue; n.normalize();
+      var mx = (a.x + b.x + d.x) / 3, my = (a.y + b.y + d.y) / 3, mz = (a.z + b.z + d.z) / 3, gr = groundAt(mx, mz);
+      if (my - Math.max(gr, 0) > 1.1) { tree.push([mx, my, mz, ar, r, gg, bb, n.x, n.y, n.z]); continue; }
+      if (ar > 0.02 && n.y > 0.35 && n.y <= 0.72 && gr > -90 && Math.abs(gr - my) < 1.8) { steep.push([a.clone(), b.clone(), d.clone(), ar]); continue; }
+      if (ar < 0.02 || n.y < 0.72 || gg - Math.max(r, bb) < 0.045 || gr < -90 || Math.abs(gr - my) > 0.7) continue;
+      out.push([a.clone(), b.clone(), d.clone(), ar]);
+    }
+    return [out, tree, steep];
+  }
+  // sort the tree faces into single trees by how close they stand
+  function treeTops(F, R) {
+    var L = [], cell = {}, i, j;
+    F.forEach(function (f) {
+      var best = null, bd = R * R, cx = Math.floor(f[0] / R), cz = Math.floor(f[2] / R);
+      for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) (cell[(cx + i) + ',' + (cz + j)] || []).forEach(function (t) { var d = (t.x - f[0]) * (t.x - f[0]) + (t.z - f[2]) * (t.z - f[2]); if (d < bd) { bd = d; best = t; } });
+      if (!best) { best = { x: f[0], z: f[2], y: -99, ar: 0, sx: 0, sz: 0, f: [] }; L.push(best); var ck = cx + ',' + cz; (cell[ck] = cell[ck] || []).push(best); }
+      best.y = Math.max(best.y, f[1]); best.ar += f[3]; best.sx += f[0] * f[3]; best.sz += f[2] * f[3]; best.f.push(f);
+    });
+    return L;
+  }
+  var DRESS = { // bushes and ferns per square metre, shoreline boulders, what kind of trees stand there
+    jungle: [0.07, 0.09, 26, 'mix'], palm: [0.012, 0.03, 9, 'palm'], atoll: [0.012, 0.03, 10, 'palm'], sand: [0, 0, 3, 'palm'], pine: [0.03, 0.02, 34, 'pine'], stacks: [0.02, 0, 18, 'pine'], fort: [0.02, 0.01, 34, 'leaf'], cove: [0.045, 0.05, 34, 'mix'], skull: [0.03, 0.02, 20, 'palm'], volc: [0.015, 0.012, 46, 'leaf'], home: [0, 0, 0, 'leaf'], town: [0.004, 0, 0, 'leaf'], ice: [0, 0, 0, '']
+  };
+  function growIsland(V, L) {
+    L.grown = true; var s0 = L.isle, D2 = DRESS[s0.id] || [0, 0, 0, ''], FF = islandFaces(L.mesh), F = FF[0], tot = 0, r = srand(Math.abs(s0.x * 3) + 7001), G2 = [], FL = [], BU = [], FE = [], CL = [], PC = [], RK = [], i; for (i = 0; i < 9; i++) r();
+    function hex(cr, cg, cb) { return (Math.round(clamp(cr, 0, 1) * 255) << 16) | (Math.round(clamp(cg, 0, 1) * 255) << 8) | Math.round(clamp(cb, 0, 1) * 255); }
+    function busy(x, z) { for (var q = 0; q < V.props.length; q++) { var o = V.props[q]; if (Math.abs(o.pos.x - x) < 2.6 && Math.abs(o.pos.z - z) < 2.6) return true; } return s0.dock && Math.hypot(s0.dock[0] - x, s0.dock[1] - z) < 9; }
+    F.forEach(function (f) { tot += f[3]; });
+    var want = tot < 20 ? 0 : Math.min(15000, tot * 1.5);
+    F.concat(FF[2]).forEach(function (f, fi) {
+      var sl = fi >= F.length;
+      function spot() { var u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } return [f[0].x + (f[1].x - f[0].x) * u + (f[2].x - f[0].x) * v, f[0].y + (f[1].y - f[0].y) * u + (f[2].y - f[0].y) * v, f[0].z + (f[1].z - f[0].z) * u + (f[2].z - f[0].z) * v]; }
+      function count(m) { return Math.floor(m) + (r() < m % 1 ? 1 : 0); }
+      var n = sl ? 0 : count(f[3] / Math.max(tot, 1) * want), p, s;
+      while (n-- > 0) {
+        p = spot(); var pt = nzAt(p[0] * 0.03, p[2] * 0.03, 0); if (pt < 0.3 + r() * 0.15) continue; s = (0.5 + r() * 0.6) * (0.55 + pt * 0.8);
+        G2.push([p[0], p[1] - 0.03, p[2], r() * TAU, 0, 0, s, s * (0.8 + r() * 0.5), s]);
+        if (r() < 0.035 && pt > 0.5) { s = 0.7 + r() * 0.5; FL.push([p[0], p[1] - 0.02, p[2], r() * TAU, 0, 0, s, s, s, [0xffffff, 0xf2d04a, 0xe87aa0, 0xb08af0][Math.floor(r() * 4)]]); }
+      }
+      n = count(f[3] * D2[0] * (sl ? 2.2 : 1)); while (n-- > 0) { p = spot(); if (busy(p[0], p[2])) continue; s = 0.45 + r() * r() * 1.3; var g = 0.6 + r() * 0.4; BU.push([p[0], p[1] + s * 0.25, p[2], r() * TAU, 0, 0, s, s * (0.7 + r() * 0.4), s, hex((0.2 + r() * 0.1) * g, 0.36 * g, 0.1 * g)]); }
+      n = sl ? 0 : count(f[3] * D2[1]); while (n-- > 0) { p = spot(); if (busy(p[0], p[2])) continue; s = 0.22 + r() * 0.26; FE.push([p[0], p[1] + 0.05, p[2], r() * TAU, 0, 0, s, s * 1.15, s, 0xffffff]); }
+    });
+    if (D2[3]) treeTops(FF[1], D2[3] === 'pine' ? 2.2 : 3.4).forEach(function (t) {
+      var cx = t.sx / t.ar, cz = t.sz / t.ar, vol = 0; t.f.forEach(function (f) { vol += f[7] * (f[0] - cx) + f[9] * (f[2] - cz) > 0 ? f[3] : 0; });
+      var palm = D2[3] === 'palm' || (D2[3] === 'mix' && t.f.some(function (f) { return f[3] < 0.35; }) && t.ar < 24);
+      if (palm) { if (t.ar > 1) { var sc = 0.95 + r() * 0.3; PC.push([cx, t.y - 0.1, cz, r() * TAU, (r() - 0.5) * 0.25, (r() - 0.5) * 0.25, sc, sc, sc, 0xffffff]); } return; }
+      t.f.forEach(function (f) { var m = f[3] * (D2[3] === 'pine' ? 1.1 : 0.55), n = Math.floor(m) + (r() < m % 1 ? 1 : 0); while (n-- > 0) { var s = D2[3] === 'pine' ? 0.4 + r() * 0.25 : 0.75 + r() * 0.5, g = 0.85 + r() * 0.45, w = Math.sqrt(f[3]) * 0.5; CL.push([f[0] + (r() - 0.5) * w, f[1] + (r() - 0.5) * w * 0.5, f[2] + (r() - 0.5) * w, r() * TAU, 0, 0, s, s * 0.8, s, hex(f[4] * g, f[5] * g, f[6] * g)]); } });
+    });
+    for (i = 0; i < D2[2]; i++) { // boulders where the land meets the sea
+      var a = r() * TAU, q = 0, rr2; for (rr2 = s0.r + 24; rr2 > 4; rr2 -= 1) if (groundAt(s0.x + Math.cos(a) * rr2, s0.z + Math.sin(a) * rr2) > 0) { q = rr2; break; } if (!q) continue;
+      for (var m = 1 + Math.floor(r() * 4); m > 0; m--) { var a2 = a + (r() - 0.5) * 5 / q, q2 = q + (r() - 0.35) * 3, x = s0.x + Math.cos(a2) * q2, z = s0.z + Math.sin(a2) * q2, sc2 = 0.35 + r() * r() * 1.7; if (busy(x, z)) continue; RK.push([x, Math.max(-0.5, Math.min(0.6, groundAt(x, z))) - sc2 * 0.2, z, r() * TAU, r() * 3, r() * 3, sc2, sc2 * (0.55 + r() * 0.4), sc2 * (0.7 + r() * 0.5)]); }
+    }
+    function add(geo, mat, list, r0, r1, cap, sh) { if (!list.length) return; var c = CullSet(L.grp, geo, mat, list, r0, r1, cap); c.im.castShadow = !!sh; c.im.receiveShadow = !!sh; L.sets.push(c); }
+    add(V.grassG, V.grassM, G2, 0, 46, 5200); add(V.flowG, V.flowM, FL, 0, 46, 500);
+    add(V.leafG, V.leafM, BU, 0, 70, 700); add(V.leafF, V.leafM, BU, 70, 330, 1800);
+    var CF = CL.length > 3000 ? CL.filter(function (c, i) { return i % 3 === 0; }).map(function (c) { c = c.slice(); c[6] *= 1.55; c[7] *= 1.4; c[8] *= 1.55; return c; }) : CL;
+    add(V.leafG, V.leafM, CL, 0, 38, 1900); add(V.leafF, V.leafM, CF, 38, 330, 3400);
+    add(V.fernG, V.leafM, FE, 0, 60, 260); add(V.crownG, V.leafM, PC, 0, 420, 90, true); add(V.rockG, V.rockM, RK, 0, 330, 160, true);
+  }
+  function flowerGeo() {
+    var r = srand(5), P3 = [], N3 = [], C = [], X = [], I = [];
+    for (var i = 0; i < 3; i++) {
+      var x = (r() - 0.5) * 0.4, z = (r() - 0.5) * 0.4, h = 0.32 + r() * 0.2, b = P3.length / 3;
+      P3.push(x - 0.008, 0, z, x + 0.008, 0, z, x, h, z); for (var k = 0; k < 3; k++) { N3.push(0, 1, 0); C.push(0.2, 0.32, 0.1); X.push(0, 0, k === 2 ? 1 : 0); } I.push(b, b + 1, b + 2);
+      var c = P3.length / 3; P3.push(x, h + 0.01, z); N3.push(0, 1, 0); C.push(0.9, 0.7, 0.2); X.push(0, 0, 1);
+      for (k = 0; k < 10; k++) { var a = k / 10 * TAU, rr2 = k % 2 ? 0.03 : 0.075; P3.push(x + Math.cos(a) * rr2, h + 0.02 + (k % 2 ? 0 : 0.015), z + Math.sin(a) * rr2); N3.push(0, 1, 0); C.push(1, 1, 1); X.push(0, 0, 1); I.push(c, c + 1 + (k + 1) % 10, c + 1 + k); }
+    }
+    return geoFrom(P3, N3, C, X, I);
+  }
+  function landUpdate(V, dt) {
+    V.landT = (V.landT || 0) - dt; var c = W.cam.position, e = W.cam.matrixWorld.elements, fx = -e[8], fz = -e[10], l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; if (Math.abs(e[9]) > 0.8) fx = fz = 0;
+    var turn = !V.landF || V.landF[0] * fx + V.landF[1] * fz < 0.98; if (V.landT > 0 && !turn) return; V.landT = 0.3; V.landF = [fx, fz];
+    V.lands.forEach(function (L) {
+      var d = L.isle.coast ? Math.max(0, c.z + 440) : Math.hypot(c.x - L.isle.x, c.z - L.isle.z) - L.isle.r, on = d < 300 && !V.under;
+      if (on && !L.grown) growIsland(V, L); L.grp.visible = on; if (on) L.sets.forEach(function (s) { s.update(c.x, c.y, c.z, fx, fz); });
+    });
+  }
+  // ---- a hammock slung between two posts
+  function hammockGeo() {
+    var L = [];
+    [-1, 1].forEach(function (s) {
+      L.push(P(cyl(0.07, 0.1, 2.3, 8), 0x6b4a2c, { p: [s * 1.75, 0.95, 0], r: [0, 0, -s * 0.16] }), P(cyl(0.1, 0.1, 0.1, 8), 0xb79a6a, { p: [s * 1.86, 1.62, 0], r: [0, 0, -s * 0.16] }));
+      for (var k = -2; k <= 2; k++) { var a = new T.Vector3(s * 1.86, 1.62, 0), b = new T.Vector3(s * 1.12, 1.02 + Math.abs(k) * 0.05, k * 0.17), d = b.clone().sub(a), m = a.clone().add(b).multiplyScalar(0.5); var g = new T.CylinderGeometry(0.012, 0.012, d.length(), 4); g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()))); g.translate(m.x, m.y, m.z); L.push(P(g, 0xd9c79a, {})); }
+      L.push(P(cyl(0.03, 0.03, 0.8, 6), 0x8a6238, { p: [s * 1.12, 1.05, 0], r: [PI / 2, 0, 0] }));
+    });
+    var cl = new T.BoxGeometry(2.24, 0.03, 0.78, 28, 1, 8), p = cl.attributes.position;
+    for (var i = 0; i < p.count; i++) { var x = p.getX(i), z = p.getZ(i), u = x / 1.12; p.setY(i, p.getY(i) + 0.6 + 0.42 * u * u + 0.16 * (z / 0.39) * (z / 0.39) * (1 - u * u * 0.6)); }
+    cl.computeVertexNormals(); L.push(P(cl, 0xf0e6cf, {}, function (x, y, z, c) { var b = Math.floor((x + 1.12) / 0.224); if (b % 2) c.setHex(b % 4 === 1 ? 0xc8432e : 0x1f7f8c); }));
+    var pl = sph(0.22, 12, 8); pl.scale(0.8, 0.42, 1.4); L.push(P(pl, 0xfaf4e4, { p: [-0.82, 1.0, 0] }));
+    return merge(L);
+  }
+
+  // ================================================================== boats: foam trail and pennant
+  function buildWake(V) {
+    var N = 64, life = 6.5, tr = [], g = new T.BufferGeometry(), I = []; g.setAttribute('position', new T.BufferAttribute(new Float32Array(N * 6), 3).setUsage(T.DynamicDrawUsage)); g.setAttribute('aW', new T.BufferAttribute(new Float32Array(N * 6), 3).setUsage(T.DynamicDrawUsage));
+    for (var i = 0; i < N - 1; i++) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(I);
+    var m = new T.ShaderMaterial({ uniforms: { uNz: SU.uNz, uT: SU.uWT, uC: { value: new T.Color(1, 1, 1) }, uFogC: W.sea.material.uniforms.uFogC, uFogD: W.sea.material.uniforms.uFogD }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      vertexShader: 'attribute vec3 aW;varying vec3 vK;varying vec3 vP;void main(){vK=aW;vP=position;vec4 mv=viewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;float L=length(mv.xyz);vec4 q=projectionMatrix*vec4(mv.xyz*(1.0-min(0.35,(0.5+L*0.035)/L)),1.0);gl_Position.z=q.z/q.w*gl_Position.w;}',
+      fragmentShader: 'uniform sampler2D uNz;uniform float uT;uniform vec3 uC;uniform vec3 uFogC;uniform float uFogD;varying vec3 vK;varying vec3 vP;void main(){float s=abs(vK.x),age=vK.y;float a=texture2D(uNz,vP.xz*0.16).r,b=texture2D(uNz,vP.xz*0.37+uT*0.01).b,c=texture2D(uNz,vP.xz*0.9).g;float edge=smoothstep(0.55,0.86,s)*(1.0-smoothstep(0.9,1.0,s));float mid=(1.0-smoothstep(0.0,0.75,s))*exp(-age*2.6);float lace=smoothstep(0.32+age*0.3,0.68+age*0.2,a*0.6+b*0.12+texture2D(uNz,vP.xz*0.61-uT*0.008).a*0.4+c*0.08);float al=(edge*(1.0-age)*0.75+mid*1.15+0.2*(1.0-age)*(1.0-s))*mix(1.0,lace,0.35+0.65*age)*vK.z*(1.0-smoothstep(0.7,1.0,age));float d=length(vP-cameraPosition);float f=1.0-exp(-uFogD*uFogD*d*d);gl_FragColor=vec4(mix(uC,uFogC,f),clamp(al,0.0,0.92));}' });
+    var me = new T.Mesh(g, m); me.frustumCulled = false; me.renderOrder = 1; V.g.add(me);
+    V.wake = function (dt, x, z, rx, rz, hw, sp, on, day) {
+      me.visible = !V.under; var L = tr[0], i; for (i = 0; i < tr.length; i++) tr[i].t += dt; while (tr.length && tr[tr.length - 1].t > life) tr.pop();
+      if (L && Math.hypot(L.x - x, L.z - z) > 40) { tr.length = 0; L = null; }
+      if (on && (!L || Math.hypot(L.x - x, L.z - z) > Math.max(0.5, sp * life / (N - 4)))) tr.unshift({ x: x, z: z, rx: rx, rz: rz, t: 0, k: clamp((sp - 0.8) / 6, 0, 1), s: sp }); if (tr.length > N - 1) tr.pop();
+      var P4 = g.attributes.position.array, A4 = g.attributes.aW.array, n = 0;
+      function put(q, t) { var w = hw * 0.85 + t * (0.7 + q.s * 0.09); for (var s = -1; s <= 1; s += 2) { var px = q.x + q.rx * w * s, pz = q.z + q.rz * w * s, o = n * 6 + (s > 0 ? 3 : 0); P4[o] = px; P4[o + 1] = waveH(px, pz, G.time) + 0.08; P4[o + 2] = pz; A4[o] = s; A4[o + 1] = t / life; A4[o + 2] = q.k; } n++; }
+      if (on && tr.length) put({ x: x, z: z, rx: rx, rz: rz, s: sp, k: clamp((sp - 0.8) / 6, 0, 1) }, 0);
+      for (i = 0; i < tr.length && n < N; i++) put(tr[i], tr[i].t);
+      g.setDrawRange(0, Math.max(0, n - 1) * 6); g.attributes.position.needsUpdate = g.attributes.aW.needsUpdate = true; var b = 0.32 + 0.66 * day; m.uniforms.uC.value.setRGB(b * 0.96, b * 0.98, b);
+    };
+  }
+  function addPennant(V, d) {
+    V.flag = null; if (d.haunted || d.sub || d.id === 'jet' || d.id === 'speed') return;
+    var best = [0, -9, 0]; V.boatG.children.forEach(function (o) { if (o === V.sail || !o.geometry || !o.geometry.attributes.role) return; var p = o.geometry.attributes.position; for (var i = 0; i < p.count; i++) if (p.getY(i) > best[1]) best = [p.getX(i), p.getY(i), p.getZ(i)]; });
+    var S2 = clamp(d.len * 0.1, 0.5, 2.6), g = new T.PlaneGeometry(1, 0.42, 14, 2), p = g.attributes.position; g.translate(0.5, 0, 0); for (var i = 0; i < p.count; i++) p.setY(i, p.getY(i) * (1 - p.getX(i) * 0.72));
+    var m = new T.MeshPhongMaterial({ color: 0xc8362a, side: T.DoubleSide, shininess: 5 });
+    m.onBeforeCompile = function (sh) { sh.uniforms.uWT = SU.uWT; sh.vertexShader = 'uniform float uWT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.z+=sin(position.x*7.0-uWT*8.0)*0.13*position.x;transformed.y+=sin(position.x*4.0-uWT*5.0)*0.05*position.x-position.x*0.08;'); };
+    var f = new T.Mesh(g, m); f.scale.setScalar(S2); f.position.set(best[0], best[1] - 0.12 * S2, best[2]); f.userData.own = true; f.userData.ownGeo = true; V.boatG.add(f); V.flag = f;
+  }
+  // ================================================================== sunlight in the open sea
+  // a strong sun with real shadows round the player, and sky colour in the shade
+  var GQ = 0; // 0 full, 1 a little softer, 2 plain pixels, 3 no shadows, 4 three-quarter resolution
+  function shadowsOn(on) { var L = W.moonL; on = on && !TOUCHMODE && GQ < 3; if (L.castShadow !== on) L.castShadow = on; if (!on) { L.target.position.set(0, 0, 0); L.target.updateMatrixWorld(); } }
+  function sunRig(E, d) {
+    var V = VL, L = W.moonL, cl = E.cloud, a = sst(0.12, 0.55, d);
+    W.hemi.intensity = lerp(0.95, 0.92 + cl * 0.1, a) + E.flash * 1.8; W.ambL.intensity = lerp(0.6, 0.45, a);
+    if (d > 0.3) { L.intensity = 0.18 + 1.2 * d * (1 - 0.72 * cl); L.color.setRGB(1, 0.95 - E.dusk * 0.3, 0.86 - E.dusk * 0.46); } else L.intensity = 0.8 * (1 - 0.5 * cl);
+    SU.uWT.value = G.time; SU.uCau.value = d * (1 - 0.6 * cl); SU.uSkyH.value.setRGB(E.hor[0], E.hor[1], E.hor[2]); SU.uSkyT.value.setRGB(E.zen[0], E.zen[1], E.zen[2]);
+    var dir = W.tmpV.copy(L.position).normalize(); SU.uSunV.value.copy(dir); SU.uSunK.value.copy(L.color).multiplyScalar(L.intensity * 0.55);
+    shadowsOn(true);
+    if (L.castShadow) {
+      var len = V.def.len * (V.def.scale || 1), onF = V.walk || G.vdive, R = onF ? 34 : clamp(len * 1.25 + 14, 26, 90), c = V.walk ? V.walk.pos : (G.vdive && V.dv ? V.dv.pos : V.boat.pos), sc = L.shadow.camera;
+      if (V.shR !== R) { V.shR = R; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.near = 1; sc.far = 340; sc.updateProjectionMatrix(); }
+      var st = R * 2 / L.shadow.mapSize.x * 8, fx = c.x, fz = c.z; if (onF) { var e = W.cam.matrixWorld.elements, l = Math.hypot(e[8], e[10]) || 1; fx -= e[8] / l * 20; fz -= e[10] / l * 20; }
+      L.target.position.set(Math.round(fx / st) * st, Math.round(c.y * 0.5) * 2, Math.round(fz / st) * st); L.target.updateMatrixWorld(); dir.y = Math.max(dir.y, 0.16); L.position.copy(L.target.position).addScaledVector(dir.normalize(), 170);
+    }
+    var bu = W.sea.material.uniforms, b = V.boat, k = V.def.scale || 1; bu.uBt.value.set(b.pos.x, b.pos.z, Math.sin(b.yaw), Math.cos(b.yaw)); bu.uBs.value.set(V.def.beam * 0.5 * k, V.def.len * 0.5 * k, Math.min(1, Math.abs(b.spd) / 9), b.sink > 0 || V.subD > 1 ? 0 : 1);
+  }
+  // quietly trade detail for smoothness on slow machines
+  var gqN = 0, gqT = 0, gqBad = 0;
+  function autoQuality(ms) {
+    if (document.hidden || ms > 400) return; gqN++; gqT += ms; if (gqN < 100) return;
+    var a = gqT / gqN; gqN = gqT = 0; gqBad = a > (GQ < 1 ? 18.4 : 24) ? gqBad + 1 : 0; if (gqBad < 2 || GQ >= 4) return; gqBad = 0; GQ++;
+    var pr = Math.min(window.devicePixelRatio || 1, 1.5); if (GQ < 3 && pr <= (GQ === 1 ? 1.2 : 1)) { if (a < 24) { GQ--; return; } GQ = 3; } W.R.setPixelRatio(GQ >= 4 ? Math.min(1, pr) * 0.75 : Math.min(GQ === 1 ? 1.2 : 1, pr)); onResize();
+  }
+  // water dome behind everything while the camera is under the surface
+  function buildDome(V) {
+    var m = new T.ShaderMaterial({ uniforms: { uUw: V.fu.uUw, uSunV: SU.uSunV, uDay: V.fu.uDay }, side: T.BackSide, depthWrite: false, depthTest: false, vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.0);}', fragmentShader: UWG + 'uniform vec3 uUw;uniform vec3 uSunV;uniform float uDay;varying vec3 vP;void main(){vec3 d=normalize(vP);gl_FragColor=vec4(uUw*uwG(d.y)+uwS(d,uSunV)*uDay,1.0);}' });
+    var o = new T.Mesh(new T.SphereGeometry(50, 20, 14), m); o.frustumCulled = false; o.renderOrder = -5; V.uw.add(o); V.dome = o;
+  }
+  // the crater's molten surface: dark skin drifting over bright cracks
+  function lavaMat() {
+    return new T.ShaderMaterial({ uniforms: { uNz: SU.uNz, uT: SU.uWT }, vertexShader: 'varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.0)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.0);}', fragmentShader: 'uniform sampler2D uNz;uniform float uT;varying vec3 vP;void main(){vec2 p=vP.xz;vec2 w=(texture2D(uNz,p*0.03+uT*0.006).rg-0.5)*0.25;float c=texture2D(uNz,p*0.045+w+vec2(uT*0.004,-uT*0.003)).b;float d=texture2D(uNz,p*0.12-w*1.6-uT*0.005).b;float n=texture2D(uNz,p*0.02-uT*0.008).r;float h=clamp(pow(c,1.4)*1.1+pow(d,2.0)*0.45+smoothstep(0.52,0.8,n)*0.9,0.0,1.6);vec3 col=mix(vec3(0.09,0.03,0.02),vec3(0.95,0.2,0.02),smoothstep(0.08,0.5,h));col=mix(col,vec3(1.0,0.72,0.25),smoothstep(0.5,1.15,h));gl_FragColor=vec4(col,1.0);}' });
+  }
+
   function vLock() {
     if (!LOCK.voy) LOCK.voy = {};
     var v = LOCK.voy;
@@ -10272,43 +10831,44 @@ html.nsh-lock{overflow:hidden}
     var V = VL = { W: W, g: new T.Group(), uw: new T.Group(), creatures: [], spears: [], balls: [], schools: [], zoom: 1, oy: 0, op: 0.05, lookT: 0, evT: 20, under: false, kT: { value: 0 }, fT: { value: 0 }, windA: Math.random() * TAU, t: 0, hp: 100, air: 60 };
     W.S.add(V.g); W.S.add(V.uw); V.uw.visible = false;
     var dm = new T.Object3D(); dm.rotation.order = 'YXZ'; V.dm = dm;
-    var lam = W.sceneMat || vMat(false);
-    // the newer islands are baked with brighter vertex colours: tone them down to sit with the rest
-    var lamN = new T.MeshLambertMaterial({ vertexColors: true }); lamN.color.setRGB(0.66, 0.66, 0.64);
-    var NEWISLE = { iJungle: 1, iFort: 1, iCove: 1, iSand: 1, uRuins: 1 };
+    var lam = W.sceneMat || isleMat(''), IM = { iIce: isleMat('S_ICE'), iVolc: isleMat('S_LAVA') };
+    V.lands = []; V.grassG = tuftGeo(9, 0.62, 0.022, 0.42, [0.1, 0.17, 0.035], [0.42, 0.5, 0.16], 23); V.grassM = tuftMat(33, 45, '0.12', '2.1'); V.flowG = flowerGeo(); V.flowM = tuftMat(33, 45, '0.1', '2.1'); V.leafG = leafGeo(30, 0.62, 0.19, 41, 0.25); V.leafF = leafGeo(11, 0.75, 0.42, 43, 0.2); V.leafM = tuftMat(500, 600, '0.12', '1.6'); V.crownG = crownGeo(15, 17, 6); V.fernG = crownGeo(9, 8, 3); V.rockG = rockGeo(); V.rockM = surf(new T.MeshPhongMaterial({ shininess: 20, specular: 0x222426 }), 'rock'); V.rockM.color.setRGB(0.36, 0.35, 0.33);
+    function land(mesh, s) { mesh.castShadow = mesh.receiveShadow = true; var gp = new T.Group(); gp.visible = false; V.g.add(gp); V.lands.push({ mesh: mesh, isle: s, grp: gp, sets: [], grown: false }); }
     // islands
     ISLES.forEach(function (s) {
       if (!s.geo || !vGeo(s.geo)) return;
-      var m = new T.Mesh(vGeo(s.geo), (NEWISLE[s.geo] ? lamN : lam)); m.position.set(s.x, s.uw ? s.top : 0, s.z); m.updateMatrix(); m.matrixAutoUpdate = false; (s.uw ? V.uw : V.g).add(m);
-      if (s.lava && vGeo(s.lava)) { var lv = new T.Mesh(vGeo(s.lava), new T.MeshBasicMaterial({ vertexColors: true, fog: false })); lv.position.set(s.x, 0, s.z); V.g.add(lv); var lg = glowSprite(0xff7a30, 120, 0.55); lg.position.set(s.x, 70, s.z); V.g.add(lg); V.lavaGlow = lg; }
+      var m = new T.Mesh(vGeo(s.geo), IM[s.geo] || lam); m.position.set(s.x, s.uw ? s.top : 0, s.z); m.updateMatrix(); m.matrixAutoUpdate = false; (s.uw ? V.uw : V.g).add(m);
+      if (s.uw) m.castShadow = m.receiveShadow = true; else land(m, s);
+      if (s.lava && vGeo(s.lava)) { var lv = new T.Mesh(vGeo(s.lava), lavaMat()); lv.position.set(s.x, 0, s.z); V.g.add(lv); var lg = glowSprite(0xff7a30, 120, 0.55); lg.position.set(s.x, 70, s.z); V.g.add(lg); V.lavaGlow = lg; }
     });
+    if (W.landM && W.landM.isleA) { land(W.landM.isleA, isleDef('pine')); land(W.landM.stackB, isleDef('stacks')); land(W.landM.base, isleDef('home')); land(W.landM.coast, isleDef('town')); }
     // seafloor: follows the camera, shaped by the same function the game uses
     var iu = islUniforms();
-    V.fu = { uIsl: { value: iu.a }, uIsS: { value: iu.s }, uTime: { value: 0 }, uDay: { value: 1 }, uUw: { value: new T.Color(0.04, 0.3, 0.36) }, uUwD: { value: 0.02 }, uTorch: { value: new T.Vector4() } };
+    V.fu = { uIsl: { value: iu.a }, uIsS: { value: iu.s }, uTime: { value: 0 }, uDay: { value: 1 }, uUw: { value: new T.Color(0.04, 0.3, 0.36) }, uUwD: { value: 0.02 }, uTorch: { value: new T.Vector4() }, uNz: SU.uNz, uSunV: SU.uSunV, uCau: SU.uCau };
     var fg = new T.PlaneGeometry(1200, 1200, 150, 150); fg.rotateX(-PI / 2); fg.deleteAttribute('uv');
     (function (pa) { for (var i = 0; i < pa.count; i++) { var x = pa.getX(i), z = pa.getZ(i); pa.setX(i, x * (0.45 + 1.55 * (x / 600) * (x / 600))); pa.setZ(i, z * (0.45 + 1.55 * (z / 600) * (z / 600))); } })(fg.attributes.position);
     var fm = new T.ShaderMaterial({
       uniforms: V.fu,
       vertexShader: FLOOR_GLSL + 'varying vec3 vW;varying vec3 vN;void main(){vec4 wp=modelMatrix*vec4(position,1.0);float h=floorH(wp.xz);float e=1.5;float hx=floorH(wp.xz+vec2(e,0.0))-h;float hz=floorH(wp.xz+vec2(0.0,e))-h;vN=normalize(vec3(-hx,e,-hz));wp.y=h;vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
       fragmentShader: [
-        'uniform float uTime;uniform float uDay;uniform vec3 uUw;uniform float uUwD;uniform vec4 uTorch;varying vec3 vW;varying vec3 vN;',
-        'float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-        'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h2(i),h2(i+vec2(1.0,0.0)),f.x),mix(h2(i+vec2(0.0,1.0)),h2(i+vec2(1.0,1.0)),f.x),f.y);}',
-        'float cau(vec2 p,float t){vec2 q=p*0.33;float a=abs(sin(q.x*1.7+sin(q.y*1.3+t*0.9)*1.6+t*0.6)*sin(q.y*1.9+sin(q.x*1.1-t*0.7)*1.5-t*0.5));q*=2.3;float b=abs(sin(q.x*1.5+sin(q.y*1.2-t*0.8)*1.7-t*0.7)*sin(q.y*1.6+sin(q.x*1.3+t*0.6)*1.4+t*0.4));return pow(a,4.0)*0.7+pow(b,5.0)*0.55;}',
-        'void main(){vec2 p=vW.xz;float n1=vn(p*0.35),n2=vn(p*0.05),n3=vn(p*1.7);',
-        'vec3 sand=mix(vec3(0.8,0.72,0.54),vec3(0.62,0.55,0.4),n1*0.7+n3*0.3);',
-        'sand=mix(sand,vec3(0.32,0.33,0.31)*(0.8+0.4*n3),smoothstep(0.6,0.74,n2));',
-        'sand=mix(sand,vec3(0.22,0.4,0.2)*(0.8+0.4*n3),smoothstep(0.6,0.78,vn(p*0.11+7.0))*smoothstep(-26.0,-7.0,vW.y));',
-        'float ripple=0.92+0.08*sin(p.x*2.1+sin(p.y*0.7)*2.0);sand*=ripple;',
-        'float dep=max(0.0,-vW.y);float att=exp(-dep*0.032);',
-        'float lit=0.45+0.55*max(dot(vN,normalize(vec3(0.3,1.0,0.25))),0.0);',
-        'vec3 col=sand*lit*mix(0.1,1.0,uDay)*mix(vec3(0.22,0.58,0.68),vec3(0.9,1.0,1.0),att*0.55)*(0.3+0.7*att);',
-        'col+=vec3(0.75,0.97,1.0)*cau(p,uTime)*0.95*uDay*att;',
+        'uniform float uTime;uniform float uDay;uniform vec3 uUw;uniform float uUwD;uniform vec4 uTorch;uniform sampler2D uNz;uniform vec3 uSunV;uniform float uCau;varying vec3 vW;varying vec3 vN;', UWG, CAUS,
+        // height of the sand itself, in metres: ripples that wander, broken up by stones
+        'float ht(vec2 p,float rp){float a=texture2D(uNz,p*0.021).r;float r=sin((p.x*0.8+p.y*0.45+a*16.0)*3.4);return (r*0.5+0.5)*0.045*rp+texture2D(uNz,p*0.19).r*0.16+texture2D(uNz,p*0.55).a*0.11*(1.0-rp)+texture2D(uNz,p*0.9).g*0.02*rp;}',
+        'void main(){vec2 p=vW.xz;float cd=length(vW-cameraPosition);vec4 n1=texture2D(uNz,p*0.09),n2=texture2D(uNz,p*0.55);float big=texture2D(uNz,p*0.0131+0.21).r;float mead=smoothstep(0.5,0.62,texture2D(uNz,p*0.013).r)*smoothstep(-2.4,-4.0,vW.y)*(1.0-smoothstep(20.0,27.0,-vW.y));',
+        'float rk=smoothstep(0.62,0.72,big+0.12*(n1.a-0.5));float rp=(1.0-rk)*(1.0-mead)*(1.0-smoothstep(10.0,45.0,cd));',
+        'float e=0.06+cd*0.004;float h0=ht(p,rp);vec3 N=normalize(vN+vec3(h0-ht(p+vec2(e,0.0),rp),0.0,h0-ht(p+vec2(0.0,e),rp))/e*(0.9+rk*1.6));',
+        'vec3 sand=mix(vec3(0.58,0.5,0.35),vec3(0.86,0.78,0.58),n1.r*0.55+n2.r*0.45)*(0.86+0.28*n2.g);',
+        'float peb=smoothstep(0.62,0.8,texture2D(uNz,p*0.31).r)*smoothstep(0.45,0.65,n2.g)*(1.0-smoothstep(6.0,28.0,cd));sand=mix(sand,vec3(0.5,0.45,0.38)*(0.6+0.6*n2.g),peb*0.5);',
+        'vec4 n3=texture2D(uNz,p*1.9);sand=mix(sand,mix(vec3(0.27,0.25,0.21),vec3(0.66,0.58,0.45),n2.a*0.5+n1.a*0.3+n3.r*0.25)*(0.72+0.5*n3.g),rk*0.9);sand=mix(sand,mix(vec3(0.17,0.2,0.09),vec3(0.3,0.33,0.15),n2.r)*(0.7+0.5*n2.g),mead*0.8);',
+        'float dep=max(0.0,-vW.y);vec3 att=exp(-dep*vec3(0.075,0.022,0.017));',
+        'float lit=0.34+0.72*max(dot(N,normalize(uSunV+vec3(0.0,0.6,0.0))),0.0);',
+        'vec3 col=sand*lit*mix(0.1,1.0,uDay)*att;',
+        'col+=sand*att*caus(p+vW.y*0.35,uTime)*uCau*(0.4+0.6*N.y)*1.05*exp(-dep*0.012)*(1.0-0.6*smoothstep(25.0,90.0,cd));',
         'vec3 tv=uTorch.xyz-vW;float tl=dot(tv,tv);col+=sand*vec3(0.85,0.95,1.0)*uTorch.w*max(dot(vN,normalize(tv)),0.0)*0.85/(1.0+tl*0.016);',
-        'float d=length(vW-cameraPosition);col=mix(col,uUw,1.0-exp(-pow(d*uUwD,2.0)));gl_FragColor=vec4(col,1.0);}'
+        'col=mix(col,uUw*uwG((vW.y-cameraPosition.y)/max(cd,0.001)),1.0-exp(-pow(cd*uUwD,2.0)));gl_FragColor=vec4(col,1.0);}'
       ].join('\n')
     });
-    V.floor = new T.Mesh(fg, fm); V.floor.frustumCulled = false; V.uw.add(V.floor);
+    V.floor = new T.Mesh(fg, fm); V.floor.frustumCulled = false; V.uw.add(V.floor); buildDome(V); buildWake(V);
     // kelp, coral, rocks
     var rr = srand(4242);
     function scatter(n, cx, cz, r0, r1, dmin, dmax, fn) {
@@ -10319,47 +10879,16 @@ html.nsh-lock{overflow:hidden}
       }
       return out;
     }
-    var kg = new T.PlaneGeometry(0.9, 1, 1, 10); kg.translate(0, 0.5, 0);
-    var kg2 = kg.clone(); kg2.rotateY(PI / 2);
-    var kgeo = mergeG([kg, kg2]);
-    var kcol = new Float32Array(kgeo.attributes.position.count * 3);
-    for (var i = 0; i < kgeo.attributes.position.count; i++) { var ky = kgeo.attributes.position.getY(i); _c.setRGB(0.16 + ky * 0.32, 0.22 + ky * 0.36, 0.06 + ky * 0.06); kcol[i * 3] = _c.r; kcol[i * 3 + 1] = _c.g; kcol[i * 3 + 2] = _c.b; }
-    kgeo.setAttribute('color', new T.BufferAttribute(kcol, 3));
-    var kmat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
-    kmat.onBeforeCompile = function (sh) {
-      sh.uniforms.uKT = V.kT;
-      sh.vertexShader = 'uniform float uKT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat kph = instanceMatrix[3].x * 0.21 + instanceMatrix[3].z * 0.17;\nfloat kw = pow(position.y, 1.4);\ntransformed.x += sin(uKT * 1.1 + kph + position.y * 2.5) * kw * 0.12;\ntransformed.z += cos(uKT * 0.8 + kph * 1.3 + position.y * 2.0) * kw * 0.1;');
-    };
-    var kl = [];
-    ISLES.forEach(function (s) {
-      if (s.id === 'volc' || s.id === 'ice' || s.coast) return;
-      var n = s.id === 'kelp' ? 520 : (s.id === 'wreck' ? 140 : 90);
-      kl = kl.concat(scatter(n, s.x, s.z, s.id === 'kelp' ? 0 : s.r + 15, s.r + (s.id === 'kelp' ? 120 : 110), -5, -34, function (x, h, z) { var H = -h * rnd(0.45, 0.9); return [x, h - 0.3, z, rr() * TAU, 0, 0, 1.3, H, 1.3]; }));
-    });
-    kl = kl.concat(scatter(120, -20, -470 + 60, 0, 120, -5, -30, function (x, h, z) { return [x, h - 0.3, z, rr() * TAU, 0, 0, 1.3, -h * 0.7, 1.3]; }));
-    V.kelp = new T.InstancedMesh(kgeo, kmat, kl.length); V.kelp.frustumCulled = false; instPlace(V.kelp, kl, dm); V.uw.add(V.kelp);
-    var PAL = [0xff6a8a, 0xff9a3a, 0xffd84a, 0xb07aff, 0x4ae0ff, 0xff4a6a, 0x7affb0, 0xff7ad8];
-    var cmat = new T.MeshLambertMaterial({ vertexColors: true, emissive: 0x101820 });
-    var reefs = ['palm', 'atoll', 'skull', 'home', 'wreck', 'kelp', 'stacks'];
-    ['cBranch', 'cBrain', 'cFan'].forEach(function (ck, ci) {
-      var L = [];
-      reefs.forEach(function (id) {
-        var s = isleDef(id), n = (id === 'palm' || id === 'atoll') ? 150 : 60;
-        L = L.concat(scatter(n, s.x, s.z, Math.max(0, s.r - (s.sl < 0 ? 40 : 0)) + 2, s.r + 70, -2.5, -24, function (x, h, z) { var sc = rnd(0.8, 2.4) * (ci === 1 ? 1.3 : 1); return [x, h - 0.15, z, rr() * TAU, 0, 0, sc, sc, sc, PAL[Math.floor(rr() * PAL.length)]]; }));
-      });
-      var im = new T.InstancedMesh(vGeo(ck), cmat, Math.max(1, L.length)); im.frustumCulled = false; instPlace(im, L, dm); V.uw.add(im);
-    });
-    var rl = scatter(700, 0, 0, 30, 1700, 0, -60, function (x, h, z) { var sc = rnd(0.6, 3.5); return [x, h - sc * 0.3, z, rr() * TAU, rr() * 3, rr() * 3, sc, sc * rnd(0.5, 1), sc * rnd(0.7, 1.3)]; });
-    var rocks = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), new T.MeshLambertMaterial({ color: 0x4a4e4c }), rl.length); rocks.frustumCulled = false; instPlace(rocks, rl, dm); V.uw.add(rocks);
+    buildReef(V, scatter, rr);
     // light shafts and marine snow
     var stx = shaftTex(); V.shafts = [];
-    for (i = 0; i < 16; i++) {
-      var sm = new T.Mesh(new T.PlaneGeometry(rnd(3, 7), 70).translate(0, -35, 0), new T.MeshBasicMaterial({ map: stx, color: 0x9ff0ff, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false, side: T.DoubleSide }));
+    for (var i = 0; i < 20; i++) {
+      var sm = new T.Mesh(new T.PlaneGeometry(rnd(1.5, 9), 70).translate(0, -35, 0), new T.MeshBasicMaterial({ map: stx, color: 0x9ff0ff, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false, side: T.DoubleSide }));
       sm.position.set(rnd(-40, 40), 0, rnd(-40, 40)); sm.rotation.order = 'YXZ'; sm.userData.ph = rnd(0, 6); V.uw.add(sm); V.shafts.push(sm);
     }
     var sp = new Float32Array(900 * 3); for (i = 0; i < sp.length; i++) sp[i] = rnd(-25, 25);
     var sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3)); V.snowBase = sp.slice(0);
-    V.snow = new T.Points(sg, new T.PointsMaterial({ color: 0xd8f0f2, size: 0.07, transparent: true, opacity: 0.6, depthWrite: false })); V.snow.frustumCulled = false; V.uw.add(V.snow);
+    V.snow = new T.Points(sg, new T.PointsMaterial({ color: 0xd8f0f2, size: 0.07, map: W.glowTex, transparent: true, opacity: 0.6, depthWrite: false })); V.snow.frustumCulled = false; V.uw.add(V.snow);
     // treasure
     V.chests = [];
     var chg = vGeo('lChest'), chm = vMat(true);
@@ -10410,16 +10939,17 @@ html.nsh-lock{overflow:hidden}
     V.paintMats = [];
     var hg = vGeo(d.geo), hm;
     if (d.haunted) hm = new T.MeshPhongMaterial({ vertexColors: true, shininess: 20, emissive: 0x0a3020, transparent: true, opacity: 0.92 });
-    else if (hg.attributes.role) { hm = vPaintMat(hg); V.paintMats.push(hm); }
+    else if (hg.attributes.role) { hm = hullMat(vPaintMat(hg), d); V.paintMats.push(hm); }
     else { hm = vMat(true); hm.color.setScalar(0.82); }
-    var hull = new T.Mesh(hg, hm); hull.userData.own = true; V.boatG.add(hull);
+    var hull = new T.Mesh(hg, hm); hull.userData.own = true; hull.castShadow = hull.receiveShadow = !d.haunted; V.boatG.add(hull);
     if (d.sail && vGeo(d.sail)) {
       var sgeo = vGeo(d.sail), smt;
       if (d.haunted) smt = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, transparent: true, opacity: 0.75, fog: false, depthWrite: false });
-      else if (sgeo.attributes.role) { smt = vPaintMat(sgeo); smt.side = T.DoubleSide; smt.color.setScalar(0.8); smt.shininess = 4; smt.specular.setHex(0x0c0c0c); V.paintMats.push(smt); }
+      else if (sgeo.attributes.role) { smt = vPaintMat(sgeo); smt.side = T.DoubleSide; hullMat(smt, d, sgeo); smt.shininess = 4; smt.specular.setHex(0x0c0c0c); V.paintMats.push(smt); }
       else smt = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
-      var sl = new T.Mesh(sgeo, smt); sl.userData.own = true; V.boatG.add(sl); V.sail = sl;
+      var sl = new T.Mesh(sgeo, smt); sl.userData.own = true; sl.castShadow = !d.haunted; sl.receiveShadow = !d.haunted; V.boatG.add(sl); V.sail = sl;
     } else V.sail = null;
+    addPennant(V, d);
     if (d.sub) {
       var cone = new T.ConeGeometry(4.2, 18, 18, 1, true); cone.rotateX(-PI / 2); cone.translate(0, -0.45, 12.6);
       var bm = new T.MeshBasicMaterial({ color: 0xcff4ff, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false });
@@ -10431,6 +10961,13 @@ html.nsh-lock{overflow:hidden}
     if (!V.boat) V.boat = { pos: new T.Vector3(), yaw: 0, spd: 0, hull: d.hull, boostE: 1, sink: 0, vy: 0 };
     V.boat.hull = Math.min(V.boat.hull, d.hull);
     vApplyPaint();
+  }
+  // planking and gloss for each hull: [wood grain on the painted hull, seams per metre, steel plates, gloss]
+  var HULLS = { raft: [1, 0, 0, 0.3], jet: [0, 0, 0, 2.6], skiff: [0.4, 2.6, 0, 1.3], sloop: [0.35, 3.2, 0, 1.9], cat: [0, 3, 0, 2.3], speed: [0, 0, 0, 2.8], long: [1, 2.4, 0, 0.6], trawl: [0, 2, 1, 1.0], gal: [1, 1.7, 0, 0.6], sub: [0, 0, 1, 1.8], liner: [0, 1.4, 1, 1.4] };
+  function hullMat(m, d, sail) {
+    var h = HULLS[d.id] || [0, 0, 0, 1], sa = new T.Vector2(0, 0); if (sail) { sail.computeBoundingBox(); var bb = sail.boundingBox, fore = bb.max.x - bb.min.x < 1.2; if (fore) sa.x = 0.07; else sa.y = 0.09; }
+    m.color.setScalar(sail ? 1 : 0.95);
+    return surf(m, 'hull', { chain: true, uni: { uPk: { value: new T.Vector4(h[0], h[1], h[2], h[3]) }, uSA: { value: sa } }, trans: '1.25', key: 'h' });
   }
   function vPlaceAtDock(id) {
     var V = VL, s = isleDef(id), dk = s.dock || [s.x, s.z - s.r - 20], b = V.boat;
@@ -10468,6 +11005,7 @@ html.nsh-lock{overflow:hidden}
       V.g.visible = false; V.uw.visible = false; V.creatures.forEach(vKill); V.creatures = [];
       V.spears.forEach(function (s) { W.S.remove(s.m); }); V.spears = []; V.balls.forEach(function (b) { W.S.remove(b.m); }); V.balls = [];
     }
+    shadowsOn(false);
     W.sea.material.uniforms.uVoy.value = 0; W.stars.position.set(0, 0, 0); W.sky.position.set(0, 0, 0);
     W.sea.position.set(0, 0, 0); W.sky.visible = true; W.stars.visible = true; W.beam.visible = true; W.lampGlow.visible = true;
     W.flareL[0].intensity = 0; W.flareL[1].intensity = 0;
@@ -10703,7 +11241,7 @@ html.nsh-lock{overflow:hidden}
       b.spd *= -0.25;
     }
     // ride the waves
-    var hl = d.len * 0.42 * (d.scale || 1), hw = d.beam * 0.45;
+    var hl = d.len * 0.42 * (d.scale || 1), hw = d.beam * 0.45 * (d.scale || 1);
     var hb = waveH(b.pos.x + fx * hl, b.pos.z + fz * hl, G.time), hs = waveH(b.pos.x - fx * hl, b.pos.z - fz * hl, G.time);
     var hL = waveH(b.pos.x + rx * hw, b.pos.z + rz * hw, G.time), hR = waveH(b.pos.x - rx * hw, b.pos.z - rz * hw, G.time);
     var wy = (hb + hs + hL + hR) * 0.25, small = 1 / (1 + d.len * 0.06);
@@ -10716,14 +11254,14 @@ html.nsh-lock{overflow:hidden}
     if (V.sail) V.sail.scale.set(1 + Math.sin(G.time * 2.3) * 0.015, 1, 1 + (d.wind ? (windF - 0.8) * 0.12 : 0) + Math.sin(G.time * 1.7) * 0.02);
     // wake, spray and smoke
     var sp = Math.abs(b.spd), sx = b.pos.x - fx * hl * 1.05, sz = b.pos.z - fz * hl * 1.05, fancy = (vLock().wake || 'foam') !== 'foam', surf = V.subD < 0.6;
-    if (surf && sp > 0.8 && Math.random() < dt * (20 + sp * 6)) {
-      for (var k = -1; k <= 1; k += 2) emit(0, sx + rx * k * hw * 0.8, hs + 0.05, sz + rz * k * hw * 0.8, rx * k * (1 + sp * 0.08) - fx * 0.5, 0.15, rz * k * (1 + sp * 0.08) - fz * 0.5, rnd(2.2, 3.6), 0.8 + d.len * 0.05, 0xf2f7fa, 0.42, 0, 1.0, 1.8);
-    }
+    V.wake(dt, sx, sz, rx, rz, hw, sp, surf && sp > 0.8, day);
+    if (V.flag) V.flag.rotation.y = V.windA - b.yaw - PI / 2;
+    var k;
     if (surf && fancy && sp > 0.8 && Math.random() < dt * (14 + sp * 3)) emit(1, sx + rnd(-hw, hw) * 0.5, hs + 0.3, sz + rnd(-hw, hw) * 0.5, -fx * rnd(0.5, 2) + rnd(-0.6, 0.6), rnd(0.3, 1.4), -fz * rnd(0.5, 2) + rnd(-0.6, 0.6), rnd(1.6, 3), rnd(0.35, 0.7) * (1 + d.len * 0.02), vWakeCol(), 0.8, -0.1, 0.8, 0.6);
     if (!surf && sp > 0.5 && Math.random() < dt * (6 + sp)) fxBubbles(W.tmpV.set(sx, b.pos.y, sz), 2, 0.6);
-    if (surf && sp > 6 && Math.random() < dt * sp * 3) {
+    if (surf && sp > 5) for (var bn = Math.min(4, Math.floor(dt * sp * 5 + Math.random())); bn > 0; bn--) {
       var bxx = b.pos.x + fx * hl, bzz = b.pos.z + fz * hl, sd = Math.random() < 0.5 ? 1 : -1;
-      emit(0, bxx + rx * sd * hw * 0.6, hb + 0.2, bzz + rz * sd * hw * 0.6, rx * sd * rnd(2, 4) + fx * sp * 0.3, rnd(2, 4.5), rz * sd * rnd(2, 4) + fz * sp * 0.3, rnd(0.6, 1.0), rnd(0.25, 0.5) * (1 + d.len * 0.03), 0xffffff, 0.75, 9, 0.6, 1.2);
+      emit(0, bxx + rx * sd * hw * 0.6, hb + 0.2, bzz + rz * sd * hw * 0.6, rx * sd * rnd(2, 4) + fx * sp * 0.3, rnd(2, 4.5), rz * sd * rnd(2, 4) + fz * sp * 0.3, rnd(0.5, 0.9), rnd(0.1, 0.32) * (1 + d.len * 0.02), 0xffffff, 0.7, 9, 0.6, 1.0);
     }
     if (boosting || (d.lean && sp > d.speed * 0.8)) for (k = 0; k < 3; k++) emit(0, sx, hs + 0.3, sz, -fx * rnd(3, 6) + rnd(-1, 1), rnd(4, 8), -fz * rnd(3, 6) + rnd(-1, 1), rnd(0.6, 1.1), rnd(0.3, 0.6), 0xffffff, 0.7, 10, 0.4, 1.5);
     if (d.liner && Math.random() < dt * 14) { var fk = Math.floor(rnd(0, 4)), fy = 9 - fk * 7.5; emit(0, b.pos.x + fx * fy, b.pos.y + 25, b.pos.z + fz * fy, rnd(-0.5, 0.5) - fx * sp * 0.5, rnd(2, 3.5), rnd(-0.5, 0.5) - fz * sp * 0.5, rnd(4, 7), rnd(2.5, 4.5), 0x3a3a3c, 0.4, -0.3, 0.3, 2.2); }
@@ -10981,18 +11519,18 @@ html.nsh-lock{overflow:hidden}
     if (under !== V.under) { V.under = under; root.classList.toggle('nsh-under', under); if (under) { SFX.splash(false); fxBubbles(W.tmpV.set(cam.x, cam.y, cam.z), 10, 0.8); } }
     V.uw.visible = under || G.vdive;
     var d = E.day, depth = Math.max(0, -cam.y), dk = 1 - Math.min(0.8, depth / 55);
-    var c = W.tmpV2.set(lerp(0.008, 0.04, d) * dk, lerp(0.04, 0.33, d) * dk, lerp(0.065, 0.42, d) * dk);
-    su.uUw.value.setRGB(c.x, c.y, c.z); su.uUwD.value = 0.02 + (1 - d) * 0.005;
+    var c = W.tmpV2.set(lerp(0.008, 0.045, d) * dk * dk, lerp(0.055, 0.47, d) * dk, lerp(0.1, 0.56, d) * (0.25 + 0.75 * dk));
+    su.uUw.value.setRGB(c.x, c.y, c.z); su.uUwD.value = 0.0165 + (1 - d) * 0.0075;
     V.fu.uTorch.value.set(cam.x, cam.y, cam.z, under ? (1 - d) : 0);
     V.snow.material.color.setRGB(lerp(0.45, 0.85, d), lerp(1.0, 0.94, d), lerp(0.88, 0.95, d)); V.snow.material.size = lerp(0.12, 0.07, d); V.snow.material.blending = d < 0.35 ? T.AdditiveBlending : T.NormalBlending;
     V.fu.uUw.value.setRGB(c.x, c.y, c.z); V.fu.uUwD.value = su.uUwD.value; V.fu.uDay.value = d; V.fu.uTime.value = G.time;
     V.floor.position.set(Math.round(cam.x / 40) * 40, 0, Math.round(cam.z / 40) * 40);
     if (under) {
-      W.S.fog.color.setRGB(c.x, c.y, c.z); W.S.fog.density = su.uUwD.value * (1 + E.rain * 0.2);
+      W.S.fog.color.setRGB(c.x, c.y, c.z); W.S.fog.density = -su.uUwD.value * (1 + E.rain * 0.2);
       W.R.setClearColor(W.S.fog.color, 1);
       W.sky.visible = W.stars.visible = W.moon.visible = W.halo.visible = W.sunM.visible = W.sunG.visible = false;
       W.rain.obj.visible = false; W.snow.obj.visible = false; W.beam.visible = false; W.lampGlow.visible = false; V.lamp.visible = false;
-      W.hemi.color.setRGB(0.35, 0.65, 0.75); W.hemi.groundColor.setRGB(0.05, 0.1, 0.12);
+      W.hemi.color.setRGB(0.42, 0.68, 0.76); W.hemi.groundColor.setRGB(0.14, 0.2, 0.2); W.hemi.intensity = lerp(0.55, 1.05, d);
       // diver torch at night
       var Lt = W.flareL[1]; Lt.position.copy(cam); Lt.color.setHex(0xcff4ff); Lt.distance = 40; Lt.intensity = (1 - d) * 2.6;
       if (V.def.sub && !G.vdive && V.subD > 1) {
@@ -11003,8 +11541,8 @@ html.nsh-lock{overflow:hidden}
         var dx = s.position.x - cam.x, dz = s.position.z - cam.z, dd = Math.hypot(dx, dz);
         if (dd > 42) { var a = rnd(0, TAU), r = rnd(8, 38); s.position.set(cam.x + Math.cos(a) * r, wh, cam.z + Math.sin(a) * r); s.userData.f = 0; }
         s.userData.f = Math.min(1, (s.userData.f || 0) + dt * 0.5);
-        s.position.y = wh; s.rotation.set(0, Math.atan2(cam.x - s.position.x, cam.z - s.position.z), 0.12 * Math.sin(s.userData.ph));
-        s.material.opacity = 0.085 * d * s.userData.f * (0.6 + 0.4 * Math.sin(G.time * 0.7 + s.userData.ph)) * Math.min(1, dd / 6) * (1 - Math.min(1, depth / 45));
+        s.position.y = wh; s.rotation.set(0, Math.atan2(cam.x - s.position.x, cam.z - s.position.z), 0.2 * Math.sin(Math.atan2(s.position.x - cam.x, s.position.z - cam.z) + 0.6) + 0.05 * Math.sin(s.userData.ph));
+        s.material.opacity = 0.1 * d * (1 - 0.6 * E.cloud) * s.userData.f * (0.6 + 0.4 * Math.sin(G.time * 0.7 + s.userData.ph)) * Math.min(1, dd / 6) * (1 - Math.min(1, depth / 45));
       });
       var sp = V.snow.geometry.attributes.position, sb = V.snowBase;
       for (var i = 0; i < sp.count; i++) {
@@ -11101,6 +11639,7 @@ html.nsh-lock{overflow:hidden}
   function groundAt(x, z) {
     var best = -99, bi = null;
     for (var k = 0; k < HMS.length; k++) { var e = HMS[k]; if (x < e.ax0 || x > e.ax1 || z < e.az0 || z > e.az1) continue; var g = hmSample(e, x, z); if (g > best) { best = g; bi = e.isle; } }
+    if (best < 1.2 && x > -34.6 && x < -31.4 && z < -435.8 && z > -453.2) { best = 1.2; bi = isleDef('town'); } // the pier
     if (VL) VL.gIsle = bi;
     return best;
   }
@@ -11136,7 +11675,7 @@ html.nsh-lock{overflow:hidden}
     ice: [['npc', 0, -10, { id: 'warden' }], ['fire', 4, -12], ['dig', 39, 2, { id: 'd_ice' }], ['shell', -24, -18]],
     atoll: [['coco', 70, 0], ['coco', -29, 64], ['coco', -45, -54], ['shell', 60, 30], ['shell', -66, 20], ['shell', 10, -65], ['dig', -70, 0, { id: 'd_atoll' }], ['hammock', 42, -56]]
   };
-  var PROP_GEO = { npc: 'pNPC', fire: 'pFire', dig: 'pDig', shell: 'pShell', relic: 'pRelic', tele: 'pTele', board: 'pBoard', stall: 'pStall', bell: 'pBell', coco: 'pCoco' };
+  var PROP_GEO = { npc: 'pNPC', fire: 'pFire', dig: 'pDig', shell: 'pShell', relic: 'pRelic', tele: 'pTele', board: 'pBoard', stall: 'pStall', bell: 'pBell', coco: 'pCoco', hammock: 'pHammock' };
   var RELIC_N = 6;
   function vBuildLand() {
     var V = VL; HMS.length = 0;
@@ -11154,14 +11693,25 @@ html.nsh-lock{overflow:hidden}
     });
     // props
     V.props = []; V.propG = new T.Group(); V.g.add(V.propG);
-    var pmat = new T.MeshPhongMaterial({ vertexColors: true, shininess: 30, specular: 0x222222 }); pmat.color.setScalar(0.62); V.pmat = pmat;
+    var pmat = surf(new T.MeshPhongMaterial({ vertexColors: true, shininess: 30, specular: 0x222222 }), 'prop'); pmat.color.setScalar(0.85); V.pmat = pmat;
+    if (!W.geo.pHammock) W.geo.pHammock = hammockGeo();
+    // a pier for Harbour Town, and steps up the cliff
+    (function () {
+      var L = [], z, i, x0 = -33, tones = [0x8a6a45, 0x7a5c3a, 0x967550]; function bx(w, h, d, c, x, y, z2, r) { L.push(P(box(w, h, d), c, { p: [x, y, z2], r: r || [0, 0, 0] })); }
+      for (z = -436, i = 0; z > -453; z -= 0.46, i++) bx(3 + (i % 3) * 0.12, 0.09, 0.4, tones[i % 3], x0, 1.15, z);
+      for (z = -437; z > -453; z -= 3.8) [-1.4, 1.4].forEach(function (s) { L.push(P(cyl(0.13, 0.15, 5.4, 8), 0x5a4228, { p: [x0 + s, -0.6, z] }), P(cyl(0.16, 0.16, 0.1, 8), 0x3d3a36, { p: [x0 + s, 2.1, z] })); });
+      bx(0.14, 0.2, 17, 0x5a4228, x0 - 1.2, 1.0, -444.5); bx(0.14, 0.2, 17, 0x5a4228, x0 + 1.2, 1.0, -444.5);
+      var py = 1.1; for (z = -453, i = 0; z > -486; z -= 0.55, i++) { var y = Math.max(1.15, groundAt(x0, z) + 0.12); bx(2.3, 0.14, 0.6, tones[(i * 2) % 3], x0, y, z); if (i % 5 === 0) [-1.15, 1.15].forEach(function (s) { bx(0.1, 1.5, 0.1, 0x5a4228, x0 + s, y + 0.5, z); if (i) { var ry = y - py; bx(0.07, 0.07, Math.hypot(2.75, ry), 0x7a5c3a, x0 + s, y + 1.2 - ry / 2, z + 1.375, [Math.atan2(ry, 2.75), 0, 0]); } }); if (i % 5 === 0) py = y; }
+      var pr = new T.Mesh(merge(L), pmat); pr.castShadow = pr.receiveShadow = true; V.g.add(pr);
+    })();
     function add(kind, x, y, z, yaw, extra, isle, under) {
       var gk = PROP_GEO[kind], o = { kind: kind, pos: new T.Vector3(x, y, z), yaw: yaw || 0, isle: isle, id: (extra && extra.id) || (isle.id + '_' + kind + '_' + Math.round(x) + '_' + Math.round(z)) };
       for (var k in extra) if (k !== 'id') o[k] = extra[k];
+      if (kind === 'hammock' && isle.id === 'sand') gk = null; // the sandbar's own model has one, slung from its palm
       if (gk && vGeo(gk)) {
         var mat = pmat;
-        if (kind === 'npc') { var nd = NPCS[o.id] || NPCS.salt; mat = vPaintMat(vGeo(gk)); mat.color.setScalar(0.62); var u = mat.userData.pu; u.uP1.value.setHex(nd.shirt); u.uP2.value.setHex(nd.hat); u.uP3.value.setHex(nd.skin); o.name = nd.name; }
-        o.m = new T.Mesh(vGeo(gk), mat); o.m.position.copy(o.pos); o.m.rotation.y = o.yaw; (under ? V.uw : V.propG).add(o.m);
+        if (kind === 'npc') { var nd = NPCS[o.id] || NPCS.salt; mat = vPaintMat(vGeo(gk)); mat.color.setScalar(0.8); var u = mat.userData.pu; u.uP1.value.setHex(nd.shirt); u.uP2.value.setHex(nd.hat); u.uP3.value.setHex(nd.skin); o.name = nd.name; }
+        o.m = new T.Mesh(vGeo(gk), mat); o.m.position.copy(o.pos); o.m.rotation.y = o.yaw; o.m.castShadow = o.m.receiveShadow = true; (under ? V.uw : V.propG).add(o.m);
         if (kind === 'shell' || kind === 'relic') { o.glow = glowSprite(kind === 'relic' ? 0xffd36a : 0xffc8e0, kind === 'relic' ? 5 : 2.2, 0.5); o.glow.position.set(0, kind === 'relic' ? 1.3 : 0.3, 0); o.m.add(o.glow); }
         if (kind === 'fire') { o.glow = glowSprite(0xff9a3a, 5, 0.85); o.glow.position.set(0, 0.6, 0); o.m.add(o.glow); }
       }
@@ -11227,6 +11777,7 @@ html.nsh-lock{overflow:hidden}
     G.vdive = true; G.w = 1; G.ammo[1] = 1; V.airMax = 60; V.air = Math.max(V.air, 30);
     fxSplash(W.tmpV.set(x, 0.2, z), 20, 1.6); SFX.splash(false);
   }
+  var LAVA = [-1150, 600, 63.7]; // the crater's middle and the height of the molten surface
   function vWalk(dt, day) {
     var V = VL, w = V.walk, p = w.pos, EYE = 1.65;
     var fx = -Math.sin(w.yaw), fz = -Math.cos(w.yaw), rx = Math.cos(w.yaw), rz = -Math.sin(w.yaw), mx = 0, mz = 0;
@@ -11239,7 +11790,7 @@ html.nsh-lock{overflow:hidden}
     var acc = w.onG ? (ice ? 1.5 : 11) : 2.2;
     w.vx = lerp(w.vx, mx * sp, Math.min(1, dt * acc)); w.vz = lerp(w.vz, mz * sp, Math.min(1, dt * acc));
     var feet = p.y - EYE;
-    function ground(x, z) { var g = groundAt(x, z); if (g < -98) { g = floorH(x, z); V.gIsle = null; } return g; }
+    function ground(x, z) { var g = groundAt(x, z); if (g < -98) { g = floorH(x, z); V.gIsle = null; } if (g > 55 && Math.hypot(x - LAVA[0], z - LAVA[1]) < 11) g = Math.max(g, LAVA[2]); return g; }
     function ok(nx, nz) {
       var g = ground(nx, nz), d = Math.hypot(nx - p.x, nz - p.z) || 1e-4, rise = g - feet;
       if (rise > 0.5 || (rise > 0.03 && rise / d > 1.6)) {
@@ -11272,7 +11823,11 @@ html.nsh-lock{overflow:hidden}
     cam.rotation.set(w.pitch, w.yaw, 0);
     // hazards: the volcano crater
     var vs = isleDef('volc');
-    if (Math.hypot(p.x - vs.x, p.z - vs.z) < 16 && feet > 52) { V.lavaT = (V.lavaT || 0) + dt; if (V.lavaT > 0.4) { V.lavaT = 0; vHurt(7, 'lava'); vToast('Too hot! Get away from the crater', 1); } }
+    var lvD = Math.hypot(p.x - vs.x, p.z - vs.z);
+    if (lvD < 16 && feet > 52) {
+      var inL = lvD < 11 && feet < LAVA[2] + 0.5; if (inL) { w.vx *= Math.exp(-dt * 3); w.vz *= Math.exp(-dt * 3); if (Math.random() < dt * 30) emit(1, p.x + rnd(-0.6, 0.6), feet + 0.2, p.z + rnd(-0.6, 0.6), rnd(-0.6, 0.6), rnd(1.5, 4), rnd(-0.6, 0.6), rnd(0.4, 1), rnd(0.2, 0.5), 0xff8a2a, 0.9, 2, 0.5, 0.2); }
+      V.lavaT = (V.lavaT || 0) + dt; if (V.lavaT > 0.4) { V.lavaT = 0; vHurt(inL ? 14 : 3, 'lava'); vToast(inL ? 'You are in the lava! Climb out!' : 'Too hot! Get away from the crater', 1); }
+    }
     // what can I use?
     V.focus = null; var bestD = 3.4;
     for (var i = 0; i < V.props.length; i++) {
@@ -11368,7 +11923,7 @@ html.nsh-lock{overflow:hidden}
     for (var i = 0; i < V.props.length; i++) {
       var o = V.props[i]; if (!o.m) continue;
       if (Math.abs(o.pos.x - cp.x) > 260 || Math.abs(o.pos.z - cp.z) > 260) { o.m.visible = false; continue; }
-      var live = vPropLive(o); o.m.visible = live || o.kind === 'npc' || o.kind === 'fire' || o.kind === 'stall' || o.kind === 'coco' || o.kind === 'tele' || o.kind === 'board' || o.kind === 'bell';
+      var live = vPropLive(o); o.m.visible = live || o.kind === 'npc' || o.kind === 'fire' || o.kind === 'stall' || o.kind === 'coco' || o.kind === 'tele' || o.kind === 'board' || o.kind === 'bell' || o.kind === 'hammock';
       if (o.kind === 'relic') { o.m.rotation.y += dt * 0.8; o.glow.material.opacity = 0.35 + 0.2 * Math.sin(G.time * 2); }
       else if (o.kind === 'shell') o.glow.material.opacity = 0.25 + 0.2 * Math.sin(G.time * 3 + i) + (1 - day) * 0.3;
       else if (o.kind === 'fire') { o.glow.material.opacity = 0.65 + 0.25 * Math.sin(G.time * 17 + i) * Math.sin(G.time * 7.3); o.glow.scale.setScalar(4.5 + Math.sin(G.time * 11) * 0.4); if (Math.random() < dt * 14) emit(1, o.pos.x + rnd(-0.3, 0.3), o.pos.y + 0.3, o.pos.z + rnd(-0.3, 0.3), rnd(-0.2, 0.2), rnd(1.5, 2.6), rnd(-0.2, 0.2), rnd(0.5, 1.0), rnd(0.25, 0.45), Math.random() < 0.5 ? 0xff8a2a : 0xffd060, 0.85, -0.6, 0.6, -0.6); }
@@ -11506,6 +12061,11 @@ html.nsh-lock{overflow:hidden}
     vRareHurt(M, dmg, q); if (!M.dead && M.st === 'circle' && Math.random() < 0.3) { M.st = 'charge'; M.stT = 0; }
     return true;
   };
+  // the point on the boat's centre line closest to q (long ships are not dots)
+  function vHullNear(q, k) {
+    var b = VL.boat, L = VL.def.len * (VL.def.scale || 1) * k, fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), t = clamp((q.x - b.pos.x) * fx + (q.z - b.pos.z) * fz, -L, L);
+    return { x: b.pos.x + fx * t, z: b.pos.z + fz * t };
+  }
   // ---- the Sea Serpent: humps in the moonlight, then it rears up and strikes
   RNEW.serp = function (M, p) {
     var mat = monMat(); M.mat = mat; M.mats.push(mat); M.N = 20;
@@ -11525,25 +12085,27 @@ html.nsh-lock{overflow:hidden}
       M.R = lerp(M.R, 26 + V.def.len * 0.3, dt * 0.3); M.ca += M.dir * dt * (13 / M.R);
       var tx = tp.x + Math.cos(M.ca) * M.R, tz = tp.z + Math.sin(M.ca) * M.R;
       p.x = lerp(p.x, tx, Math.min(1, dt * 2)); p.z = lerp(p.z, tz, Math.min(1, dt * 2));
-      p.y = waveH(p.x, p.z, G.time) + 3.0 * Math.sin(M.t * 1.6) - 1.3;
-      if (M.st === 'arrive' && M.R < 40) { M.st = 'circle'; M.stT = 0; }
+      p.y = lerp(p.y, waveH(p.x, p.z, G.time) + 3.2 * Math.sin(M.t * 1.6) - 1.3, Math.min(1, dt * 7));
+      if (M.st === 'arrive' && M.R < 32 + V.def.len * 0.3) { M.st = 'circle'; M.stT = 0; }
       if (M.st === 'circle' && M.stT > 11 && !V.walk && !V.dv) { M.st = 'rear'; M.stT = 0; vToast('The serpent rears up!', 1.6); try { SFX.roar(1.1); } catch (e) {} }
     } else if (M.st === 'rear') {
-      var rr = 12 + V.def.beam * 0.6;
-      p.x = lerp(p.x, tp.x + Math.cos(M.ca) * rr, Math.min(1, dt * 1.5)); p.z = lerp(p.z, tp.z + Math.sin(M.ca) * rr, Math.min(1, dt * 1.5));
+      var bm2 = V.def.beam * 0.5 * (V.def.scale || 1), rr = 11 + bm2 * 1.3, aim = vHullNear(p, 0.36); M.aim = aim;
+      var ux = p.x - aim.x, uz = p.z - aim.z, ul = Math.hypot(ux, uz) || 1; M.ca = Math.atan2(p.z - tp.z, p.x - tp.x);
+      p.x = lerp(p.x, aim.x + ux / ul * rr, Math.min(1, dt * 1.5)); p.z = lerp(p.z, aim.z + uz / ul * rr, Math.min(1, dt * 1.5));
       p.y = lerp(p.y, 12 + Math.sin(M.t * 3) * 0.7, Math.min(1, dt * 1.8));
       if (M.stT > 2.3) { M.st = 'strike'; M.stT = 0; M.sFrom = p.clone(); M.hitDone = false; }
     } else if (M.st === 'strike') {
       var k = Math.min(1, M.stT / 0.45);
-      p.lerpVectors(M.sFrom, W.tmpV.set(tp.x, tp.y + 2, tp.z), k * k);
+      var hit = M.aim || tp, dk = 2 + Math.min(5, V.def.len * 0.09);
+      p.lerpVectors(M.sFrom, W.tmpV.set(hit.x, tp.y + dk, hit.z), k * k);
       if (k >= 1 && !M.hitDone) {
         M.hitDone = true; M.strikes++;
         if (!V.walk && !V.dv) { vHurtBoat(22 + V.def.hull * 0.06, 'serpent'); shake(1, 0.7); try { SFX.bite(); } catch (e) {} vToast('The serpent struck your boat!', 1.6); }
-        fxSplash(W.tmpV.set(tp.x, 0.2, tp.z), 60, 3);
+        fxSplash(W.tmpV.set(hit.x, 0.2, hit.z), 60, 3);
       }
-      if (M.stT > 0.9) { M.st = M.strikes >= 3 || M.t > 70 ? 'leave' : 'circle'; M.stT = 0; M.R = 30; }
+      if (M.stT > 0.9) { M.st = M.strikes >= 3 || M.t > 70 ? 'leave' : 'circle'; M.stT = 0; M.R = 26 + V.def.len * 0.3; }
     } else if (M.st === 'leave') {
-      M.R += dt * 16; M.ca += M.dir * dt * 0.25; p.x = tp.x + Math.cos(M.ca) * M.R; p.z = tp.z + Math.sin(M.ca) * M.R; p.y -= dt * 3;
+      M.R += dt * 16; M.ca += M.dir * dt * 0.25; p.x = lerp(p.x, tp.x + Math.cos(M.ca) * M.R, Math.min(1, dt * 1.2)); p.z = lerp(p.z, tp.z + Math.sin(M.ca) * M.R, Math.min(1, dt * 1.2)); p.y -= dt * 3;
       if (M.stT > 8) { M.done = true; vToast('The serpent slid back into the dark', 2.5); }
     }
     var vx = p.x - ox, vy = p.y - oy, vz = p.z - oz, hl = Math.hypot(vx, vz);
@@ -11584,14 +12146,14 @@ html.nsh-lock{overflow:hidden}
     [2.7, -2.7].forEach(function (x) { var s = glowSprite(0xffb040, 7, 0.8); s.position.set(x, 1.5, 5); hg.add(s); M.mats.push(s.material); });
     var ring = V.def.len * 0.5 * (V.def.scale || 1) + 3; M.sz = clamp(V.def.len * (V.def.scale || 1) / 16, 0.62, 1.6); M.hg.scale.setScalar(0.55 + 0.4 * M.sz);
     M.tents = [];
-    for (var i = 0; i < KR.N; i++) M.tents.push({ a: i / KR.N * TAU + rnd(-0.25, 0.25), r: ring + rnd(0, 3), hp: 4, st: 'rise', y: -26, delay: i * 0.4, tilt: 0.2, ph: rnd(0, 10), slam: 0, mid: new T.Vector3(), tip: new T.Vector3(), sevT: 0 });
+    for (var i = 0; i < KR.N; i++) M.tents.push({ a: i / KR.N * TAU + rnd(-0.25, 0.25), m: 2.6 + M.sz * 1.6 + rnd(0, 2), hp: 4, st: 'rise', y: -26, delay: i * 0.4, tilt: 0.2, ph: rnd(0, 10), slam: 0, mid: new T.Vector3(), tip: new T.Vector3(), sevT: 0 });
     M.ha = rnd(0, TAU); M.ring = ring; M.hy = -30; M.slamT = 5;
     M.pos.set(p.x + Math.cos(M.ha) * (ring + 14), M.hy, p.z + Math.sin(M.ha) * (ring + 14));
     vToast('The water is boiling around you…', 3); try { SFX.roar(0.45); } catch (e) {} shake(0.8, 2);
   };
   RUPD.kraken = function (M, dt) {
     var V = VL, b = V.boat, live = 0;
-    if (!M.dead && M.st !== 'leave' && (V.walk || V.dv || M.t > 55)) { M.st = 'leave'; M.stT = 0; vToast(V.walk || V.dv ? 'The Kraken lost interest and sank' : 'The Kraken let go and sank into the deep', 2.5); }
+    if (!M.dead && M.st !== 'leave' && (V.walk || V.dv || V.subD > 5 || M.t > 55)) { M.st = 'leave'; M.stT = 0; vToast(V.walk || V.dv ? 'The Kraken lost interest and sank' : 'The Kraken let go and sank into the deep', 2.5); }
     if (M.st === 'arrive' && M.t > 3) { M.st = 'hold'; M.stT = 0; vToast('The Kraken has your boat! Click the tentacles to cut them', 3); }
     // head rises behind the boat, eyes on you
     var hx = b.pos.x + Math.cos(M.ha) * (M.ring + 14), hz = b.pos.z + Math.sin(M.ha) * (M.ring + 14);
@@ -11612,8 +12174,9 @@ html.nsh-lock{overflow:hidden}
       }
       if (tn.st !== 'sev' && tn.st !== 'rise' && M.st !== 'leave' && !M.dead) live++;
       // forward kinematics: lean in toward the boat, curl over at the tip, sway
-      var rx = b.pos.x + Math.cos(tn.a) * tn.r, rz = b.pos.z + Math.sin(tn.a) * tn.r;
-      _kf.set(b.pos.x - rx, 0, b.pos.z - rz).normalize(); _ks.set(_kf.z, 0, -_kf.x);
+      var ks = V.def.scale || 1, kl2 = Math.cos(tn.a) * (V.def.len * 0.5 * ks + tn.m), kw2 = Math.sin(tn.a) * (V.def.beam * 0.5 * ks + tn.m), bfx = Math.sin(b.yaw), bfz = Math.cos(b.yaw);
+      var rx = b.pos.x + bfx * kl2 + bfz * kw2, rz = b.pos.z + bfz * kl2 - bfx * kw2, kc = vHullNear({ x: rx, z: rz }, 0.3);
+      _kf.set(kc.x - rx, 0, kc.z - rz).normalize(); _ks.set(_kf.z, 0, -_kf.x);
       var th = tilt; _kP.set(rx, tn.y, rz);
       var keep = tn.st === 'sev' ? 4 : KR.SEG;
       for (var s = 0; s < KR.SEG; s++) {
@@ -11651,10 +12214,10 @@ html.nsh-lock{overflow:hidden}
   function vKrChop() {
     var V = VL, M = V.rareM; if (!M || M.type !== 'kraken' || M.st !== 'hold') return false;
     if ((V.chopCd || 0) > 0) return true;
-    var cam = W.cam, f = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), best = null, bs = 0.86;
+    var cam = W.cam, f = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), best = null, bs = TOUCHMODE ? 0.3 : 0.86, far = 90 + V.def.camD * V.zoom * 1.7;
     M.tents.forEach(function (tn) {
       if (tn.st === 'sev' || tn.st === 'rise') return;
-      [tn.mid, tn.tip].forEach(function (pt) { var d = W.tmpV.copy(pt).sub(cam.position), L = d.length(); if (L > 80) return; var s = d.dot(f) / L; if (s > bs) { bs = s; best = { tn: tn, pt: pt.clone() }; } });
+      [tn.mid, tn.tip].forEach(function (pt) { var d = W.tmpV.copy(pt).sub(cam.position), L = d.length(); if (L > far) return; var s = d.dot(f) / L; if (s > bs) { bs = s; best = { tn: tn, pt: pt.clone() }; } });
     });
     if (!best) { vToast('Aim at a tentacle', 0.8); return true; }
     V.chopCd = 0.28; vKrCut(best.tn, 1, best.pt); shake(0.15, 0.1);
@@ -11749,7 +12312,7 @@ html.nsh-lock{overflow:hidden}
     return false;
   };
   // -------------------------------------------------------------- HUD, map
-  function vToast(t, dur) { if (!el.vToast) return; el.vToast.textContent = t; el.vToast.classList.add('nsh-on'); VL && (VL.toastT = dur || 2); }
+  function vToast(t, dur) { if (!el.vToast) return; el.vToast.textContent = TOUCHMODE ? touchText(t) : t; el.vToast.classList.add('nsh-on'); VL && (VL.toastT = dur || 2); }
   function heading(f) { return Math.atan2(f.x, -f.z); }
   function vHud(dt) {
     var V = VL, v = vLock(), b = V.boat, d = V.def, E = NSEnv.state();
@@ -11777,6 +12340,7 @@ html.nsh-lock{overflow:hidden}
     else if (Math.abs(b.spd) < 1.5) pr = sh + '<kbd>E</kbd> dive  ·  <kbd>F</kbd> fish' + (d.cannons ? '  ·  <kbd>Click</kbd> cannons' : '') + (d.sub ? '  ·  <kbd>C</kbd> submerge' : '');
     else if (d.sub) pr = '<kbd>C</kbd> submerge';
     if (V.rareM && V.rareM.prompt && !G.fishing) pr = V.rareM.prompt;
+    if (TOUCHMODE) { pr = touchPrompt(); vTouchUI(dt); }
     if (pr !== V.lastPr) { V.lastPr = pr; el.vPrompt.innerHTML = pr; }
     root.classList.toggle('nsh-vdot', !!(G.vdive || V.walk));
     // compass
@@ -11938,7 +12502,9 @@ html.nsh-lock{overflow:hidden}
     var cp = W.cam.position;
     W.moon.position.add(cp); W.halo.position.add(cp); W.sunM.position.add(cp); W.sunG.position.add(cp); W.stars.position.copy(cp);
     if (!V.under) { W.S.fog.density *= 0.62; su.uFogD.value = W.S.fog.density; }
+    sunRig(E, day);
     vUnder(dt, E);
+    landUpdate(V, dt); if (V.uw.visible) reefUpdate(V, dt);
     updParticles(dt); if (!V.under) updRain(dt);
     if (G.vdive) { G.ads = 0; G.reloadT = 0; G.switchT = 0; G.fireCd = 0; G.ammo[1] = V.spearCd > 0.2 ? 0 : 1; }
     updViewmodel(dt);
@@ -12024,14 +12590,14 @@ html.nsh-lock{overflow:hidden}
     saveLocker(); vDrawMap(cv, false);
   }
   // ------------------------------------------------------------------ main loop
-  var _ah = null;
+  var gqL = 0;
   function frame(now) {
     if (!W) return;
     W.raf = requestAnimationFrame(frame);
     frames++;
     var dt = W.last ? Math.min(0.05, (now - W.last) / 1000) : 0.016; W.last = now;
     if (G.mode === 'paused') { if (curMenu === 'shop') { updViewmodel(dt); render(); } return; }
-    if (G.mode === 'voyage' || G.mode === 'vmenu') { updVoyage(dt, G.mode === 'vmenu'); render(); return; }
+    if (G.mode === 'voyage' || G.mode === 'vmenu') { updVoyage(dt, G.mode === 'vmenu'); render(); if (G.mode === 'voyage') autoQuality(now - gqL); gqL = now; return; }
     update(dt);
     render();
   }
